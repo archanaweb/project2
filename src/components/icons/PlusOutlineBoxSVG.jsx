@@ -1,0 +1,18 @@
+const PlusOutlineBoxSVG = ({classes = ''}) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 18 18"
+      fill="currentColor"
+      className={classes ?? 'size-4'}
+      
+    >
+      <path
+        d="M2 18C1.45 18 0.979333 17.8043 0.588 17.413C0.196667 17.0217 0.000666667 16.5507 0 16V2C0 1.45 0.196 0.979333 0.588 0.588C0.98 0.196667 1.45067 0.000666667 2 0H8V2H2V16H16V10H18V16C18 16.55 17.8043 17.021 17.413 17.413C17.0217 17.805 16.5507 18.0007 16 18H2ZM13 8V5H10V3H13V0H15V3H18V5H15V8H13Z"
+        fill="white"
+      />
+    </svg>
+  );
+};
+
+export default PlusOutlineBoxSVG;

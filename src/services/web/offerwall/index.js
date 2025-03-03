@@ -1,0 +1,70 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+
+export const offerwallApi = createApi({
+  reducerPath: 'offerwallApi',
+  baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_API_URL }),
+  tagTypes: ['Offers'],
+  endpoints: (builder) => ({
+    getOffers: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/getAllOfferwall',  
+          method: 'POST',
+          body: params,
+        }),
+        invalidatesTags: ['Offers']
+    }),
+    getSurveys: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/getSurveyOfferwall',  
+          method: 'POST',
+          body: params,
+        }),
+        invalidatesTags: ['Offers']
+    }),
+    getAds: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/getAdsOfferwall',  
+          method: 'POST',
+          body: params,
+        }),
+        invalidatesTags: ['Offers']
+    }),
+    getOfferwallStats: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/offerWallStats',  
+          method: 'POST',
+          body: params,
+        }),
+    }),
+    getDemographyQuestions: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/getDemographyQuestions',  
+          method: 'POST',
+          body: params,
+        }),
+    }),
+    userDemography: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/userDemography',  
+          method: 'POST',
+          body: params,
+        }),
+    }),
+    clickOffer: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/clickOffer',  
+          method: 'POST',
+          body: params,
+        }),
+    }),
+    sendOfferLinkOnEmail: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/sendEmailOfferWall',  
+          method: 'POST',
+          body: params,
+        }),
+    }),
+  }),
+});
+
+export const { useGetOffersMutation, useGetSurveysMutation, useSendOfferLinkOnEmailMutation, useGetAdsMutation, useGetOfferwallStatsMutation, useGetDemographyQuestionsMutation, useUserDemographyMutation, useClickOfferMutation } = offerwallApi

@@ -1,0 +1,52 @@
+import Chart from 'react-apexcharts';
+
+const RevenueChart = ({revenueData, isDashboardLoading}) => {
+  const options = {
+    labels: ['Weekly Revenue', 'Monthly Revenue'],
+    colors: ['#6BCDFE', '#A071FF'], // Match colors to the image
+    legend: {
+      position: 'top',
+    },
+    dataLabels: {
+      enabled: true,
+      formatter: (val) => `$${val.toFixed(2)}`, // Format the data label as currency
+    },
+    tooltip: {
+      y: {
+        formatter: (value) => `$${value.toFixed(2)}`, // Format tooltip as currency
+      },
+    },
+  };
+
+  const series = [96.56, 2000.99]; // Mock data for Weekly and Monthly Revenue
+
+  return (
+    <div>
+      <Chart options={options} series={series} type="pie" height={292} />
+      <div className='flex justify-evenly'>
+        <div>
+            <h4 className='text-[#121212] text-sm font-bold relative before-circle before:bg-[#6BCDFE] before:-left-5'>Weekly Revenue</h4>
+            {
+              isDashboardLoading ? (
+                <div className="animate-pulse h-5 w-8 bg-gray-200 rounded"></div>
+              ) : (
+                <span className='text-[#121212] text-sm font-normal'>${revenueData.weeklyRevenue}</span>
+              )
+            }
+        </div>
+        <div>
+            <h4 className='text-[#121212] text-sm font-bold relative before-circle before:bg-[#BE7CEC] before:-left-5'>Monthly Revenue</h4>
+            {
+              isDashboardLoading ? (
+                <div className="animate-pulse h-5 w-8 bg-gray-200 rounded"></div>
+              ) : (
+              <span className='text-[#121212] text-sm font-normal'>${revenueData.monthlyRevenue}</span>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RevenueChart;
