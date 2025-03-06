@@ -5,10 +5,9 @@ import LiveSurveyCard from "./LiveSurveyCard";
 import { useSelector } from "react-redux";
 import { useGetLiveSurveysMutation } from "../../../services/web/offerwall";
 import { useSearchParams } from "react-router-dom";
-import GetIP from "../../../hooks/get-ip";
 
 const LiveSurveys = () => {
-  const { isLiveSurveyModal } = useSelector((store) => store.offerwall);
+  const { isLiveSurveyModal, ip } = useSelector((store) => store.offerwall);
   const [getLiveSurveys] = useGetLiveSurveysMutation();
 
   const [page, setPage] = useState(1);
@@ -21,14 +20,13 @@ const LiveSurveys = () => {
   const pubId = searchParams.get('pubId'); 
   const appId = searchParams.get('appId'); 
   const sid = searchParams.get('SID'); 
-  const ip = GetIP();
 
   // Memoize the getSurvey function
   const fetchLiveSurveys = useCallback(
     async (page) => {
       setIsFetching(true);
       try {
-        const values = { uid: pubId, sid, ip, page };
+        const values = { uid: pubId, sid, ip: ip ?? '', page };
         if (appId) {
           values.appId = appId;
         }

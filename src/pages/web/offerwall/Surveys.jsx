@@ -5,10 +5,9 @@ import { OfferwallLoading } from "./common/OfferwallLoading";
 import SurveyCard from "./SurveyCard";
 import SurveyModal from "./common/SurveyModal";
 import { useSearchParams } from "react-router-dom";
-import GetIP from "../../../hooks/get-ip";
 
 const Surveys = () => {
-  const { isSurveyModal } = useSelector((store) => store.offerwall);
+  const { isSurveyModal, ip } = useSelector((store) => store.offerwall);
   const [getSurveys] = useGetSurveysMutation();
 
   const [page, setPage] = useState(1);
@@ -21,14 +20,13 @@ const Surveys = () => {
   const pubId = searchParams.get('pubId'); 
   const appId = searchParams.get('appId'); 
   const sid = searchParams.get('SID'); 
-  const ip = GetIP();
 
   // Memoize the getSurvey function
   const fetchSurveys = useCallback(
     async (page) => {
       setIsFetching(true);
       try {
-        const values = {uid: pubId, sid, ip, page};
+        const values = {uid: pubId, sid, ip: ip ?? '', page};
         if(appId){
           values.appId = appId;
         }
