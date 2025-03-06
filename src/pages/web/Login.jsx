@@ -1,9 +1,9 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import ReCAPTCHA from "react-google-recaptcha";
+// import ReCAPTCHA from "react-google-recaptcha";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
-import { useState } from "react";
+// import { useState } from "react";
 import Loading from "../../components/Loading";
 import { useLoginMutation } from "../../services/web/login";
 import { useDispatch } from "react-redux";
@@ -136,10 +136,10 @@ const Login = () => {
 
                       {/* reCAPTCHA */}
                       <div className="mt-6 flex justify-center recaptchaDiv">
-                        <ReCAPTCHA
+                        {/* <ReCAPTCHA
                           sitekey={import.meta.env.VITE_GOOGLE_RECAPTCHA_SITE_KEY}
                           onChange={(value) => setCaptchaValue(value)}
-                        />
+                        /> */}
                       </div>
 
                       {/* Submit Button */}
