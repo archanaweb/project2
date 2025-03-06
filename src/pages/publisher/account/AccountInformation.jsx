@@ -1,7 +1,8 @@
-import { useSelector } from 'react-redux';
-const AccountInformation = () => {
-  const {userData: accountDetails} = useSelector((store) => store.publisherUserData); 
 
+const AccountInformation = () => {
+
+  const accountDetails = JSON.parse(localStorage.getItem('userData'));
+  
   return (
     <div className="grid md:grid-cols-2 grid-cols-1 gap-y-4 gap-x-12 mb-6">
       {/* First Name */}

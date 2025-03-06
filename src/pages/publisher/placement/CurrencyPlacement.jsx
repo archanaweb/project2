@@ -1,11 +1,12 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import PageHeading from "../../../components/publisher/PageHeading";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { usePlacementCurrenrySettingMutation } from "../../../services/publisher/placement";
 import { toast } from "react-toastify";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { setPlacementDetail } from "../../../features/publisher/placements";
 
 // Define validation schema using Yup
 const validationSchema = Yup.object().shape({
@@ -17,7 +18,10 @@ const validationSchema = Yup.object().shape({
     .positive("Must be a positive number"),
   ratio: Yup.number()
     .required("USD ratio is required")
-    .positive("Must be a positive number"),
+    .positive("Must be a positive number")
+    .min(1, "Ratio must be at least 1")
+    .max(100, "Ratio cannot be more than 100"),
+  decimal_points: Yup.string().required('Currency Rounding is requried')
 });
 
 
@@ -26,12 +30,13 @@ const CurrencyPlacement = () => {
   const {placementDetail} = useSelector((store) => store.publisherPlacements);
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if(!placementDetail._id){
       navigate('/placements');
     }
-  }, [])
+  }, [isLoading])
 
 
   // Form submission handler
@@ -41,6 +46,7 @@ const handleSubmit = async (values, {setSubmitting}) => {
     const response = await placementCurrenrySetting(values);
     console.log("response: ", response);
     toast.success(response.data?.message);
+    dispatch(setPlacementDetail(response.data.data));
   } catch (error) {
     console.error("Error submitting form:", error);
     toast.error(error.message);
@@ -64,9 +70,11 @@ const handleSubmit = async (values, {setSubmitting}) => {
           currency: placementDetail.currency ?? "",
           split_currency: placementDetail.split_currency ?? "1000",
           ratio: placementDetail.ratio ?? "80",
+          decimal_points: placementDetail?.decimal_points ?? '1'
         }}
         validationSchema={validationSchema}
         onSubmit={handleSubmit}
+        enableReinitialize={true}
       >
         {({ isSubmitting, values }) => (
           <Form className="grid grid-cols-1 gap-y-4 gap-x-12 my-4">
@@ -113,7 +121,7 @@ const handleSubmit = async (values, {setSubmitting}) => {
 
             <div className="">
               <label htmlFor={"ratio"} className="text-[14px] font-bold">
-                USD Ratio
+                USD Ratio <span className="text-red-600">(Note: Set the usd ratio from 1-100 percentage.)</span>
               </label>
               <Field
                 type="number"
@@ -128,6 +136,28 @@ const handleSubmit = async (values, {setSubmitting}) => {
               </small>
               <ErrorMessage
                 name="ratio"
+                component="div"
+                className="text-red-500 text-xs mt-1"
+              />
+            </div>
+
+            <div className="">
+              <label htmlFor={"decimal_points"} className="text-[14px] font-bold">
+                Currency Reward Rounding
+              </label>
+
+              <Field as={'select'} name="decimal_points" id="decimal_points" className="mt-1 border border-[#E1E1E1] w-full h-[35px] px-4 text-sm focus:outline-[#ff5300] rounded-md min-h-[40px]">
+                  <option disabled>Select</option>
+                  <option value="1">Round decimal points upto one place (0.1)</option>
+                  <option value="2" selected="">Round decimal points upto two places (0.01)</option>
+                  <option value="3">Round decimal points upto three places (0.001)</option>
+                  <option value="4">Round decimal points upto four place (0.0001)</option>
+              </Field>
+              <small>
+                Currency Reward Rounding after decimals.
+              </small>
+              <ErrorMessage
+                name="decimal_points"
                 component="div"
                 className="text-red-500 text-xs mt-1"
               />
@@ -160,7 +190,7 @@ const handleSubmit = async (values, {setSubmitting}) => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end my-6">
+            <div className="flex items-center flex-wrap gap-3 justify-end my-6">
               <button
                 type="button"
                 className="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"

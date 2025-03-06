@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { OfferwallLoading } from "./common/OfferwallLoading";
 import AdModal from "./common/AdModal";
 import AdCard from "./common/AdCard";
+import { useSearchParams } from "react-router-dom";
+import GetIP from "../../../hooks/get-ip";
 
 const Ads = () => {
   const { isAdsModal } = useSelector((store) => store.offerwall);
@@ -13,14 +15,19 @@ const Ads = () => {
   const [isFetching, setIsFetching] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
 
+  const [searchParams] = useSearchParams();
+  const pubId = searchParams.get('pubId');
+  const sid = searchParams.get('SID');
+  const ip = GetIP();
+
   const fetchAds = useCallback(
     async (page) => {
       setIsFetching(true);
       try {
         const response = await getAds({
-          uid: "66b22ec15c9428bcfb18ddfb",
-          sid: "bilal",
-          // ip: "182.191.48.99",
+          uid: pubId,
+          sid,
+          ip,
           // type: "All",
           page,
         }).unwrap();

@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import PageHeading from "../../../components/publisher/PageHeading";
 import { usePlacementApikeySettingMutation } from "../../../services/publisher/placement";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { setPlacementDetail } from "../../../features/publisher/placements";
 
 const ApiPlacement = () => {
 
@@ -11,14 +12,15 @@ const ApiPlacement = () => {
   const {placementDetail} = useSelector((store) => store.publisherPlacements);
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    if(!placementDetail._id){
+    if(!placementDetail?._id){
       navigate('/placements');
     }
-  }, [])
+  }, [isLoading])
 
-  const [isChecked, setIsChecked] = useState(placementDetail._id ? true : false);
+  const [isChecked, setIsChecked] = useState(placementDetail?.api_key_status == 1 ? true : false);
 
   const handleToggle = async() => {
     await setIsChecked(!isChecked);
@@ -29,12 +31,13 @@ const ApiPlacement = () => {
     try {
       var formData = {};
   
-      formData.appId = placementDetail._id;
+      formData.appId = placementDetail?._id;
   
       const response = await placementApikeySetting(formData).unwrap();
       console.log('response: ', response);
   
       toast.success(response.message);
+      dispatch(setPlacementDetail(response.data.data));
     } catch (error) {
       console.log('Error: ', error);
       toast.error(error.message);
@@ -45,15 +48,14 @@ const ApiPlacement = () => {
     try {
       var formData = {};
 
-      formData.appId = placementDetail._id;
+      formData.appId = placementDetail?._id;
       formData.api_key_status = isChecked ? 0 : 1;
 
       const response = await placementApikeySetting(formData).unwrap();
       console.log('response: ', response);
 
       toast.success(response.message);
-      
-
+      dispatch(setPlacementDetail(response.data.data));
     } catch (error) {
       console.log('Error: ', error);
       toast.error(error.message);
@@ -98,7 +100,7 @@ const ApiPlacement = () => {
         <p className="text-[15px] font-medium">
           API key:{" "}
           <code className="text-[.875em] text-[#d63384] break-words">
-            {placementDetail.api_key ?? ''}
+            {placementDetail?.api_key ?? 'No api key found!'}
           </code>
         </p>
 

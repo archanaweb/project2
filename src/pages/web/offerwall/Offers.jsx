@@ -4,9 +4,12 @@ import { useCallback, useEffect, useState } from "react";
 import OfferCard from "./OfferCard";
 import OfferModal from "./common/OfferModal";
 import { OfferwallLoading } from "./common/OfferwallLoading";
+import { useSearchParams } from "react-router-dom";
+import useGetIP from "../../../hooks/get-ip";
+import OfferwallError from "./common/OfferwallError";
 
 const Offers = () => {
-  const { isOfferModal } = useSelector((store) => store.offerwall);
+  const { isOfferModal, deviceType } = useSelector((store) => store.offerwall);
   const [getOffers] = useGetOffersMutation();
 
   const [page, setPage] = useState(1);
@@ -14,18 +17,26 @@ const Offers = () => {
   const [isFetching, setIsFetching] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
 
+  const [searchParams] = useSearchParams();
+
+  const pubId = searchParams.get('pubId'); 
+  const appId = searchParams.get('appId'); 
+  const sid = searchParams.get('SID'); 
+  const ip = useGetIP();
+
   // Memoize the getOffers function
   const fetchOffers = useCallback(
-    async (page) => {
+    async (page, deviceType) => {
       setIsFetching(true);
       try {
-        const response = await getOffers({
-          uid: "66b22ec15c9428bcfb18ddfb",
-          sid: "bilal",
-          // ip: "182.191.48.99",
-          // type: "All",
-          page,
-        }).unwrap();
+        const values = {uid: pubId, sid, type: deviceType ?? 'All', ip, page};
+        if(appId){
+          values.app_id = appId;
+        }
+        if(page == 1){
+          setOffers([]);
+        }
+        const response = await getOffers(values).unwrap();
         setOffers((prevOffers) => [...prevOffers, ...response.data?.offers]);
         setTotalPages(response?.data.totalPages);
       } catch (error) {
@@ -38,8 +49,15 @@ const Offers = () => {
   );
 
   useEffect(() => {
-    fetchOffers(page);
-  }, [fetchOffers, page]);
+    fetchOffers(1, deviceType);
+  }, [fetchOffers, deviceType]);
+
+   // Fetch more offers when page updates
+   useEffect(() => {
+    if (page > 1) {
+      fetchOffers(page, deviceType);
+    }
+  }, [fetchOffers, page, deviceType]);
 
   // Scroll to load offers
   const handleScroll = useCallback(() => {
@@ -56,6 +74,8 @@ const Offers = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
+
+  if(ip == '') return (<OfferwallError error="Ip not found" />);
 
   return (
     <>

@@ -1,13 +1,16 @@
 import AppleSVG from "../../../../components/icons/AppleSVG";
 import AndroidSVG from "../../../../components/icons/AndroidSVG";
-import { Link } from "react-router-dom";
 import useMediaQuery from "../../../../hooks/use-media-query";
 import { useState, useEffect, useRef } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { setDeviceType } from "../../../../features/web/offerwallSlice";
 
 const DeviceChanger = () => {
   const media900px = useMediaQuery("(max-width: 900px)");
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const dispatch = useDispatch();
+  const {deviceType} = useSelector((store) => store.offerwall);
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -25,6 +28,10 @@ const DeviceChanger = () => {
       window.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  const handleDeviceChange = (type) => {
+    dispatch(setDeviceType(type))
+  }
 
   return media900px ? (
     <div className="flex justify-end mb-4">
@@ -49,7 +56,7 @@ const DeviceChanger = () => {
             aria-haspopup="true"
             onClick={toggleDropdown}
           >
-            All
+            {deviceType == 'IOS' ? 'Apple' : deviceType}
             <svg
               className="-mr-1 h-5 w-5 text-gray-400"
               viewBox="0 0 20 20"
@@ -76,26 +83,35 @@ const DeviceChanger = () => {
             tabIndex="-1"
           >
             <div className="py-1" role="none">
-              <Link
-                to={"/offerwall"}
+              <p
                 className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700"
                 role="menuitem"
                 tabIndex="-1"
                 id="menu-item-0"
+                onClick={() => handleDeviceChange('All')}
+              >
+                <span>All</span>
+              </p>
+              <p
+                className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700"
+                role="menuitem"
+                tabIndex="-1"
+                id="menu-item-0"
+                onClick={() => handleDeviceChange('IOS')}
               >
                 <AppleSVG />
                 <span>Apple</span>
-              </Link>
-              <Link
-                to={"/offerwall"}
+              </p>
+              <p
                 className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700"
                 role="menuitem"
                 tabIndex="-1"
                 id="menu-item-1"
+                onClick={() => handleDeviceChange('Android')}
               >
                 <AndroidSVG />
                 <span>Android</span>
-              </Link>
+              </p>
             </div>
           </div>
         )}

@@ -4,6 +4,7 @@ import { handleSurveyModal, setSurveyModalDetails } from "../../../features/web/
 import { truncateString } from "../../../utils/truncateString";
 
 const SurveyCard = ({surveyDetails}) => {
+  console.log('surveyDetails: ', surveyDetails);
   const dispatch = useDispatch();
   const defaultImage = "https://main-p.agmcdn.com/jq4yquKk4Y2n8uLZO4C6WyxFGBe0buNo8S82Pgh3.webp";
 
@@ -18,7 +19,7 @@ const SurveyCard = ({surveyDetails}) => {
         {/* image */}
         <div className="min-w-[105px] h-[105px] max-w-[105px] max-sm:min-w-[73px] max-sm:max-w-[73px] max-sm:h-[73px] rounded-[10px] overflow-hidden">
           <img
-            src={surveyDetails.previews ?? defaultImage}
+            src={surveyDetails.preview ?? defaultImage}
             alt=""
             className="w-full object-cover"
           />
@@ -29,8 +30,6 @@ const SurveyCard = ({surveyDetails}) => {
             {surveyDetails.name ?? ''}
           </h3>
           <p className="text-[15px] font-medium max-sm:text-[11px]">
-            {/* First time users. Reach 1 - 200 Meters. Complete within 30 days. You
-            must click allow if tracking... */}
             {surveyDetails.description ? truncateString(surveyDetails.description, 100) : 'No Description found!'}
           </p>
         </div>

@@ -2,11 +2,12 @@ import { Formik, Field, Form, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import PageHeading from "../../../components/publisher/PageHeading";
 import { usePlacementPostbackSettingMutation } from "../../../services/publisher/placement";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 import Loading from "../../../components/Loading";
+import { setPlacementDetail } from "../../../features/publisher/placements";
 
 // Validation schema using Yup
 const validationSchema = Yup.object().shape({
@@ -30,19 +31,30 @@ const PostbackPlacement = () => {
   const {placementDetail} = useSelector((store) => store.publisherPlacements);
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  console.log('placementDetail: ', placementDetail);
+  // return false;
 
   useEffect(() => {
-    if(!placementDetail._id){
+    if(!placementDetail?._id){
       navigate('/placements');
     }
-  }, [])
+  }, [isLoading]);
+
+  const initialValues = {
+    appId: placementDetail?._id ?? '', 
+    postback_url : placementDetail?.postback_url ?? "", 
+    ip: placementDetail?.ip === 1 ? true : false
+  };
 
   // Handle form submission
   const handleSubmit = async (values) => {
     try {
-        const response = await placementPostbackSetting(values).unwrap();
+      const response = await placementPostbackSetting(values).unwrap();
       console.log("response: ", response);
       toast.success(response?.message);
+      dispatch(setPlacementDetail(response.data.data));
     } catch (error) {
       console.error("Error submitting form:", error);
       toast.error(error.message);
@@ -58,6 +70,7 @@ const PostbackPlacement = () => {
       const response = await placementPostbackSetting(values).unwrap();
       console.log("response: ", response);
       toast.success(response?.message);
+      dispatch(setPlacementDetail(response.data.data));
     } catch (error) {
       console.error("Error submitting form:", error);
       toast.error(error.message);
@@ -80,13 +93,10 @@ const PostbackPlacement = () => {
       <div className="mt-6">
         {/* Formik Form */}
         <Formik
-          initialValues={{
-            appId: placementDetail._id ?? '', 
-            postback_url : placementDetail?.postback_url ?? "", 
-            ip: placementDetail?.ip === 1 ? true : false
-          }}
+          initialValues={initialValues}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
+          enableReinitialize={true}
         >
           {({ values }) => (
             <Form>
@@ -210,7 +220,7 @@ const PostbackPlacement = () => {
                 </button>
               </div>
 
-              <div className="flex items-center justify-end my-6">
+              <div className="flex items-center flex-wrap gap-3 justify-end my-6">
                 <button
                   type="button"
                   className="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"

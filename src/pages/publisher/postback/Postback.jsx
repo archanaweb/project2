@@ -58,6 +58,9 @@ const Postback = () => {
   return (
     <div className="bg-white w-full shadow-[0_4px_60px_0_#eeeeee80] rounded-lg p-4 pb-8 mb-12">
       <PageHeading headingText={"Postback Settings"} />
+
+      <h3 className="text-red-600 font-medium">DO NOT SET POSTBACK IN UNIVERSAL POSTBACK SECTION IF YOU ARE USING OUR IFRAME.</h3>
+
       <p className="text-[15px] font-normal mt-3">
         Add your postback URL to receive notifications on your server every time
         your account recieves a conversion. This is necessary for you to be able
@@ -120,8 +123,8 @@ const Postback = () => {
                 </p>
 
                 <div className="mt-4 md:mt-12">
-                  <p className="text-[14px] font-normal">
-                    <strong>[SID] -</strong> The sid (Your unique user id)
+                  <p className="text-[14px] font-normal text-orange-400">
+                    <strong >[SID]* -</strong> The sid (Your unique user id)
                     passed to us in the offer URL. ( For e.g. CoolUser123 )
                   </p>
                   <p className="text-[14px] font-normal">
@@ -172,6 +175,9 @@ const Postback = () => {
                   </p>
                   <p className="text-[14px] font-normal">
                     <strong>[HASH] -</strong> The SHA256 hash of this postback.
+                  </p>
+                  <p className="text-[14px] font-normal text-red-600">
+                    <strong>[Example] -</strong>  - https://test.com/yourpostbackfilename?sub_id=[SID]&status=[STATUS]&payout=[PAYOUT]&TransactionID=[TransactionID]&IP=[IP]&eventid=[eventid]&eventname=[eventname]
                   </p>
                 </div>
 

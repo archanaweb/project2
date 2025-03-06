@@ -118,7 +118,7 @@ const Sidebar = (props) => {
                       <p
                         className="flex items-center w-full p-2 text-[14px] font-normal text-gray-900 transition duration-75 rounded-lg group hover:bg-[#FFEAE0] hover:text-[#FF5300] pl-11"
                       >
-                        {subLink.title}
+                        {subLink.title} Reports
                       </p>
                     </li>
                   ))

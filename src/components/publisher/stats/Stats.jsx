@@ -15,7 +15,7 @@ const Stats = ({dashboardStats, isLoading}) => {
 
   const {userData} = useSelector((store) => store.publisherUserData);
 
-  const currencySymbol = useGetCurrencySymbol(userData.user?.currency);
+  const currencySymbol = useGetCurrencySymbol(userData.user?.currency ?? 'USD');
 
   return (
     <div

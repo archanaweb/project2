@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import stepperReducer from "./features/web/stepperSlice";
 import commonReducer from "./features/commonSlice";
+import docsSliceReducer from "./features/getdocs/docsSlice";
 import offerwallSliceReducer from "./features/web/offerwallSlice";
 import rewardScreenSliceReducer from "./features/web/rewardScreenSlice.js";
 import publisherCommonReducer from "./features/publisher/commonSlice";
@@ -19,6 +20,10 @@ import publisherQuestionnaireReportsReducer from "./features/publisher/questionn
 import publisherReportCommonReducer from "./features/publisher/report-common/index.js";
 import publisherCampaignReducer from "./features/publisher/campaign/index.js";
 import publisherAppChangerReducer from "./features/publisher/app-changer/index.js";
+
+// admin slice import 
+import adminCommonReducer from './features/admin/common/index.js';
+import adminUserDataReducer from './features/admin/user/index.js';
 
 // web apis
 import { offerwallApi } from "./services/web/offerwall";
@@ -44,6 +49,9 @@ import { offerwallSettingApi } from "./services/publisher/offerwall-setting/inde
 import { reportCommomApi } from "./services/publisher/report-common/index.js";
 import { dashboardApi } from "./services/publisher/dashboard/index.js";
 
+// admin apis
+import { adminLoginApi } from './services/admin/login/index.js';
+
 export const store = configureStore({
   reducer: {
     common: commonReducer,
@@ -53,6 +61,7 @@ export const store = configureStore({
     offerwall: offerwallSliceReducer,
     rewardScreen: rewardScreenSliceReducer,
     stepper: stepperReducer,
+    getDocs: docsSliceReducer,
 
     // Publisherslices
     publisherCommon: publisherCommonReducer,
@@ -71,6 +80,10 @@ export const store = configureStore({
     publisherReportCommon: publisherReportCommonReducer,
     publisherCampaign: publisherCampaignReducer,
     publisherAppChanger: publisherAppChangerReducer,
+
+    // adminslices
+    adminCommon: adminCommonReducer,
+    adminUserData: adminUserDataReducer,
 
     // web api reducers
     [signupApi.reducerPath]: signupApi.reducer,
@@ -95,6 +108,9 @@ export const store = configureStore({
     [offerwallSettingApi.reducerPath]: offerwallSettingApi.reducer,
     [reportCommomApi.reducerPath]: reportCommomApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
+
+    // admin api reducer 
+    [adminLoginApi.reducerPath]: adminLoginApi.reducer,
   },
 
   // middleware
@@ -120,5 +136,7 @@ export const store = configureStore({
       offerwallSettingApi.middleware,
       reportCommomApi.middleware,
       dashboardApi.middleware,
+      // admin api middlewares
+      adminLoginApi.middleware,
     ),
 });

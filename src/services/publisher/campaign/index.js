@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const campaignApi = createApi({
   reducerPath: "campaignApi",
+  tagTypes: ['Campaigns'],
   baseQuery: fetchBaseQuery({
     baseUrl: import.meta.env.VITE_API_URL,
     prepareHeaders: (headers, { getState }) => {
@@ -20,6 +21,7 @@ export const campaignApi = createApi({
         url: "/publisher/getCampaign",
         method: "GET",
       }),
+      providesTags: ['Campaigns'],
     }),
 
     createCampaign: builder.mutation({
@@ -28,6 +30,8 @@ export const campaignApi = createApi({
         method: "POST",
         body: formData,
       }),
+
+      invalidatesTags: ['Campaigns']
     }),
 
     editCampaign: builder.mutation({
@@ -36,6 +40,7 @@ export const campaignApi = createApi({
         method: "POST",
         body: formData,
       }),
+      invalidatesTags: ['Campaigns']
     }),
     createPayment: builder.mutation({
       query: (formData) => ({

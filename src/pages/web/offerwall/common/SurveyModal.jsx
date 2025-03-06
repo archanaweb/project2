@@ -3,24 +3,34 @@ import AppleSVG from "../../../../components/icons/AppleSVG";
 import CloseSVG from "../../../../components/icons/CloseSVG";
 import { handleSurveyModal } from "../../../../features/web/offerwallSlice";
 import { useDispatch, useSelector } from "react-redux";
+import { useSearchParams } from "react-router-dom";
+import GetIP from "../../../../hooks/get-ip";
 
 const SurveyModal = () => {
 
   const dispatch = useDispatch();
   const { surveyModalDetails } = useSelector((store) => store.offerwall);
+  const [searchParams] = useSearchParams();
+  const pubId = searchParams.get('pubId');
+  const appId = searchParams.get('appId');
+  const sid = searchParams.get('SID');
+  const ip = GetIP();
 
   const handleStartOffer = async() => {
     const values = {
       offer_id: surveyModalDetails._id ?? '',
-      uid: "6707610d99feab84d1013334",
-      ip: "12:12:1:0",
-      sid: "testing",
+      uid: pubId,
+      ip,
+      sid,
       sid2: "",
       sid3: "",
       sid4: "",
       sid5: "",
-      app_id: "", // ID_9ef48bc73330ffba9179cc6c8d025655
       credits: surveyModalDetails.credits ?? 0,
+    }
+
+    if(appId){
+      values.appId = appId;
     }
 
 
@@ -65,7 +75,7 @@ const SurveyModal = () => {
 
             <div className="flex justify-end items-center gap-8 max-sm:hidden">
               <span className="p-3 shadow-md rounded-lg bg-white">
-                <AppleSVG />
+                All
               </span>
               <button
                 type="button"

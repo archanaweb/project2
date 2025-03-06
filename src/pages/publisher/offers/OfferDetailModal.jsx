@@ -17,17 +17,16 @@ const OfferDetailModal = () => {
   const splitString = offerDetails?.offer_requirements
   ?.split("Confirms")
   .map((str) => str.replace(/^"|"$/g, "").trim());
+
+  const [events, setEvents] = useState([]);
   
-  const events = useState(offerDetails.offer_events == 'NULL' ? [] : JSON.parse(offerDetails.offer_events));
-  
-  // useEffect(() => {
-    
-  //   if(offerDetails.offer_events == "0" || offerDetails.offer_events == 'NULL'){
-  //     setEvents([]);
-  //   } else{
-  //     setEvents(JSON.parse(offerDetails.offer_events) ?? []);
-  //   }
-  // }, [])
+  useEffect(() => {
+    if(offerDetails.offer_events == 'undefined' || offerDetails?.offer_events == "0" || offerDetails.offer_events == 'NULL'){
+      setEvents([]);
+    } else{
+      setEvents(offerDetails?.offer_events ?? []);
+    }
+  }, []);
   
   const countriesArray = offerDetails?.countries?.split("|");
 
@@ -45,6 +44,17 @@ const OfferDetailModal = () => {
         console.error("Failed to copy");
       });
   };
+
+  const handleOfferPreviewURL = () => {
+    if(offerDetails.offer_preview_url !== 'NULL'){
+      window.open(offerDetails.offer_preview_url, '_blank');
+      return true;
+    }
+
+    toast.error('Url not found.');
+  }
+
+  console.log('events: ', events);
 
   return (
     <div className="fixed top-0 left-0 backdrop-sepia-0 bg-white/50 backdrop-blur h-full w-full offerwall_modal_scroll">
@@ -178,7 +188,7 @@ const OfferDetailModal = () => {
           </p>
 
           {events?.map((item) => {
-            return <EventItem key={item.id} eventDetail={item} />;
+            return <EventItem key={item._id} eventDetail={item} />;
           })}
 
           <div className="block w-full h-[1px] bg-[#E7E7E7] my-[1.5rem]"></div>
@@ -203,6 +213,7 @@ const OfferDetailModal = () => {
           <button
             type="button"
             className="w-full h-[45px] border-2 border-transparent rounded-full text-white bg-[#ff5300] border-[#ff5300] flex justify-center items-center"
+            onClick={handleOfferPreviewURL}
           >
             Offer Preview URL
           </button>

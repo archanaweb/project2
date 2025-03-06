@@ -3,17 +3,17 @@ import * as Yup from "yup";
 import UploadSVG from "../../../components/icons/UploadSVG";
 import PageHeading from "../../../components/publisher/PageHeading";
 import { usePlacementDesignPlacementMutation } from "../../../services/publisher/placement";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import Loading from "../../../components/Loading";
 import { toast } from "react-toastify";
+import { setPlacementDetail } from "../../../features/publisher/placements";
 
 const defaultCategories = ["All", "Survey", "Live Survey", "Ads"];
 
 // Validation schema using Yup
 const validationSchema = Yup.object().shape({
-  logo: Yup.mixed().required("Logo is required"),
   primary_clr: Yup.string().nullable(),
   secondary_clr: Yup.string().nullable(),
   text_clr: Yup.string().nullable(),
@@ -27,38 +27,52 @@ const DesignPlacement = () => {
     usePlacementDesignPlacementMutation();
   const { placementDetail } = useSelector((store) => store.publisherPlacements);
   const navigate = useNavigate();
-  const [categories, setCategories] = useState(
-    placementDetail.categories?.split(",") ?? []
-  );
+  const dispatch = useDispatch();
+  const [categories, setCategories] = useState(placementDetail?.categories.split(",") ?? []);
   const imgRef = useRef(null);
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    if (!placementDetail._id) {
+    if (!placementDetail?._id) {
       navigate("/placements");
     }
-  }, []);
+
+    setCategories(placementDetail?.categories.split(",") ?? []);
+    
+  }, [isLoading]);
 
   // Form submit handler
   const handleSubmit = async (values) => {
+
+    console.log('values: ', values);
     try {
-      
       var formData = {};
-      
+
       formData.logo = values.logo;
       formData.primary_clr = values.primary_clr;
       formData.secondary_clr = values.secondary_clr;
       formData.text_clr = values.text_clr;
-      formData.categories = values.categories.join(", ");
-      formData.appId = placementDetail._id;
-      
+      formData.categories = categories.join(", ");
+      formData.appId = placementDetail?._id;
+
       const response = await placementDesignPlacement(formData).unwrap();
-      console.log('response: ', response);
+      console.log("response: ", response);
       toast.success(response.message);
+      dispatch(setPlacementDetail(response.data.data));
     } catch (error) {
-      console.log('Error: ', error);
+      console.log("Error: ", error);
       toast.error(error.message);
     }
+  };
+
+  const handleCategoryChange = (e, setFieldValue, values) => {
+    setCategories([]);
+    const { checked, value } = e.target;
+    let selectedCategories = checked
+    ? [...values.categories, value]
+    : values.categories.filter((category) => category !== value);
+    setFieldValue("categories", categories);
+    setCategories(selectedCategories ?? []);
   };
 
   if (isLoading) {
@@ -76,13 +90,14 @@ const DesignPlacement = () => {
         <Formik
           initialValues={{
             logo: null,
-            primary_clr: placementDetail.primary_clr ?? "#fe5300",
-            secondary_clr: placementDetail.secondary_clr ?? "#ffe8dc",
-            text_clr: placementDetail.text_clr ?? "#000000",
+            primary_clr: placementDetail?.primary_clr ?? "#fe5300",
+            secondary_clr: placementDetail?.secondary_clr ?? "#ffe8dc",
+            text_clr: placementDetail?.text_clr ?? "#000000",
             categories: categories,
           }}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
+          enableReinitialize={true}
         >
           {({ setFieldValue, values }) => {
             return (
@@ -104,7 +119,6 @@ const DesignPlacement = () => {
                         id="logo"
                         ref={fileInputRef}
                         onChange={(event) => {
-                          
                           const file = event.currentTarget.files[0];
                           if (file) {
                             setFieldValue("logo", file); // Update Formik field value
@@ -150,6 +164,7 @@ const DesignPlacement = () => {
                         const checkboxId = item
                           .toLowerCase()
                           .replace(/\s+/g, "-");
+                        const isChecked = categories.some((category) =>  category.trim() == item);
                         return (
                           <div
                             key={item}
@@ -161,18 +176,8 @@ const DesignPlacement = () => {
                               id={checkboxId}
                               className="rounded-sm  text-[#fe5300]"
                               value={item}
-                              checked={values.categories.includes(item)}
-                              onChange={(e) => {
-                                const { checked, value } = e.target;
-                                setFieldValue(
-                                  "categories",
-                                  checked
-                                    ? [...values.categories, value]
-                                    : values.categories.filter(
-                                        (category) => category !== value
-                                      )
-                                );
-                              }}
+                              checked={isChecked}
+                              onChange={(e) => handleCategoryChange(e, setFieldValue, values)}
                             />
                             <label
                               htmlFor={checkboxId}
@@ -267,7 +272,7 @@ const DesignPlacement = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-end my-6">
+                  <div className="flex items-center flex-wrap gap-3 justify-end my-6">
                     <button
                       type="button"
                       className="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"

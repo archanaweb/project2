@@ -1,8 +1,9 @@
 import { useSelector } from "react-redux";
 import ReportNotFound from "./ReportNotFound";
+import RenderStatus from "./RenderStatus";
 
 const ReportTable = ({ columns, isLoading }) => {
-  const { reports: rows } = useSelector((store) => store.publisherReportCommon);
+  const { reports: rows, responseData: response} = useSelector((store) => store.publisherReportCommon);
 
   return (
     <div className="overflow-x-scroll pt-4">
@@ -32,28 +33,48 @@ const ReportTable = ({ columns, isLoading }) => {
               <tr key={`row-${row.date}`}>
                 {columns.map((column, columnIndex) => {
                   let value = row[column.field];
-                  value =
+                  if (
                     column.field === "revenue" ||
                     column.field === "payout" ||
                     column.field === "amount"
-                      ? `$${value}`
-                      : value;
-
+                  ) {
+                    value = `$${value}`;
+                  }
+                  if (column.field === "status") {
+                    value = <RenderStatus status={value ? value.toLowerCase() : 'Cancelled'} />;
+                  }
                   return (
                     <td
                       key={`${column.offer_id}-${columnIndex}`}
                       scope="row"
-                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium ${
-                        rowIndex === rows.length - 1 ? "last:border-b-0" : ""
-                      } ${column.classes}`}
+                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium ${column.classes}`}
                     >
-                      <p>{value}</p>
+                      {value}
                     </td>
                   );
                 })}
               </tr>
             );
           })}
+
+          {
+            localStorage.getItem('report-tab') === 'daily-reports' && response.data &&(
+              <tr>
+                    <td scope="row" className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-bold`}>
+                      Total
+                    </td>
+                    <td scope="row" className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}>
+                      {response.data.totalClicks}
+                    </td>
+                    <td scope="row" className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}>
+                      {response.data.totalConversions}
+                    </td>
+                    <td scope="row" className={`border-b border-[#ECECEC] text-[#00F890] py-3 pr-3 text-[14px] font-medium`}>
+                      ${response.data.totalRevenue}
+                    </td>
+              </tr>
+            ) 
+          }
 
           <ReportNotFound isLoading={isLoading} />
         </tbody>

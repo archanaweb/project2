@@ -6,7 +6,7 @@ const Pagination = ({ response }) => {
   // console.log("response: ", response);
 
   return (
-    response.data?.apps.length > 0 ?? (
+    response.data?.apps.length > 0 && (
       <div className="flex items-center justify-between py-6 max-md:flex-wrap max-md:gap-4 max-md:justify-center">
         <div className="text-[14px] font-medium flex items-center sm:gap-6 gap-2 sm:flex-nowrap flex-wrap sm:justify-start justify-center">
           <span>

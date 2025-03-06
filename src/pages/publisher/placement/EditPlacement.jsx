@@ -12,9 +12,9 @@ const EditPlacement = ({ isOpen, toggleModal }) => {
 
   
   const initialValues = {
-    appId: placementDetail._id ?? "",
-    app_name: placementDetail.app_name ?? "",
-    website_url: placementDetail.website_url ?? "",
+    appId: placementDetail?._id ?? "",
+    app_name: placementDetail?.app_name ?? "",
+    website_url: placementDetail?.website_url ?? "",
   };
 
   const validationSchema = Yup.object().shape({

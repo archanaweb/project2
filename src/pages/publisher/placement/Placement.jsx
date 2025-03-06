@@ -32,7 +32,7 @@ const Placement = () => {
   const [isOpenEditPlacement, setIsOpenEditPlacement] = useState(false);
   const [isOpenDeletePlacement, setIsOpenDeletePlacement] = useState(false);
 
-  console.log('placements: ', placements);
+  // console.log('placements: ', placements);
   
   const handleSelect = (item, itemId) => {
     var placement = placements?.data.apps.find((item) => item._id === itemId);
@@ -197,6 +197,19 @@ const Placement = () => {
                 <PlacementsSkeletonLoading />
               )
             }
+
+            {
+              placements?.data.apps.length == 0 && (
+                <tr>
+                    <td
+                      colSpan="100"
+                      className="text-center border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium"
+                    >
+                      No Record Found!
+                    </td>
+                </tr>
+              )
+            }
           </tbody>
         </table>
       </div>
@@ -207,7 +220,6 @@ const Placement = () => {
           <Pagination response={placements} />
         )
       }
-
 
       <NewPlacement isOpen={isOpenAddPlacement} toggleModal={toggleModalAddPlacement} />
       <EditPlacement isOpen={isOpenEditPlacement} toggleModal={toggleModalEditPlacement} />

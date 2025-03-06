@@ -1,9 +1,31 @@
 import moment from "moment";
 import ConversionSVG from "../../../components/icons/ConversionSVG";
 import { useNavigate } from "react-router-dom";
+import { useLatestConversionDashboardMutation } from "../../../services/publisher/dashboard";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
 
-const LatestConversion = ({ response, isLoading }) => {
+const LatestConversion = () => {
   const navigate = useNavigate();
+
+  const [latestConversionDashboard, {isLoading}] = useLatestConversionDashboardMutation();
+
+  const [latestConversion, setLatestConversion] = useState([]);
+
+  const { selectedApp } = useSelector((store) => store.publisherAppChanger);
+
+  const fetchLatestCoversions = async() => {
+    try {
+      const response = await latestConversionDashboard({app_id: selectedApp?._id});
+      setLatestConversion(response?.data ?? []);
+    } catch (error) {
+      console.log('Error: ', error.message);
+    }
+  }
+
+  useEffect(() => {
+    fetchLatestCoversions();
+  }, [selectedApp]);
 
   return (
     <div className="bg-white shadow-[0_4px_60px_0_#eeeeee80] rounded-lg p-4 w-full">
@@ -50,7 +72,7 @@ const LatestConversion = ({ response, isLoading }) => {
                 </div>
               </div>
             ))
-          : response.data?.latestConversion.map((item) => (
+          : latestConversion.data?.map((item) => (
               <div
                 key={item.campid}
                 className="flex items-center justify-between"

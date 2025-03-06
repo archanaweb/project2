@@ -138,13 +138,13 @@ const sidebarLinks = [
         icon: <DeveloperDocsIcon />,
         isMenu: false
     },
-    {
-        id: 10,
-        title: 'Advertiser Dashboard',
-        route: '#',
-        icon: <DeveloperDocsIcon />,
-        isMenu: false
-    },
+    // {
+    //     id: 10,
+    //     title: 'Advertiser Dashboard',
+    //     route: '#',
+    //     icon: <DeveloperDocsIcon />,
+    //     isMenu: false
+    // },
 ];
 
 

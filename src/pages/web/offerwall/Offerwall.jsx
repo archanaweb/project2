@@ -1,4 +1,3 @@
-import LiveSurveyCard from "./LiveSurveyCard";
 import TabNavigation from "./common/TabNavigation";
 import DemographyModal from "./common/DemographyModal";
 import DeviceChanger from "./common/DeviceChanger";
@@ -6,12 +5,24 @@ import { useSelector } from "react-redux";
 import Offers from "./Offers";
 import Surveys from "./Surveys";
 import Ads from "./Ads";
+import {useSearchParams} from 'react-router-dom';
+import LiveSurveys from "./LiveSurveys";
+import OfferwallError from "./common/OfferwallError";
 
 const Offerwall = () => {
   const { isDemographyModal, tab } = useSelector(
     (store) => store.offerwall
   );
-  
+
+  const [searchParams] = useSearchParams();
+
+  const pubId = searchParams.get('pubId'); 
+
+  if(!pubId){
+    return (
+      <OfferwallError error={'Invalid Publisher: Publisher ID required.'} />
+    )
+  }
 
   return (
     <div className="max-w-[1280px] mx-auto px-4 max-sm:px-2 relative">
@@ -19,7 +30,11 @@ const Offerwall = () => {
       <TabNavigation />
 
       {/* device changer */}
-      <DeviceChanger />
+      {
+        tab === 'Offers' && (
+          <DeviceChanger/>
+        )
+      }
 
       <div className="flex flex-col gap-4 pb-8">
         {/* offerwall cards */}
@@ -28,7 +43,7 @@ const Offerwall = () => {
         ) : tab === "Surveys" ? (
           <Surveys />
         ) : tab === "Live Surveys" ? (
-          <LiveSurveyCard />
+          <LiveSurveys />
         ) : tab === "Ads" ? (
           <Ads />
         ) : (
@@ -45,10 +60,3 @@ const Offerwall = () => {
 
 export default Offerwall;
 
-// function OfferwallLoading() {
-//   return (
-//     <div className="bg-white w-full p-[14px] max-sm:p-[8px] rounded-[10px] gap-[10px] min-h-[200px] shadow-inner flex flex-col items-center justify-center">
-//       <Riple color="#ff5300" size="medium" text="" textColor="" />
-//     </div>
-//   );
-// }

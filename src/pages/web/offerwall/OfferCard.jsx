@@ -21,7 +21,7 @@ const OfferCard = ({offerDetails}) => {
         {/* image */}
         <div className="min-w-[105px] h-[105px] max-w-[105px] max-sm:min-w-[73px] max-sm:max-w-[73px] max-sm:h-[73px] rounded-[10px] overflow-hidden">
           <img
-            src={offerDetails.preview ?? defaultImage}
+            src={offerDetails.preview != '' ? offerDetails.preview : defaultImage}
             alt=""
             className="w-full object-cover"
           />

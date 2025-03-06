@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import PageHeading from "../../../components/publisher/PageHeading";
-import { useGetAllPaymentsMutation } from "../../../services/publisher/payment";
+import { useGetAllPaymentsMutation, useGetPdfFileMutation } from "../../../services/publisher/payment";
 import Pagination from "../reports/common/Pagination";
 import RenderStatus from "../reports/common/RenderStatus";
 import { toast } from "react-toastify";
@@ -8,7 +8,8 @@ import Loading from '../../../components/Loading';
 import moment from "moment";
 
 const Payment = () => {
-  const [getAllPayments, {isLoading}] = useGetAllPaymentsMutation();
+  const [getAllPayments, {isLoading: isPaymentLoading}] = useGetAllPaymentsMutation();
+  const [getPdfFile, {isLoading: isPdfLoading}] = useGetPdfFileMutation();
 
   const [response, setResponse] = useState(null);
   const [payments, setPayments] = useState([]);
@@ -32,6 +33,25 @@ const Payment = () => {
   // if(isLoading){
   //   return <Loading />
   // }
+  const handleExport = async(id) => {
+    try {
+      const values = {
+        "currencySymbol" : "USD",
+        "cashoutId" : id
+      };
+      const response = await getPdfFile(values).unwrap();
+      
+      const link = document.createElement('a');
+      link.href = response.data; 
+      link.download = response.data.split('/').pop();
+      document.body.appendChild(link);
+      link.target = "_blank";
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.log('Error: ', error);
+    }
+  } 
 
   return (
     <div className="bg-white w-full shadow-[0_4px_60px_0_#eeeeee80] rounded-lg p-4 mb-12">
@@ -135,82 +155,93 @@ const Payment = () => {
             {
               payments.map((item) => {
                 return (
-                    <tr key={item.id}>
-                      <td
-                        scope="row"
-                        className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
+                  <tr key={item.id}>
+                    <td
+                      scope="row"
+                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
+                    >
+                      <p>{item.id}</p>
+                    </td>
+                    <td
+                      scope="row"
+                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
+                    >
+                      <p>{item.date}</p>
+                    </td>
+                    <td
+                      scope="row"
+                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
+                    >
+                      <p>${item.amount.$numberDecimal ?? 0.00}</p>
+                    </td>
+                    <td
+                      scope="row"
+                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
+                    >
+                      <p>{item.method === 'paypal' ? 'Paypal' : 'Not defined'}</p>
+                    </td>
+                    <td
+                      scope="row"
+                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
+                    >
+                      {
+                        item.status === 'Unpaid' ? (
+                          <RenderStatus status={"completed"} />
+                        ) : (
+                          <RenderStatus status={"completed"} />
+                        )
+                      }
+                    </td>
+                    <td
+                      scope="row"
+                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
+                    >
+                      <p>{item.cycle ?? 'Net 30'}</p>
+                    </td>
+                    <td
+                      scope="row"
+                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
+                    >
+                      <button
+                        type="button"
+                        className="h-[35px] flex items-center justify-between w-[120px] border-2 border-[#BE7CEC] bg-[#F2E7FD] text-[#BE7CEC] rounded-full px-3"
+                        onClick={() => handleExport(item.id)}
                       >
-                        <p>{item.id}</p>
-                      </td>
-                      <td
-                        scope="row"
-                        className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
-                      >
-                        <p>{item.date}</p>
-                      </td>
-                      <td
-                        scope="row"
-                        className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
-                      >
-                        <p>${item.amount.$numberDecimal ?? 0.00}</p>
-                      </td>
-                      <td
-                        scope="row"
-                        className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
-                      >
-                        <p>{item.method === 'paypal' ? 'Paypal' : 'Not defined'}</p>
-                      </td>
-                      <td
-                        scope="row"
-                        className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
-                      >
-                        {
-                          item.status === 'Unpaid' ? (
-                            <RenderStatus status={"completed"} />
-                          ) : (
-                            <RenderStatus status={"completed"} />
-                          )
-                        }
-                      </td>
-                      <td
-                        scope="row"
-                        className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
-                      >
-                        <p>{item.cycle ?? 'Net 30'}</p>
-                      </td>
-                      <td
-                        scope="row"
-                        className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium`}
-                      >
-                        <button
-                          type="button"
-                          className="h-[35px] flex items-center justify-between w-[120px] border-2 border-[#BE7CEC] bg-[#F2E7FD] text-[#BE7CEC] rounded-full px-3"
+                        <span>Export</span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="18"
+                          viewBox="0 0 19 18"
+                          fill="none"
                         >
-                          <span>Export</span>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="19"
-                            height="18"
-                            viewBox="0 0 19 18"
-                            fill="none"
-                          >
-                            <path
-                              d="M9.0652 8.50373V17.0037M9.0652 17.0037L12.0652 14.0037M9.0652 17.0037L6.0652 14.0037M5.0652 4.03973C5.8135 4.14673 6.5067 4.49421 7.0402 5.02973M14.5652 11.0037C16.0842 11.0037 17.0652 9.77273 17.0652 8.25373C17.0651 7.65234 16.868 7.06756 16.5039 6.58893C16.1397 6.11031 15.6288 5.76424 15.0492 5.60373C14.96 4.48218 14.4952 3.42349 13.7299 2.59882C12.9646 1.77414 11.9435 1.23169 10.8317 1.05915C9.71993 0.886616 8.58246 1.09408 7.60319 1.64802C6.62392 2.20195 5.8601 3.06996 5.4352 4.11173C4.54063 3.86375 3.58418 3.9813 2.77628 4.43851C1.96837 4.89572 1.37518 5.65515 1.1272 6.54972C0.879224 7.4443 0.996772 8.40074 1.45399 9.20865C1.9112 10.0166 2.67063 10.6097 3.5652 10.8577"
-                              stroke="#BE7CEC"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </button>
-                      </td>
-                    </tr>
+                          <path
+                            d="M9.0652 8.50373V17.0037M9.0652 17.0037L12.0652 14.0037M9.0652 17.0037L6.0652 14.0037M5.0652 4.03973C5.8135 4.14673 6.5067 4.49421 7.0402 5.02973M14.5652 11.0037C16.0842 11.0037 17.0652 9.77273 17.0652 8.25373C17.0651 7.65234 16.868 7.06756 16.5039 6.58893C16.1397 6.11031 15.6288 5.76424 15.0492 5.60373C14.96 4.48218 14.4952 3.42349 13.7299 2.59882C12.9646 1.77414 11.9435 1.23169 10.8317 1.05915C9.71993 0.886616 8.58246 1.09408 7.60319 1.64802C6.62392 2.20195 5.8601 3.06996 5.4352 4.11173C4.54063 3.86375 3.58418 3.9813 2.77628 4.43851C1.96837 4.89572 1.37518 5.65515 1.1272 6.54972C0.879224 7.4443 0.996772 8.40074 1.45399 9.20865C1.9112 10.0166 2.67063 10.6097 3.5652 10.8577"
+                            stroke="#BE7CEC"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
                 )
               })
             }
 
             {
-              isLoading && (
+              payments.length == 0 && !isPaymentLoading && (
+                <tr>
+                  <td className="text-center py-3 text-[14px] font-medium last:border-b-0" colSpan="100">
+                    Data not Found!
+                  </td>
+                </tr>
+              )
+            }
+
+            {
+              isPaymentLoading && (
                 <PaymentsSkeletonLoading />
               )
             }

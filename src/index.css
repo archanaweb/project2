@@ -4,9 +4,9 @@
 @tailwind utilities;
 
 *{
-  
   scrollbar-width: thin;
   box-sizing: border-box;
+  scrollbar-color: #FF5300 transparent !important;
 }
 
 .publisher_scroll_clr {

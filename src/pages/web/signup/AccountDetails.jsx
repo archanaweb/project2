@@ -1,14 +1,14 @@
-// import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import NextPreviousBtns from "./NextPreviousBtns";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import { useSignupStepOneMutation } from "../../../services/publisher/signup";
 import { useDispatch, useSelector } from "react-redux";
 import { nextStep } from "../../../features/web/stepperSlice";
-// import ReCAPTCHA from "react-google-recaptcha";
+import ReCAPTCHA from "react-google-recaptcha";
 import { setUserDetails } from "../../../features/publisher/signup/signup-details";
 import { toast } from "react-toastify";
-// import { Riple } from "react-loading-indicators";
+import { Riple } from "react-loading-indicators";
 import Loading from "../../../components/Loading";
 
 // ----------------------------------------------------------------------
@@ -412,12 +412,12 @@ const AccountDetails = () => {
               </div>
 
               <div className="mt-6 flex justify-center recaptchaDiv">
-                {/* <ReCAPTCHA
+                <ReCAPTCHA
                   sitekey={import.meta.env.VITE_GOOGLE_RECAPTCHA_SITE_KEY}
                   onChange={(capValue) => {
                     console.log("capValue: ", capValue);
                   }}
-                /> */}
+                />
               </div>
 
               <NextPreviousBtns disabled={isSubmitting} />

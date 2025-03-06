@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { OfferwallLoading } from "./common/OfferwallLoading";
 import SurveyCard from "./SurveyCard";
 import SurveyModal from "./common/SurveyModal";
+import { useSearchParams } from "react-router-dom";
+import GetIP from "../../../hooks/get-ip";
 
 const Surveys = () => {
   const { isSurveyModal } = useSelector((store) => store.offerwall);
@@ -14,18 +16,23 @@ const Surveys = () => {
   const [isFetching, setIsFetching] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
 
+  const [searchParams] = useSearchParams();
+
+  const pubId = searchParams.get('pubId'); 
+  const appId = searchParams.get('appId'); 
+  const sid = searchParams.get('SID'); 
+  const ip = GetIP();
+
   // Memoize the getSurvey function
   const fetchSurveys = useCallback(
     async (page) => {
       setIsFetching(true);
       try {
-        const response = await getSurveys({
-          uid: "66b22ec15c9428bcfb18ddfb",
-          sid: "bilal",
-          // ip: "182.191.48.99",
-          // type: "All",
-          page,
-        }).unwrap();
+        const values = {uid: pubId, sid, ip, page};
+        if(appId){
+          values.appId = appId;
+        }
+        const response = await getSurveys(values).unwrap();
         setSurveys((prevOffers) => [...prevOffers, ...response.data?.offers]);
         setTotalPages(response?.data.totalPages);
       } catch (error) {

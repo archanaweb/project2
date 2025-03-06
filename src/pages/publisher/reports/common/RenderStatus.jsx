@@ -6,6 +6,8 @@ const RenderStatus = ({status}) => {
   useEffect(() => {
     if (status === "completed")
       setClasses("border-[#00F890] bg-[#EEFFF8] text-[#00F890]");
+    if (status === "reversed")
+      setClasses("border-[#FF2222] bg-[#FFF5F5] text-[#FF2222]");
   }, []);
   return (
     <span

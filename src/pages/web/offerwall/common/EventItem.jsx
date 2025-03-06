@@ -9,7 +9,7 @@ const EventItem = ({eventDetail}) => {
             <EventBulletSVG />
           </span>
           <p className="text-[15px] font-medium m-0 max-sm:text-[12px]">
-            {eventDetail.name ?? ''}
+            {eventDetail.event_name ?? ''}
           </p>
         </div>
         <button
@@ -64,7 +64,7 @@ const EventItem = ({eventDetail}) => {
               </defs>
             </svg>
           </span>
-          <span>{eventDetail.points ?? 0.00}</span>
+          <span>{eventDetail.event_payout ?? 0.00}</span>
         </button>
       </div>
     </div>

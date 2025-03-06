@@ -1,0 +1,1 @@
+export const tabs = ["Offers", "Surveys", "Live Surveys", "Ads"];

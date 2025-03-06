@@ -22,7 +22,7 @@ const TableRowItem = ({ item }) => {
           <img
             src={item.preview ? item.preview : "./publisher/offers/offer1.png"}
             alt="offer-1-img"
-            className="max-h-10 rounded-[3px]"
+            className="w-auto h-auto max-w-[3rem] max-h-[3rem] rounded-[3px]"
           />
           <strong>{item.name ?? ""}</strong>
         </div>
@@ -67,7 +67,7 @@ const TableRowItem = ({ item }) => {
         {item.categories ?? ""}
       </td>
       <td className="border-b border-[#ECECEC] py-3 text-[14px] fnt-medium min-w-[70px]">
-        <p className="text-[#00F890] font-semibold">
+        <p className="text-green-700 font-semibold">
           ${item.credits?.toFixed(2) ?? 0.0}
         </p>
       </td>

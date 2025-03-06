@@ -103,6 +103,7 @@ const EditCampaign = () => {
       const response = await editCampaign(formData).unwrap();
       console.log("response: ", response);
       toast.success(response.message);
+      navigate('/campaigns');
     } catch (error) {
       console.log("Error: ", error);
       toast.error(error.message);

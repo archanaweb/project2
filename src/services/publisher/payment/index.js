@@ -21,7 +21,14 @@ export const paymentApi = createApi({
           body: formData,
         }),
       }),
+      getPdfFile: builder.mutation({
+        query: (formData) => ({
+          url: '/publisher/getPdfFile',  
+          method: 'POST',
+          body: formData,
+        }),
+      }),
   }),
 });
 
-export const { useGetAllPaymentsMutation } = paymentApi
+export const { useGetAllPaymentsMutation, useGetPdfFileMutation } = paymentApi

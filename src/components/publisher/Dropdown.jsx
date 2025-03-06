@@ -20,7 +20,6 @@ const Dropdown = ({
   const handleClickOutside = (event) => {
     if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
       setIsDropdownOpen(false); // Close dropdown if clicking outside
-      setSearchTerm('');
     }
   };
 

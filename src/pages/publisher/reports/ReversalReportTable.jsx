@@ -18,7 +18,7 @@ const columns = [
   { field: "offer_id", headerName: "Offer Id", classes: "min-w-[100px]" },
   { field: "offer_name", headerName: "Offer Name", classes: "min-w-[200px]" },
   {
-    field: "amount",
+    field: "revenue",
     headerName: "Amount",
     classes: "text-[#00F890] font-semibold min-w-[100px]",
   },
@@ -36,7 +36,7 @@ const rows = [
     ip: "192.168.10,1",
     offer_id: 899,
     offer_name: "Hungry Shredder",
-    amount: 0.0,
+    revenue: 0.0,
     status: <RenderStatus status={'completed'} />,
   },
 ];

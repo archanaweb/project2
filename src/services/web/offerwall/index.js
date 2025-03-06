@@ -7,7 +7,7 @@ export const offerwallApi = createApi({
   endpoints: (builder) => ({
     getOffers: builder.mutation({
         query: (params) => ({
-          url: '/offerwall/getAllOfferwall',  
+          url: '/offerwall/getAllOfferOfferwall',  
           method: 'POST',
           body: params,
         }),
@@ -16,6 +16,14 @@ export const offerwallApi = createApi({
     getSurveys: builder.mutation({
         query: (params) => ({
           url: '/offerwall/getSurveyOfferwall',  
+          method: 'POST',
+          body: params,
+        }),
+        invalidatesTags: ['Offers']
+    }),
+    getLiveSurveys: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/getAllLiveOfferOfferWall',  
           method: 'POST',
           body: params,
         }),
@@ -67,4 +75,4 @@ export const offerwallApi = createApi({
   }),
 });
 
-export const { useGetOffersMutation, useGetSurveysMutation, useSendOfferLinkOnEmailMutation, useGetAdsMutation, useGetOfferwallStatsMutation, useGetDemographyQuestionsMutation, useUserDemographyMutation, useClickOfferMutation } = offerwallApi
+export const { useGetOffersMutation, useGetSurveysMutation, useSendOfferLinkOnEmailMutation, useGetAdsMutation, useGetOfferwallStatsMutation, useGetDemographyQuestionsMutation, useUserDemographyMutation, useClickOfferMutation, useGetLiveSurveysMutation } = offerwallApi

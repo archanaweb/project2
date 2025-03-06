@@ -1,0 +1,87 @@
+import { useCallback, useEffect, useState } from "react";
+import LiveSurveyModal from "./common/LiveSurveyModal";
+import { OfferwallLoading } from "./common/OfferwallLoading";
+import LiveSurveyCard from "./LiveSurveyCard";
+import { useSelector } from "react-redux";
+import { useGetLiveSurveysMutation } from "../../../services/web/offerwall";
+import { useSearchParams } from "react-router-dom";
+import GetIP from "../../../hooks/get-ip";
+
+const LiveSurveys = () => {
+  const { isLiveSurveyModal } = useSelector((store) => store.offerwall);
+  const [getLiveSurveys] = useGetLiveSurveysMutation();
+
+  const [page, setPage] = useState(1);
+  const [surveys, setSurveys] = useState([]);
+  const [isFetching, setIsFetching] = useState(false);
+  const [totalPages, setTotalPages] = useState(0);
+
+  const [searchParams] = useSearchParams();
+
+  const pubId = searchParams.get('pubId'); 
+  const appId = searchParams.get('appId'); 
+  const sid = searchParams.get('SID'); 
+  const ip = GetIP();
+
+  // Memoize the getSurvey function
+  const fetchLiveSurveys = useCallback(
+    async (page) => {
+      setIsFetching(true);
+      try {
+        const values = { uid: pubId, sid, ip, page };
+        if (appId) {
+          values.appId = appId;
+        }
+        const response = await getLiveSurveys(values).unwrap();
+        setSurveys((prevOffers) => [...prevOffers, ...response.data?.offers]);
+        setTotalPages(response?.data.totalPages);
+      } catch (error) {
+        console.error("Error fetching Surveys:", error);
+      } finally {
+        setIsFetching(false);
+      }
+    },
+    [getLiveSurveys]
+  );
+
+  useEffect(() => {
+    fetchLiveSurveys(page);
+  }, [fetchLiveSurveys, page]);
+
+  // Scroll to load offers
+  const handleScroll = useCallback(() => {
+    const scrollHeight = document.documentElement.scrollHeight;
+    const currentScroll =
+      window.innerHeight + document.documentElement.scrollTop;
+
+    if (
+      currentScroll + 100 >= scrollHeight &&
+      !isFetching &&
+      page < totalPages
+    ) {
+      setPage((prevPage) => prevPage + 1);
+    }
+  }, [isFetching, page, totalPages]);
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
+  return (
+    <>
+      {surveys?.map((item, index) => {
+        return (
+          <LiveSurveyCard key={item._id + "_" + index} surveyDetails={item} />
+        );
+      })}
+
+      {/* Offerwall Loading */}
+      {isFetching && <OfferwallLoading />}
+
+      {/* Offer Modal */}
+      {isLiveSurveyModal && <LiveSurveyModal />}
+    </>
+  );
+};
+
+export default LiveSurveys;

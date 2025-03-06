@@ -5,14 +5,18 @@ function useDeviceType() {
 
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-
+    
     if (/windows phone/i.test(userAgent)) {
-      setDeviceType("Windows Phone");
-    } else if (/android/i.test(userAgent)) {
       setDeviceType("Android");
-    } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
-      setDeviceType("iOS");
-    } else if (/Win/i.test(userAgent)) {
+    } else if (/Android/i.test(userAgent)) {
+      setDeviceType("Android");
+    } else if (/iPad/.test(userAgent) && !window.MSStream) {
+      setDeviceType("iPad");
+    } else if (/iPhone/.test(userAgent) && !window.MSStream) {
+      setDeviceType("iPhone");
+    } else if (/iPod/.test(userAgent) && !window.MSStream) {
+      setDeviceType("iPod");
+    } else if (/Windows/i.test(userAgent)) {
       setDeviceType("Windows");
     } else {
       setDeviceType("unknown");

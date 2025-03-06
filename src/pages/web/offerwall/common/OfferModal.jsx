@@ -12,38 +12,46 @@ import { useSendOfferLinkOnEmailMutation } from "../../../../services/web/offerw
 import Loading from "../../../../components/Loading";
 import AndroidSVG from "../../../../components/icons/AndroidSVG";
 import useDeviceType from "../../../../hooks/use-device-type";
+import { split } from "postcss/lib/list";
+import { useSearchParams } from "react-router-dom";
+import GetIP from "../../../../hooks/get-ip";
 
 const OfferModal = () => {
   const dispatch = useDispatch();
   const { offerModalDetails } = useSelector((store) => store.offerwall);
-  const [sendOfferLinkOnEmail, { isLoading }] =
-    useSendOfferLinkOnEmailMutation();
+  const [sendOfferLinkOnEmail, { isLoading }] = useSendOfferLinkOnEmailMutation();
+
+  const [searchParams] = useSearchParams();
 
   const deviceType = useDeviceType();
+  const pubId = searchParams.get('pubId'); 
+  const appId = searchParams.get('appId'); 
+  const sid = searchParams.get('SID'); 
+  const ip = GetIP();
 
   const splitString = offerModalDetails.offer_requirements ? offerModalDetails.offer_requirements
     ?.split("Confirms")
     .map((str) => str.replace(/^"|"$/g, "").trim()) : null;
 
-  const events = JSON.parse(offerModalDetails.adgatemedia_events);
+  const events = offerModalDetails.offer_events;
   const initialValues = {
     email: "",
     offer_id: offerModalDetails._id ?? "",
-    device: "Windows",
-    uid: "6707610d99feab84d1013334",
-    ip: "12:12:1:0",
-    sid: "testing",
+    device: deviceType ?? '',
+    uid: pubId,
+    ip: ip,
+    sid,
     sid2: "",
     sid3: "",
     sid4: "",
     sid5: "",
-    app_id: "",
     credits: offerModalDetails.credits ?? 0.0,
+    // "app_id" : "ID_9ef48bc73330ffba9179cc6c8d025655",
+    // "country" : "US",
+    // "ref_credits" : 10,
+    // "referrer_url" : "www.hello.com"
   };
 
-  const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-
-  console.log("userAgent: ", userAgent);
 
   const validationSchema = Yup.object().shape({
     email: Yup.string().email("Invalid email").required("Email is required"),
@@ -51,11 +59,7 @@ const OfferModal = () => {
     device: Yup.string().required("Device is required"),
   });
 
-  const offerLink = `${window.location.href}/click-offer?offer_id=${
-    offerModalDetails._id
-  }&uid=66b22ec15c9428bcfb18ddfb&sid=testing&sid2=&sid3=&sid4=&sid5=&app_id=&credits=${
-    offerModalDetails.credits ?? 0.0
-  }`;
+  const offerLink = `${window.location.href}/click-offer?offer_id=${offerModalDetails._id}&uid=66b22ec15c9428bcfb18ddfb&sid=${sid}&sid2=&sid3=&sid4=&sid5=&app_id=${appId}&credits=${offerModalDetails.credits ?? 0.0}`;
 
   const handleSubmit = async (values, { setSubmitting, resetForm }) => {
     setSubmitting(true);
@@ -74,17 +78,20 @@ const OfferModal = () => {
 
   const handleStartOffer = async () => {
     const values = {
-      offer_id: surveyModalDetails._id ?? "",
-      uid: "6707610d99feab84d1013334",
-      ip: "12:12:1:0",
-      sid: "testing",
+      offer_id: offerModalDetails._id ?? "",
+      uid: pubId,
+      ip: ip,
+      sid,
       sid2: "",
       sid3: "",
       sid4: "",
       sid5: "",
-      app_id: "", // ID_9ef48bc73330ffba9179cc6c8d025655
-      credits: surveyModalDetails.credits ?? 0,
+      credits: offerModalDetails.credits ?? 0,
     };
+
+    if(appId){
+      values.app_id = appId;
+    }
 
     const queryParams = new URLSearchParams(values);
     const url = `/click-offer?${queryParams.toString()}`;
@@ -142,7 +149,8 @@ const OfferModal = () => {
               >
                 <JamSvg />
                 <span>
-                  {events?.reduce((sum, item) => sum + (item.points ?? 0), 0)}
+                  {/* {events?.reduce((sum, item) => sum + (item.event_payout ?? 0), 0)} */}
+                  {offerModalDetails.credits ? offerModalDetails.credits.toFixed(2) : 0.00}
                 </span>
               </button>
             </div>
@@ -163,7 +171,8 @@ const OfferModal = () => {
           >
             <JamSvg />
             <span>
-              {events?.reduce((sum, item) => sum + (item.points ?? 0), 0)}
+              {/* {events?.reduce((sum, item) => sum + (item.points ?? 0), 0)} */}
+              {offerModalDetails.credits ? offerModalDetails.credits.toFixed(2) : 0.00}
             </span>
           </button>
         </div>
@@ -190,19 +199,26 @@ const OfferModal = () => {
           <h4 className="text-[15px] font-bold leading-[24.75px] pl-4 relative mt-[60px] before:content-[''] before:block before:h-[8px] before:w-[8px] before:bg-[#FF5300] before:rounded-full before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 max-sm:text-[13px]">
             Requirement:
           </h4>
-
           {
-            splitString != null && (
-              <p className="text-[15px] font-normal leading-[19.29px] m-0 max-sm:text-[12px]">
-                {splitString[0] && splitString[0].trim()}
-                {splitString[1] && (
-                  <strong className="text-[#ff5300]">
-                    {` "Confirms ${splitString[1]}"`}
-                  </strong>
-                )}
-              </p>
+            splitString[0] != 'NULL' && splitString[1] != 'NULL' && (
+              <>
+      
+                {
+                  splitString != null && (
+                    <p className="text-[15px] font-normal leading-[19.29px] m-0 max-sm:text-[12px]">
+                      {splitString[0] && splitString[0].trim()}
+                      {splitString[1] && (
+                        <strong className="text-[#ff5300]">
+                          {` "Confirms ${splitString[1]}"`}
+                        </strong>
+                      )}
+                    </p>
+                  )
+                }
+              </>
             )
           }
+
 
           {events?.map((item) => {
             return <EventItem key={item.id} eventDetail={item} />;

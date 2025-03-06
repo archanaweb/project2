@@ -22,7 +22,7 @@ const PublisherLayout = () => {
     if (!token) {
       navigate('/login');
     }
-  }, [token, navigate]);
+  }, [location.pathname])
 
   const media991px = useMediaQuery("(max-width: 991px)");
 

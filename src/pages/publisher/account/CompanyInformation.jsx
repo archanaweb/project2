@@ -3,12 +3,14 @@ import FormControl from "../../../components/publisher/FormControl";
 import FormSelect from "../../../components/publisher/FormSelect";
 import * as Yup from "yup";
 import {
-  useAccountDetailsQuery,
   useUpdateCompanyDetailMutation,
 } from "../../../services/publisher/account-setting";
 import { toast } from "react-toastify";
 import Loading from "../../../components/Loading";
-import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { updateObjectValue } from "../../../hooks/update-object-value";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../../../features/publisher/user-detail";
 
 // Currency Type Options
 const currencyTypeOptions = [
@@ -57,9 +59,9 @@ const validationSchema = Yup.object().shape({
   c_last_name: Yup.string().required("Last Name is required"),
   company_name: Yup.string().required("Company Name is required"),
   c_tax_number: Yup.string().required("Tax Number is required"),
-  c_country: Yup.string().required("Country is required"),
-  c_city: Yup.string().required("City is required"),
-  c_zip: Yup.string().required("Zip Code is required"),
+  // c_country: Yup.string().required("Country is required"),
+  // c_city: Yup.string().required("City is required"),
+  // c_zip: Yup.string().required("Zip Code is required"),
   c_telegram: Yup.string().required("Telegram handle is required"),
   c_phone: Yup.string().required("Phone number is required"),
   currency: Yup.string().required("Currency is required"),
@@ -67,38 +69,43 @@ const validationSchema = Yup.object().shape({
 });
 
 const CompanyInformation = () => {
-  const [updateCompanyDetail, { isLoading, isSuccess, isError }] =
-    useUpdateCompanyDetailMutation();
-  const { data: accountDetails, isLoading: isAccountDetailsLoading } =
-    useAccountDetailsQuery();
+  const dispatch = useDispatch();
+  const [updateCompanyDetail, { isLoading }] = useUpdateCompanyDetailMutation();
 
-  const { userData } = useSelector((store) => store.publisherUserData);
+  const [accountDetails, setAccountDetails] = useState(JSON.parse(localStorage.getItem('userData')).user ?? {});
 
-  console.log("accountDetails: ", accountDetails);
+  const [refresh, setRefresh] = useState(false);
+
+  useEffect(() => {
+    setAccountDetails(JSON.parse(localStorage.getItem('userData')).user ?? {});        
+  }, [refresh]);
 
   // Initial values for form fields
   const initialValues = {
-    c_first_name: accountDetails?.data.c_first_name ?? "",
-    c_last_name: accountDetails?.data.c_last_name ?? "",
-    company_name: accountDetails?.data.company_name ?? "",
-    c_tax_number: accountDetails?.data.c_tax_number ?? "",
-    c_country: accountDetails?.data.c_country ?? "",
-    c_city: accountDetails?.data.c_city ?? "",
-    c_zip: accountDetails?.data.c_zip ?? "",
-    c_telegram: accountDetails?.data.c_telegram ?? "",
-    c_phone: accountDetails?.data.c_phone ?? "",
-    currency: accountDetails?.data.currency ?? "PKR",
-    currency_type: accountDetails?.data.currency_type ?? "Invoice Payment",
+    c_first_name: accountDetails?.c_first_name ?? "",
+    c_last_name: accountDetails?.c_last_name ?? "",
+    company_name: accountDetails?.company_name ?? "",
+    c_tax_number: accountDetails?.c_tax_number ?? "",
+    c_country: accountDetails?.c_country ?? "",
+    c_city: accountDetails?.c_city ?? "",
+    c_zip: accountDetails?.c_zip ?? "",
+    c_telegram: accountDetails?.c_telegram ?? "",
+    c_phone: accountDetails?.c_phone ?? "",
+    currency: accountDetails?.currency ?? "PKR",
+    currency_type: accountDetails?.currency_type ?? "Invoice Payment",
   };
 
   const handleCompanyInformation = async (values, { setSubmitting }) => {
-    console.log("Submitted values: ", values);
     setSubmitting(true);
-
     try {
-      const response = await updateCompanyDetail().unwrap();
-      console.log("response: ", response);
+      const response = await updateCompanyDetail(values).unwrap();
+      const newValue = updateObjectValue(accountDetails, 'user', response.data); 
+      localStorage.setItem('userData', JSON.stringify(newValue));
 
+      dispatch(setUserData(newValue));
+
+      setRefresh(!refresh);
+      
       toast.success("Company detail updated successfully.");
     } catch (error) {
       console.log("Error: ", error);
@@ -106,8 +113,6 @@ const CompanyInformation = () => {
     } finally {
       setSubmitting(false);
     }
-
-    // You can perform the post request here
   };
 
   if (isLoading) {
@@ -119,6 +124,7 @@ const CompanyInformation = () => {
       initialValues={initialValues}
       validationSchema={validationSchema}
       onSubmit={handleCompanyInformation}
+      enableReinitialize={true}
     >
       {({ isSubmitting }) => {
         return (
@@ -171,6 +177,7 @@ const CompanyInformation = () => {
                 id={"c_country"}
                 name={"c_country"}
                 type={"text"}
+                readOnly={true}
               />
               {/* State */}
               <div className="">
@@ -182,8 +189,9 @@ const CompanyInformation = () => {
                   id="state"
                   name="state"
                   placeholder="Uttar Pradesh"
-                  value={userData.user?.state ?? ""}
+                  value={accountDetails?.state ?? ""}
                   className="mt-1 border border-[#E1E1E1] rounded-full w-full h-[35px] px-4 text-sm focus:outline-[#ff5300]"
+                  readOnly={true}
                 />
               </div>
               <div className="grid md:grid-cols-2 grid-cols-1 gap-x-6 gap-y-4">
@@ -194,6 +202,7 @@ const CompanyInformation = () => {
                   id={"c_city"}
                   name={"c_city"}
                   type={"text"}
+                  readOnly={true}
                 />
                 <Field
                   component={FormControl}
@@ -202,6 +211,7 @@ const CompanyInformation = () => {
                   id={"c_zip"}
                   name={"c_zip"}
                   type={"text"}
+                  readOnly={true}
                 />
               </div>
               <Field

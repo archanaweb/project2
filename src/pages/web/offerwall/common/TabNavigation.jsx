@@ -1,8 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import useMediaQuery from "../../../../hooks/use-media-query";
 import { setTab } from "../../../../features/web/offerwallSlice";
-
-const tabs = ["Offers", "Surveys", "Live Surveys", "Ads"];
+import { tabs } from "../../../../constents/Offerwall-tabs";
 
 const TabNavigation = () => {
   const dispatch = useDispatch();

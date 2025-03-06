@@ -1,9 +1,32 @@
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import AdsConversionsSVG from "../../../components/icons/AdsConversionsSVG";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { useLatestAdsConversionDashboardMutation } from "../../../services/publisher/dashboard";
 
-const AdLatestConversion = ({ response, isLoading }) => {
+const AdLatestConversion = () => {
   const navigate = useNavigate();
+
+  
+  const [latestConversionDashboard, {isLoading}] = useLatestAdsConversionDashboardMutation();
+
+  const [latestAdsConversion, setLatestAdsConversion] = useState([]);
+
+  const { selectedApp } = useSelector((store) => store.publisherAppChanger);
+
+  const fetchAdsLatestCoversions = async() => {
+    try {
+      const response = await latestConversionDashboard({app_id: selectedApp?._id});
+      setLatestAdsConversion(response?.data ?? []);
+    } catch (error) {
+      console.log('Error: ', error.message);
+    }
+  }
+
+  useEffect(() => {
+    fetchAdsLatestCoversions();
+  }, [selectedApp]);
   
   return (
     <div className="bg-white shadow-[0_4px_60px_0_#eeeeee80] rounded-lg p-4 w-full">
@@ -52,7 +75,7 @@ const AdLatestConversion = ({ response, isLoading }) => {
                 </div>
               </div>
             ))
-          : response.data?.latestAdsConversion.map((item) => (
+          : latestAdsConversion.data?.map((item) => (
               <div
                 key={item.id}
                 className="flex items-center justify-between"
