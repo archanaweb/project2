@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
   tab: 'Offers',
@@ -12,7 +12,14 @@ const initialState = {
   liveSurveyModalDetails: {},
   adsModalDetails: {},
   deviceType: 'All',
+  ip: '',
 }
+
+export const fetchIP = createAsyncThunk("ip/fetchIP", async () => {
+  const response = await fetch("https://api64.ipify.org?format=json");
+  const data = await response.json();
+  return data.ip; // Return IP address
+});
 
 export const offerwallSlice = createSlice({
   name: 'offerwall',
@@ -71,6 +78,20 @@ export const offerwallSlice = createSlice({
     setDeviceType: (state, action) => {
       state.deviceType = action.payload;
     }
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchIP.pending, (state) => {
+        // state.loading = true;
+      })
+      .addCase(fetchIP.fulfilled, (state, action) => {
+        // state.loading = false;
+        state.ip = action.payload;
+      })
+      .addCase(fetchIP.rejected, (state, action) => {
+        // state.loading = false;
+        state.error = action.error.message;
+      });
   },
 })
 

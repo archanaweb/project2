@@ -5,11 +5,10 @@ import OfferCard from "./OfferCard";
 import OfferModal from "./common/OfferModal";
 import { OfferwallLoading } from "./common/OfferwallLoading";
 import { useSearchParams } from "react-router-dom";
-import useGetIP from "../../../hooks/get-ip";
 import OfferwallError from "./common/OfferwallError";
 
 const Offers = () => {
-  const { isOfferModal, deviceType } = useSelector((store) => store.offerwall);
+  const { isOfferModal, deviceType, ip } = useSelector((store) => store.offerwall);
   const [getOffers] = useGetOffersMutation();
 
   const [page, setPage] = useState(1);
@@ -19,10 +18,10 @@ const Offers = () => {
 
   const [searchParams] = useSearchParams();
 
+  console.log('ip: ', ip);
   const pubId = searchParams.get('pubId'); 
   const appId = searchParams.get('appId'); 
   const sid = searchParams.get('SID'); 
-  const ip = useGetIP();
 
   // Memoize the getOffers function
   const fetchOffers = useCallback(
@@ -74,8 +73,6 @@ const Offers = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
-
-  if(ip == '') return (<OfferwallError error="Ip not found" />);
 
   return (
     <>

@@ -1,5 +1,5 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import ReCAPTCHA from "react-google-recaptcha";
+// import ReCAPTCHA from "react-google-recaptcha";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import * as Yup from 'yup';
@@ -166,14 +166,14 @@ const Login = () => {
                               </div>
                             </div>
                             <div className="mt-6 flex justify-center recaptchaDiv">
-                              <ReCAPTCHA
+                              {/* <ReCAPTCHA
                                 sitekey={
                                   import.meta.env.VITE_GOOGLE_RECAPTCHA_SITE_KEY
                                 }
                                 onChange={(capValue) => {
                                   console.log("capValue: ", capValue);
                                 }}
-                              />
+                              /> */}
                             </div>
                             <div className="mt-4">
                               <button
