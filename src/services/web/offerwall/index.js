@@ -73,7 +73,14 @@ export const offerwallApi = createApi({
           body: params,
         }),
     }),
+    sendComplaint: builder.mutation({
+        query: (params) => ({
+          url: '/offerwall/sendComplaint',  
+          method: 'POST',
+          body: params,
+        }),
+    }),
   }),
 });
 
-export const { useGetOffersMutation, useGetSurveysMutation, useSendOfferLinkOnEmailMutation, useGetAdsMutation, useGetOfferwallStatsMutation, useGetDemographyQuestionsMutation, useUserDemographyMutation, useClickOfferMutation, useGetLiveSurveysMutation } = offerwallApi
+export const { useGetOffersMutation, useGetSurveysMutation, useSendOfferLinkOnEmailMutation, useGetAdsMutation, useGetOfferwallStatsMutation, useGetDemographyQuestionsMutation, useUserDemographyMutation, useClickOfferMutation, useGetLiveSurveysMutation, useSendComplaintMutation } = offerwallApi

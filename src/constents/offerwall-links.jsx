@@ -10,19 +10,25 @@ const offerwallLinks = [
         id: 1,
         icon: <ScoreSVG />,
         title: 'Score',
-        link: '#',
+        link: `/offerwall${location.search ?? ''}`,
     },
     {
         id: 2,
         icon: <EarnPointSVG/>,
         title: 'Earn Points',
-        link: '/offerwall',
+        link: `/offerwall${location.search ?? ''}`,
     },
     {
         id: 1,
         icon: <RewardScreenSVG />,
         title: 'Reward Status',
-        link: '/reward-status',
+        link: `/reward-status${location.search ?? ''}`,
+    },
+    {
+        id: 1,
+        icon: <TermsAndConditionsSVG />,
+        title: 'Complaint Section',
+        link: `/complaints${location.search ?? ''}`,
     },
     {
         id: 1,

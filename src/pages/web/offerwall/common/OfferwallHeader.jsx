@@ -3,7 +3,7 @@ import CloseSVG from "../../../../components/icons/CloseSVG";
 import { useDispatch } from "react-redux";
 import { handleDemographyModal } from "../../../../features/web/offerwallSlice";
 import offerwallLinks from "../../../../constents/offerwall-links";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useGetOfferwallStatsMutation } from "../../../../services/web/offerwall";
 import { toast } from "react-toastify";
 
@@ -11,6 +11,12 @@ const OfferwallHeader = () => {
   const [getOfferwallStats, {isLoading: isOfferwallStatLoading}] = useGetOfferwallStatsMutation();
   const dispatch = useDispatch();
   // ------------------------------------
+
+  const [searchParams] = useSearchParams();
+
+  const pubId = searchParams.get("pubId");
+  const appId = searchParams.get("appId");
+  const sid = searchParams.get("SID");
 
   const [offerwallStats, setOfferwallStats] = useState({});
   const [isSidebar, setIsSidebar] = useState(false);
@@ -46,8 +52,8 @@ const OfferwallHeader = () => {
   const fetchOfferwallStats = async() => {
     try {
       const response = await getOfferwallStats({
-        uid : "66b22ec15c9428bcfb18ddfb",
-        sid : "bilal"
+        uid : pubId ?? '',
+        sid : sid ?? ''
     }).unwrap(); 
 
     console.log('response: ', response);
@@ -179,7 +185,7 @@ const OfferwallHeader = () => {
       <div
         className={`w-[300px] bg-white fixed ${
           isSidebar ? "left-0 shadow-lg" : "-left-[350px]"
-        } top-0 transition-all h-full z-10`}
+        } top-0 transition-all h-full z-10 overflow-y-scroll duration-[500ms]`}
       >
         <div className={`${isSidebar ? '' : 'hidden'} fixed top-0 left-0 w-full h-full backdrop-sepia-0 bg-white/50 backdrop-blur -z-10`} onClick={handleSidebar}></div>
         <div className="flex justify-end p-4">
@@ -193,13 +199,13 @@ const OfferwallHeader = () => {
         </div>
         <div className="p-[1rem_2rem] offerwall_siderbar">
           {
-            offerwallLinks.map((item) => {
+            offerwallLinks.map((item, index) => {
               return (
-                <Link to={item.link} key={item.title} className="p-[20px_0] m-[10px_0] text-[15px] border-b font-semibold flex items-center" onClick={handleSidebar}>
+                <Link to={item.link} key={item.title} className={`p-[20px_0] m-[10px_0] text-[15px] font-semibold flex items-center ${index == offerwallLinks.length -1 ? '' : 'border-b'}`} onClick={handleSidebar}>
                   <span>
                     {item.icon}
                   </span>
-                  <span className="ml-[20px]">{item.title}</span>
+                  <span className="ml-[20px]">{item.title != 'Score' ? item.title : sid }</span>
                 </Link>
               )
             })

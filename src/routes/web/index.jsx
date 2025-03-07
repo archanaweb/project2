@@ -11,6 +11,7 @@ import TermsAndConditions from "../../pages/web/terms/TermsAndConditions";
 import Loading from "../../components/Loading";
 import ClickOffer from "../../pages/web/offerwall/ClickOffer";
 import GSAP from "../../pages/web/gsap/GSAP";
+import Complaint from "../../pages/web/complaint/Complaint";
 
 // Lazy load the WebOfferwallLayout correctly
 export const WebOfferwallLayout = lazy(() => import('../../layouts/web/WebOfferwallLayout'));
@@ -59,6 +60,18 @@ export const webRoutes = [
     ),
     children: [
       { index: true, element: <RewardStatus /> },
+    ]
+  },
+  {
+    id: 'webComplaintSectionRoute',
+    path: '/complaints',
+    element: (
+      <Suspense fallback={<Loading />}>
+        <WebOfferwallLayout />
+      </Suspense>
+    ),
+    children: [
+      { index: true, element: <Complaint /> },
     ]
   }
 ];
