@@ -5,6 +5,7 @@ import { OfferwallLoading } from "./common/OfferwallLoading";
 import SurveyCard from "./SurveyCard";
 import SurveyModal from "./common/SurveyModal";
 import { useSearchParams } from "react-router-dom";
+import OfferwallError from "./common/OfferwallError";
 
 const Surveys = () => {
   const { isSurveyModal, ip } = useSelector((store) => store.offerwall);
@@ -67,6 +68,12 @@ const Surveys = () => {
       {surveys?.map((item, index) => {
         return <SurveyCard key={item._id + "_" + index} surveyDetails={item} />;
       })}
+
+      {
+        surveys.length == 0 && (
+          <OfferwallError error={`We could'nt find a surveys for your profile.`} />
+        )
+      }
 
       {/* Offerwall Loading */}
       {isFetching && <OfferwallLoading />}

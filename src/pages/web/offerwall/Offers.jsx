@@ -6,6 +6,7 @@ import OfferModal from "./common/OfferModal";
 import { OfferwallLoading } from "./common/OfferwallLoading";
 import { useSearchParams } from "react-router-dom";
 import { fetchIP } from "../../../features/web/offerwallSlice";
+import OfferwallError from "./common/OfferwallError";
 
 const Offers = () => {
   const dispatch = useDispatch();
@@ -66,6 +67,7 @@ const Offers = () => {
       fetchOffers(page, deviceType);
     }
   }, [fetchOffers, page, deviceType, ip]);
+  const isTrue = true;
 
   // Scroll to load offers
   const handleScroll = useCallback(() => {
@@ -82,11 +84,18 @@ const Offers = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
+
   return (
     <>
       {offers?.map((item, index) => (
         <OfferCard key={item._id + "_" + index} offerDetails={item} />
       ))}
+
+      {
+        offers.length == 0 && (
+          <OfferwallError error={`We could'nt find a offers for your profile.`} />
+        )
+      }
 
       {/* Offerwall Loading */}
       {isFetching && <OfferwallLoading />}

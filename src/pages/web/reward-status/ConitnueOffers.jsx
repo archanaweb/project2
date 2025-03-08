@@ -5,7 +5,9 @@ import ContinuesOfferCard from "./common/ContinuesOfferCard";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { setContinuesOffers } from "../../../features/web/rewardScreenSlice";
-import RecordNotFound from "../../../components/web/RecordNotFound";
+// import RecordNotFound from "../../../components/web/RecordNotFound";
+import { useSearchParams } from "react-router-dom";
+import OfferwallError from "../offerwall/common/OfferwallError";
 
 const ConitnueOffers = () => {
   const {conituesOffers} = useSelector((store) => store.rewardScreen); 
@@ -13,11 +15,15 @@ const ConitnueOffers = () => {
 
   const dispatch = useDispatch();
 
+  const [searchParams] = useSearchParams();
+  const pubId = searchParams.get('pubId');
+  const sid = searchParams.get('SID');
+
   const fetchConituesOffers = async () => {
     try {
       const response = await getRewardStatusOffers({
-        pubid: "6707610d99feab84d1013334",
-        sid: "testing",
+        pubid: pubId ?? '',
+        sid: sid ?? '',
         status: "continue",
       }).unwrap();
 
@@ -41,7 +47,7 @@ const ConitnueOffers = () => {
 
   if(conituesOffers.length === 0){
     return (
-      <RecordNotFound />
+      <OfferwallError error={'We couldnt find any offer or survey for your profile.'} />
     )
   }
 

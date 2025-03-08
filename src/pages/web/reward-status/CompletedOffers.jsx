@@ -6,6 +6,8 @@ import { setCompletedOffers } from "../../../features/web/rewardScreenSlice";
 import { toast } from "react-toastify";
 import { useGetRewardStatusOffersMutation } from "../../../services/web/reward-status";
 import RecordNotFound from "../../../components/web/RecordNotFound";
+import { useSearchParams } from "react-router-dom";
+import OfferwallError from "../offerwall/common/OfferwallError";
 
 
 const CompletedOffers = () => {
@@ -14,11 +16,15 @@ const CompletedOffers = () => {
 
   const dispatch = useDispatch();
 
+  const [searchParams] = useSearchParams();
+  const pubId = searchParams.get('pubId');
+  const sid = searchParams.get('SID');
+
   const fetchCompletedOffers = async () => {
     try {
       const response = await getRewardStatusOffers({
-        pubid: "6707610d99feab84d1013334",
-        sid: "testing",
+        pubid: pubId ?? '',
+        sid: sid ?? '',
         status: "completed",
       }).unwrap();
 
@@ -42,7 +48,7 @@ const CompletedOffers = () => {
 
   if(completedOffers.length === 0){
     return (
-      <RecordNotFound />
+      <OfferwallError error={'We couldnt find any offer or survey for your profile.'} />
     )
   }
   

@@ -5,6 +5,7 @@ import LiveSurveyCard from "./LiveSurveyCard";
 import { useSelector } from "react-redux";
 import { useGetLiveSurveysMutation } from "../../../services/web/offerwall";
 import { useSearchParams } from "react-router-dom";
+import OfferwallError from "./common/OfferwallError";
 
 const LiveSurveys = () => {
   const { isLiveSurveyModal, ip } = useSelector((store) => store.offerwall);
@@ -72,6 +73,12 @@ const LiveSurveys = () => {
           <LiveSurveyCard key={item._id + "_" + index} surveyDetails={item} />
         );
       })}
+
+      {
+        surveys.length == 0 && (
+          <OfferwallError error={`We could'nt find a live surveys for your profile.`} />
+        )
+      }
 
       {/* Offerwall Loading */}
       {isFetching && <OfferwallLoading />}

@@ -6,6 +6,7 @@ import AdModal from "./common/AdModal";
 import AdCard from "./common/AdCard";
 import { useSearchParams } from "react-router-dom";
 import GetIP from "../../../hooks/get-ip";
+import OfferwallError from "./common/OfferwallError";
 
 const Ads = () => {
   const { isAdsModal } = useSelector((store) => store.offerwall);
@@ -66,6 +67,13 @@ const Ads = () => {
       {ads?.map((item, index) => {
         return <AdCard key={item._id + "_" + index} adDetails={item} />;
       })}
+
+      {
+        ads.length == 0 && (
+          <OfferwallError error={`We could'nt find a ads for your profile.`} />
+        )
+      }
+
       {/* Offerwall Loading */}
       {isFetching && <OfferwallLoading />}
       {/* Ad Modal */}
