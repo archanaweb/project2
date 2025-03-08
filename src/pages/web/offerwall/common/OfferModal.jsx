@@ -15,11 +15,14 @@ import useDeviceType from "../../../../hooks/use-device-type";
 import { split } from "postcss/lib/list";
 import { useSearchParams } from "react-router-dom";
 import GetIP from "../../../../hooks/get-ip";
+import ChromeSVG from "../../../../components/icons/ChromeSVG";
 
 const OfferModal = () => {
   const dispatch = useDispatch();
   const { offerModalDetails } = useSelector((store) => store.offerwall);
   const [sendOfferLinkOnEmail, { isLoading }] = useSendOfferLinkOnEmailMutation();
+
+  console.log('offerModalDetails: ', offerModalDetails);
 
   const [searchParams] = useSearchParams();
 
@@ -119,7 +122,7 @@ const OfferModal = () => {
           <div className="min-w-[140px] h-[140px] rounded-[8px] overflow-hidden max-w-[140px] max-sm:min-w-[73px] max-sm:h-[73px] max-sm:max-w-[73px]">
             <img
               src={
-                offerModalDetails?.preview ??
+                offerModalDetails?.preview == '' ? offerModalDetails?.preview : 
                 "https://main-p.agmcdn.com/pkH1Igx62ickU12WRcNiyPtZX8zlz8YQ3WBlx42i.gif"
               }
               className="w-full object-fit"
@@ -139,9 +142,12 @@ const OfferModal = () => {
               <span className="p-3 shadow-md rounded-lg bg-white">
                 {offerModalDetails.browsers === "Android" ? (
                   <AndroidSVG />
-                ) : (
+                ) : offerModalDetails.browsers === "IOS" ? (
                   <AppleSVG />
-                )}
+                ) : (
+                  <ChromeSVG />
+                )
+              }
               </span>
               <button
                 type="button"
@@ -161,9 +167,12 @@ const OfferModal = () => {
           <span className="p-2 shadow-md rounded-lg bg-white">
             {offerModalDetails.browsers === "Android" ? (
               <AndroidSVG />
-            ) : (
+            ) : offerModalDetails.browsers === "IOS" ? (
               <AppleSVG />
-            )}
+            ) : (
+              <ChromeSVG />
+            )
+          }
           </span>
           <button
             type="button"
@@ -227,10 +236,10 @@ const OfferModal = () => {
           <div className="block w-full h-[1px] bg-[#E7E7E7] my-[1.5rem]"></div>
 
           {/* qr code and send email */}
-          {offerModalDetails.browsers === deviceType ? (
+          {offerModalDetails.browsers === deviceType || offerModalDetails.browsers === 'All' ? (
             <button
               type="button"
-              className="mt-[80px] border-0 outline-0 min-w-[320px] w-full h-[45px] rounded-full p-4 flex items-center justify-center bg-[#FF641A] shadow-[-3px_2px_5px_0px_#FF641A33] text-[15px] text-white font-medium max-sm:min-w-0 max-sm:max-h-[35px] max-sm:text-[13px] max-w-[500px] mx-auto"
+              className="mt-[0px] border-0 outline-0 min-w-[320px] w-full h-[45px] rounded-full p-4 flex items-center justify-center bg-[#FF641A] shadow-[-3px_2px_5px_0px_#FF641A33] text-[15px] text-white font-medium max-sm:min-w-0 max-sm:max-h-[35px] max-sm:text-[13px] max-w-[500px] mx-auto"
               onClick={handleStartOffer}
             >
               Earn

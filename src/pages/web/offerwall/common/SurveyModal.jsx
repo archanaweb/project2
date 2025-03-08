@@ -5,20 +5,21 @@ import { handleSurveyModal } from "../../../../features/web/offerwallSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import GetIP from "../../../../hooks/get-ip";
+import AndroidSVG from "../../../../components/icons/AndroidSVG";
+import ChromeSVG from "../../../../components/icons/ChromeSVG";
 
 const SurveyModal = () => {
-
   const dispatch = useDispatch();
   const { surveyModalDetails } = useSelector((store) => store.offerwall);
   const [searchParams] = useSearchParams();
-  const pubId = searchParams.get('pubId');
-  const appId = searchParams.get('appId');
-  const sid = searchParams.get('SID');
+  const pubId = searchParams.get("pubId");
+  const appId = searchParams.get("appId");
+  const sid = searchParams.get("SID");
   const ip = GetIP();
 
-  const handleStartOffer = async() => {
+  const handleStartOffer = async () => {
     const values = {
-      offer_id: surveyModalDetails._id ?? '',
+      offer_id: surveyModalDetails._id ?? "",
       uid: pubId,
       ip,
       sid,
@@ -27,20 +28,18 @@ const SurveyModal = () => {
       sid4: "",
       sid5: "",
       credits: surveyModalDetails.credits ?? 0,
-    }
+    };
 
-    if(appId){
+    if (appId) {
       values.appId = appId;
     }
-
 
     const queryParams = new URLSearchParams(values);
     const url = `/click-offer?${queryParams.toString()}`;
 
-    window.open(url, "_blank", "noopener,noreferrer")
-    return 
-  }
-
+    window.open(url, "_blank", "noopener,noreferrer");
+    return;
+  };
 
   return (
     <div className="fixed top-0 left-0 backdrop-sepia-0 bg-white/50 backdrop-blur h-full w-full offerwall_modal_scroll">
@@ -75,14 +74,24 @@ const SurveyModal = () => {
 
             <div className="flex justify-end items-center gap-8 max-sm:hidden">
               <span className="p-3 shadow-md rounded-lg bg-white">
-                All
+                {surveyModalDetails.browsers === "Android" ? (
+                  <AndroidSVG />
+                ) : surveyModalDetails.browsers === "IOS" ? (
+                  <AppleSVG />
+                ) : (
+                  <ChromeSVG />
+                )}
               </span>
               <button
                 type="button"
                 className="border-2 border-[#FF641A] min-h-[45px] min-w-[144px] rounded-[22.5px] bg-[#FFF3EC] shadow-[3px_2px_8px_0px_#FFFFFFCC,_-3px_2px_5px_0px_#FF641A33] text-[#FF5300] text-[15px] font-medium font-montserrat leading-[18.29px] flex items-center justify-center gap-[10px]"
               >
                 <JamSvg />
-                <span>{surveyModalDetails.credits ? surveyModalDetails.credits.toFixed(2) : 0.00}</span>
+                <span>
+                  {surveyModalDetails.credits
+                    ? surveyModalDetails.credits.toFixed(2)
+                    : 0.0}
+                </span>
               </button>
             </div>
           </div>
@@ -90,7 +99,13 @@ const SurveyModal = () => {
 
         <div className="flex justify-between items-center gap-8 sm:hidden mt-2">
           <span className="p-2 shadow-md rounded-lg bg-white">
-            <AppleSVG />
+            {surveyModalDetails.browsers === "Android" ? (
+              <AndroidSVG />
+            ) : surveyModalDetails.browsers === "IOS" ? (
+              <AppleSVG />
+            ) : (
+              <ChromeSVG />
+            )}
           </span>
           <button
             type="button"
@@ -122,7 +137,6 @@ const SurveyModal = () => {
           <button
             type="button"
             className="mt-[80px] border-0 outline-0 min-w-[320px] w-full h-[45px] rounded-full p-4 flex items-center justify-center bg-[#FF641A] shadow-[-3px_2px_5px_0px_#FF641A33] text-[15px] text-white font-medium max-sm:min-w-0 max-sm:max-h-[35px] max-sm:text-[13px] max-w-[500px] mx-auto"
-
             onClick={handleStartOffer}
           >
             Earn

@@ -4,6 +4,8 @@ import useMediaQuery from "../../../../hooks/use-media-query";
 import { useState, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setDeviceType } from "../../../../features/web/offerwallSlice";
+import ChromeSVG from "../../../../components/icons/ChromeSVG";
+import useDeviceType from "../../../../hooks/use-device-type";
 
 const DeviceChanger = () => {
   const media900px = useMediaQuery("(max-width: 900px)");
@@ -12,12 +14,17 @@ const DeviceChanger = () => {
   const dispatch = useDispatch();
   const {deviceType} = useSelector((store) => store.offerwall);
 
+  const userDevice = useDeviceType();
+
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
   };
 
   // Close dropdown on outside click
   useEffect(() => {
+    if(userDevice){
+      handleDeviceChange(userDevice);
+    }
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsOpen(false);
@@ -36,10 +43,13 @@ const DeviceChanger = () => {
   return media900px ? (
     <div className="flex justify-end mb-4">
       <div className="flex items-center gap-4">
-        <span className="rounded-lg bg-white text-[#FF641A] p-2 shadow-md">
+        <span className="rounded-lg bg-white text-[#FF641A] p-2 shadow-md" onClick={() => handleDeviceChange('All')}>
+          <ChromeSVG />
+        </span>
+        <span className="rounded-lg bg-white text-[#FF641A] p-2 shadow-md" onClick={() => handleDeviceChange('IOS')}>
           <AppleSVG />
         </span>
-        <span className="rounded-lg bg-white text-[#FF641A] p-2 shadow-md">
+        <span className="rounded-lg bg-white text-[#FF641A] p-2 shadow-md" onClick={() => handleDeviceChange('Android')}>
           <AndroidSVG />
         </span>
       </div>
@@ -90,6 +100,7 @@ const DeviceChanger = () => {
                 id="menu-item-0"
                 onClick={() => handleDeviceChange('All')}
               >
+                <ChromeSVG />
                 <span>All</span>
               </p>
               <p

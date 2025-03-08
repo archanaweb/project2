@@ -4,6 +4,8 @@ import JamSvg from "../../../components/icons/JamSvg";
 import { handleOfferModal, setOfferModalDetails } from "../../../features/web/offerwallSlice";
 import { truncateString } from "../../../utils/truncateString";
 import AndroidSVG from "../../../components/icons/AndroidSVG";
+import ChromeSVG from "../../../components/icons/ChromeSVG";
+import { event } from "jquery";
 
 const OfferCard = ({offerDetails}) => {
   const dispatch = useDispatch();
@@ -36,17 +38,23 @@ const OfferCard = ({offerDetails}) => {
               {
                 offerDetails.browsers === 'Android' ? (
                   <AndroidSVG /> 
-                ) : (
+                ) : offerDetails.browsers === 'IOS' ? (
                   <AppleSVG />
+                ) : (
+                  <ChromeSVG />
                 )
               }
             </button>
-            <button
-              type="button"
-              className="border border-[#200E32] h-[35px] max-sm:h-[30px] w-[158px] rounded-[5px] bg-[#eddcff] outline-none uppercase text-[15px] font-medium  text-[#453357] shadow-[0px_4px_9px_0px_rgba(0,0,0,0.06)] max-sm:text-[10px] max-sm:w-[101px]"
-            >
-              Multi Reward
-            </button>
+            {
+              offerDetails.offer_events.length > 0 && (
+                <button
+                  type="button"
+                  className="border border-[#200E32] h-[35px] max-sm:h-[30px] w-[158px] rounded-[5px] bg-[#eddcff] outline-none uppercase text-[15px] font-medium  text-[#453357] shadow-[0px_4px_9px_0px_rgba(0,0,0,0.06)] max-sm:text-[10px] max-sm:w-[101px]"
+                >
+                  Multi Reward
+                </button>
+              )
+            }
           </div>
 
           <h3 className="text-[18px] font-bold max-sm:text-[12px]">

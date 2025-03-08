@@ -1,20 +1,23 @@
 import EventBulletSVG from "../../../../components/icons/EventBulletSVG";
 
-const EventItem = ({eventDetail}) => {
+const EventItem = ({ eventDetail }) => {
   return (
     <div className="flex flex-col gap-[5px] mt-4">
-      <div className="flex items-center justify-between min-h-[45px] bg-[#fff3ec] rounded-[24.5px] px-[10px] py-0 max-sm:flex-wrap max-sm:gap-[10px]">
-        <div className="flex items-center gap-[1rem] max-sm:gap-[5px]">
+      <div className="flex items-center justify-between min-h-[45px] bg-[#fff3ec] rounded-[24.5px] px-[10px] py-0 max-sm:gap-[10px]">
+        <div className="flex items-center gap-[1rem] max-sm:gap-[5px] flex-grow min-w-0">
           <span>
             <EventBulletSVG />
           </span>
-          <p className="text-[15px] font-medium m-0 max-sm:text-[12px]">
-            {eventDetail.event_name ?? ''}
+          <p
+            className="text-[15px] font-medium m-0 max-sm:text-[12px] whitespace-nowrap overflow-x-scroll"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {eventDetail.event_name ?? ""}
           </p>
         </div>
         <button
           type="button"
-          className="border-2 border-[#FF641A] min-h-[35px] min-w-[144px] rounded-[22.5px] bg-[#FFF3EC] shadow-[3px_2px_8px_0px_#FFFFFFCC,_-3px_2px_5px_0px_#FF641A33] text-[#FF5300] font-montserrat flex items-center justify-center gap-[10px] text-[15px] font-medium leading-[18.29px] px-[14px] max-sm:text-[12px] max-sm:min-w-0 max-sm:gap-[2px]"
+          className="border-2 border-[#FF641A] min-h-[35px] min-w-[144px] rounded-[22.5px] bg-[#FFF3EC] shadow-[3px_2px_8px_0px_#FFFFFFCC,_-3px_2px_5px_0px_#FF641A33] text-[#FF5300] font-montserrat flex items-center justify-center gap-[10px] text-[15px] font-medium leading-[18.29px] px-[14px] max-sm:text-[12px] max-sm:min-w-fit max-sm:gap-[2px]"
         >
           <span>
             <svg
@@ -64,7 +67,7 @@ const EventItem = ({eventDetail}) => {
               </defs>
             </svg>
           </span>
-          <span>{eventDetail.event_payout ?? 0.00}</span>
+          <span>{eventDetail.event_payout ?? 0.0}</span>
         </button>
       </div>
     </div>
