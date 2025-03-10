@@ -8,12 +8,11 @@ import { useSearchParams } from "react-router-dom";
 import { fetchIP } from "../../../features/web/offerwallSlice";
 import OfferwallError from "./common/OfferwallError";
 
-const Offers = () => {
+const Offers = ({page, setPage}) => {
   const dispatch = useDispatch();
-  const { isOfferModal, deviceType, ip } = useSelector((store) => store.offerwall);
+  const { isOfferModal, os, ip } = useSelector((store) => store.offerwall);
   const [getOffers] = useGetOffersMutation();
 
-  const [page, setPage] = useState(1);
   const [offers, setOffers] = useState([]);
   const [isFetching, setIsFetching] = useState(false);
   const [totalPages, setTotalPages] = useState(0);
@@ -26,12 +25,12 @@ const Offers = () => {
 
   // Memoize the getOffers function
   const fetchOffers = useCallback(
-    async (page, deviceType) => {
-      if (!ip) return; // Don't fetch if IP is not available
+    async (page, os) => {
+      if (!ip) return;
 
       setIsFetching(true);
       try {
-        const values = { uid: pubId, sid, type: deviceType ?? "All", ip, page };
+        const values = { uid: pubId, sid, type: os , ip, page };
         if (appId) {
           values.app_id = appId;
         }
@@ -58,16 +57,15 @@ const Offers = () => {
 
   useEffect(() => {
     if (ip) {
-      fetchOffers(1, deviceType);
+      fetchOffers(1, os);
     }
-  }, [fetchOffers, deviceType, ip]);
+  }, [fetchOffers, os, ip]);
 
   useEffect(() => {
     if (page > 1 && ip) {
-      fetchOffers(page, deviceType);
+      fetchOffers(page, os);
     }
-  }, [fetchOffers, page, deviceType, ip]);
-  const isTrue = true;
+  }, [fetchOffers, page, os, ip]);
 
   // Scroll to load offers
   const handleScroll = useCallback(() => {
@@ -84,22 +82,26 @@ const Offers = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-
   return (
     <>
-      {offers?.map((item, index) => (
-        <OfferCard key={item._id + "_" + index} offerDetails={item} />
-      ))}
-
-      {
-        offers.length == 0 && (
-          <OfferwallError error={`We could'nt find a offers for your profile.`} />
-        )
-      }
-
-      {/* Offerwall Loading */}
-      {isFetching && <OfferwallLoading />}
-
+      {/* Show loading state only on the first fetch */}
+      {isFetching && offers.length === 0 ? (
+        <OfferwallLoading />
+      ) : (
+        <>
+          {/* Show Offers if they exist */}
+          {offers.length > 0 &&
+            offers.map((item, index) => (
+              <OfferCard key={item._id + "_" + index} offerDetails={item} />
+            ))}
+  
+          {/* Show Error only if fetching is completed and no offers exist */}
+          {!isFetching && offers.length === 0 && ip && (
+            <OfferwallError error={`We couldn't find any offers for your profile.`} />
+          )}
+        </>
+      )}
+  
       {/* Offer Modal */}
       {isOfferModal && <OfferModal />}
     </>

@@ -11,7 +11,7 @@ const initialState = {
   surveyModalDetails: {},
   liveSurveyModalDetails: {},
   adsModalDetails: {},
-  deviceType: 'All',
+  os: 'All',
   ip: '',
 }
 
@@ -75,8 +75,8 @@ export const offerwallSlice = createSlice({
     setAdsModalDetails: (state, action) => {
       state.surveyModalDetails = action.payload;
     },
-    setDeviceType: (state, action) => {
-      state.deviceType = action.payload;
+    setOS: (state, action) => {
+      state.os = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -96,7 +96,7 @@ export const offerwallSlice = createSlice({
 })
 
 // Action creators are generated for each case reducer function
-export const { handleOfferModal, handleDemographyModal, setTab, setOfferModalDetails, setSurveyModalDetails, handleSurveyModal, setAdsModalDetails, handleAdsModal, handleLiveSurveyModal, setLiveSurveysModalDetails, setDeviceType } = offerwallSlice.actions
+export const { handleOfferModal, handleDemographyModal, setTab, setOfferModalDetails, setSurveyModalDetails, handleSurveyModal, setAdsModalDetails, handleAdsModal, handleLiveSurveyModal, setLiveSurveysModalDetails, setOS } = offerwallSlice.actions
 
 export default offerwallSlice.reducer
 

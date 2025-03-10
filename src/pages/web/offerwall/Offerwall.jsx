@@ -8,12 +8,14 @@ import Ads from "./Ads";
 import {useSearchParams} from 'react-router-dom';
 import LiveSurveys from "./LiveSurveys";
 import OfferwallError from "./common/OfferwallError";
+import { useState } from "react";
 
 const Offerwall = () => {
   const { isDemographyModal, tab } = useSelector(
     (store) => store.offerwall
   );
 
+  const [page, setPage] = useState(1);
   const [searchParams] = useSearchParams();
 
   const pubId = searchParams.get('pubId'); 
@@ -32,14 +34,14 @@ const Offerwall = () => {
       {/* device changer */}
       {
         tab === 'Offers' && (
-          <DeviceChanger/>
+          <DeviceChanger setPage={setPage}/>
         )
       }
 
       <div className="flex flex-col gap-4 pb-8">
         {/* offerwall cards */}
         {tab === "Offers" ? (
-          <Offers />
+          <Offers page={page} setPage={setPage}/>
         ) : tab === "Surveys" ? (
           <Surveys />
         ) : tab === "Live Surveys" ? (

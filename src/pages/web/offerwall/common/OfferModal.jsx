@@ -12,35 +12,35 @@ import { useSendOfferLinkOnEmailMutation } from "../../../../services/web/offerw
 import Loading from "../../../../components/Loading";
 import AndroidSVG from "../../../../components/icons/AndroidSVG";
 import useDeviceType from "../../../../hooks/use-device-type";
-import { split } from "postcss/lib/list";
 import { useSearchParams } from "react-router-dom";
-import GetIP from "../../../../hooks/get-ip";
 import ChromeSVG from "../../../../components/icons/ChromeSVG";
 
 const OfferModal = () => {
   const dispatch = useDispatch();
-  const { offerModalDetails } = useSelector((store) => store.offerwall);
-  const [sendOfferLinkOnEmail, { isLoading }] = useSendOfferLinkOnEmailMutation();
+  const { offerModalDetails, ip } = useSelector((store) => store.offerwall);
+  const [sendOfferLinkOnEmail, { isLoading }] =
+    useSendOfferLinkOnEmailMutation();
 
-  console.log('offerModalDetails: ', offerModalDetails);
+  console.log("offerModalDetails: ", offerModalDetails);
 
   const [searchParams] = useSearchParams();
 
   const deviceType = useDeviceType();
-  const pubId = searchParams.get('pubId'); 
-  const appId = searchParams.get('appId'); 
-  const sid = searchParams.get('SID'); 
-  const ip = GetIP();
+  const pubId = searchParams.get("pubId");
+  const appId = searchParams.get("appId");
+  const sid = searchParams.get("SID");
 
-  const splitString = offerModalDetails.offer_requirements ? offerModalDetails.offer_requirements
-    ?.split("Confirms")
-    .map((str) => str.replace(/^"|"$/g, "").trim()) : null;
+  const splitString = offerModalDetails.offer_requirements
+    ? offerModalDetails.offer_requirements
+        ?.split("Confirms")
+        .map((str) => str.replace(/^"|"$/g, "").trim())
+    : null;
 
   const events = offerModalDetails.offer_events;
   const initialValues = {
     email: "",
     offer_id: offerModalDetails._id ?? "",
-    device: deviceType ?? '',
+    device: deviceType ?? "",
     uid: pubId,
     ip: ip,
     sid,
@@ -55,14 +55,17 @@ const OfferModal = () => {
     // "referrer_url" : "www.hello.com"
   };
 
-
   const validationSchema = Yup.object().shape({
     email: Yup.string().email("Invalid email").required("Email is required"),
     offer_id: Yup.string().required("Offer ID is required"),
     device: Yup.string().required("Device is required"),
   });
 
-  const offerLink = `${window.location.href}/click-offer?offer_id=${offerModalDetails._id}&uid=66b22ec15c9428bcfb18ddfb&sid=${sid}&sid2=&sid3=&sid4=&sid5=&app_id=${appId}&credits=${offerModalDetails.credits ?? 0.0}`;
+  const offerLink = `${window.location.href}/click-offer?offer_id=${
+    offerModalDetails._id
+  }&uid=66b22ec15c9428bcfb18ddfb&sid=${sid}&sid2=&sid3=&sid4=&sid5=&app_id=${appId}&credits=${
+    offerModalDetails.credits ?? 0.0
+  }`;
 
   const handleSubmit = async (values, { setSubmitting, resetForm }) => {
     setSubmitting(true);
@@ -92,7 +95,7 @@ const OfferModal = () => {
       credits: offerModalDetails.credits ?? 0,
     };
 
-    if(appId){
+    if (appId) {
       values.app_id = appId;
     }
 
@@ -122,8 +125,9 @@ const OfferModal = () => {
           <div className="min-w-[140px] h-[140px] rounded-[8px] overflow-hidden max-w-[140px] max-sm:min-w-[73px] max-sm:h-[73px] max-sm:max-w-[73px]">
             <img
               src={
-                offerModalDetails?.preview == '' ? offerModalDetails?.preview : 
-                "https://main-p.agmcdn.com/pkH1Igx62ickU12WRcNiyPtZX8zlz8YQ3WBlx42i.gif"
+                offerModalDetails?.preview == ""
+                  ? offerModalDetails?.preview
+                  : "https://main-p.agmcdn.com/pkH1Igx62ickU12WRcNiyPtZX8zlz8YQ3WBlx42i.gif"
               }
               className="w-full object-fit"
               alt=""
@@ -142,12 +146,16 @@ const OfferModal = () => {
               <span className="p-3 shadow-md rounded-lg bg-white">
                 {offerModalDetails.browsers === "Android" ? (
                   <AndroidSVG />
-                ) : offerModalDetails.browsers === "IOS" ? (
+                ) : offerModalDetails.browsers === "iPad" ||
+                  offerModalDetails.browsers === "iPhone" ||
+                  offerModalDetails.browsers === "iPad|iPhone" ||
+                  offerModalDetails.browsers === "iPhone|iPad" ||
+                  offerModalDetails.browsers === "iOS" ||
+                  offerModalDetails.browsers === "IOS" ? (
                   <AppleSVG />
                 ) : (
                   <ChromeSVG />
-                )
-              }
+                )}
               </span>
               <button
                 type="button"
@@ -156,7 +164,9 @@ const OfferModal = () => {
                 <JamSvg />
                 <span>
                   {/* {events?.reduce((sum, item) => sum + (item.event_payout ?? 0), 0)} */}
-                  {offerModalDetails.credits ? offerModalDetails.credits.toFixed(2) : 0.00}
+                  {offerModalDetails.credits
+                    ? offerModalDetails.credits.toFixed(2)
+                    : 0.0}
                 </span>
               </button>
             </div>
@@ -167,12 +177,16 @@ const OfferModal = () => {
           <span className="p-2 shadow-md rounded-lg bg-white">
             {offerModalDetails.browsers === "Android" ? (
               <AndroidSVG />
-            ) : offerModalDetails.browsers === "IOS" ? (
+            ) : offerModalDetails.browsers === "iPad" ||
+              offerModalDetails.browsers === "iPhone" ||
+              offerModalDetails.browsers === "iPad|iPhone" ||
+              offerModalDetails.browsers === "iPhone|iPad" ||
+              offerModalDetails.browsers === "iOS" ||
+              offerModalDetails.browsers === "IOS" ? (
               <AppleSVG />
             ) : (
               <ChromeSVG />
-            )
-          }
+            )}
           </span>
           <button
             type="button"
@@ -181,7 +195,9 @@ const OfferModal = () => {
             <JamSvg />
             <span>
               {/* {events?.reduce((sum, item) => sum + (item.points ?? 0), 0)} */}
-              {offerModalDetails.credits ? offerModalDetails.credits.toFixed(2) : 0.00}
+              {offerModalDetails.credits
+                ? offerModalDetails.credits.toFixed(2)
+                : 0.0}
             </span>
           </button>
         </div>
@@ -208,26 +224,20 @@ const OfferModal = () => {
           <h4 className="text-[15px] font-bold leading-[24.75px] pl-4 relative mt-[60px] before:content-[''] before:block before:h-[8px] before:w-[8px] before:bg-[#FF5300] before:rounded-full before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 max-sm:text-[13px]">
             Requirement:
           </h4>
-          {
-            splitString[0] != 'NULL' && splitString[1] != 'NULL' && (
-              <>
-      
-                {
-                  splitString != null && (
-                    <p className="text-[15px] font-normal leading-[19.29px] m-0 max-sm:text-[12px]">
-                      {splitString[0] && splitString[0].trim()}
-                      {splitString[1] && (
-                        <strong className="text-[#ff5300]">
-                          {` "Confirms ${splitString[1]}"`}
-                        </strong>
-                      )}
-                    </p>
-                  )
-                }
-              </>
-            )
-          }
-
+          {splitString[0] != "NULL" && splitString[1] != "NULL" && (
+            <>
+              {splitString != null && (
+                <p className="text-[15px] font-normal leading-[19.29px] m-0 max-sm:text-[12px]">
+                  {splitString[0] && splitString[0].trim()}
+                  {splitString[1] && (
+                    <strong className="text-[#ff5300]">
+                      {` "Confirms ${splitString[1]}"`}
+                    </strong>
+                  )}
+                </p>
+              )}
+            </>
+          )}
 
           {events?.map((item) => {
             return <EventItem key={item.id} eventDetail={item} />;
@@ -236,7 +246,8 @@ const OfferModal = () => {
           <div className="block w-full h-[1px] bg-[#E7E7E7] my-[1.5rem]"></div>
 
           {/* qr code and send email */}
-          {offerModalDetails.browsers === deviceType || offerModalDetails.browsers === 'All' ? (
+          {offerModalDetails.browsers === deviceType ||
+          offerModalDetails.browsers === "All" ? (
             <button
               type="button"
               className="mt-[0px] border-0 outline-0 min-w-[320px] w-full h-[45px] rounded-full p-4 flex items-center justify-center bg-[#FF641A] shadow-[-3px_2px_5px_0px_#FF641A33] text-[15px] text-white font-medium max-sm:min-w-0 max-sm:max-h-[35px] max-sm:text-[13px] max-w-[500px] mx-auto"

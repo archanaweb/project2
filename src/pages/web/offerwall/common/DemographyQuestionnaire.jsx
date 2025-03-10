@@ -2,6 +2,7 @@ import { useState } from "react";
 import DemographyLoading from "./DemographyLoading";
 import { toast } from "react-toastify";
 import { useUserDemographyMutation } from "../../../../services/web/offerwall";
+import { useSearchParams } from "react-router-dom";
 
 const DemographyQuestionnaire = ({demographyQuestions}) => {
   const [userDemography, {isLoading}] = useUserDemographyMutation();
@@ -10,10 +11,12 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [values, setValues] = useState({});
 
+  const [searchParams] = useSearchParams();
+  const sid = searchParams.get('SID');
+  const pubId = searchParams.get('pubId');
+
   const handleUserDemography = async(e) => {
     e.preventDefault();
-
-    await setValues((prevVal) => ({ ...prevVal, sid: 'bilal', pubid: 2 }));
 
     try {
         const response = await userDemography(values).unwrap();
@@ -32,31 +35,46 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
     const target = e.currentTarget;
     const firstChild = target.firstChild;
 
-    // Remove the classes from all siblings in the parent container
-    Array.from(target.parentNode.children).forEach((sibling) => {
-        sibling.firstChild.classList.remove('border', 'border-[3px]', 'border-[#fff]', 'bg-red-500');
-    });
+    if(type == 'select' || type == 'radio'){
+        // Remove the classes from all siblings in the parent container
+        Array.from(target.parentNode.children).forEach((sibling) => {
+            sibling.firstChild.classList.remove('border', 'border-[3px]', 'border-[#fff]', 'bg-red-500');
+        });
+    
+        // Add classes to the first child of the selected option
+        firstChild.classList.add('border', 'border-[3px]', 'border-[#fff]', 'bg-red-500');
+    }
 
-    // Add classes to the first child of the selected option
-    firstChild.classList.add('border', 'border-[3px]', 'border-[#fff]', 'bg-red-500');
-
-    console.log('e: ', target.dataset.optionValue);
-    console.log('type: ', type);
-    console.log('questionId: ', questionId);
+    // console.log('e: ', target);
+    // console.log('type: ', type);
+    // console.log('questionId: ', questionId);
 
     // Set values based on type
     if (type === 'select') {
         setValues({
             questionId,
-            answer: e.target.value
+            answer: e.target.value,
+            sid, 
+            pubid: pubId 
         });
     }
     if (type === 'radio') {
         setValues({
             questionId,
-            answer: target.dataset.optionValue
+            answer: target.dataset.optionValue,
+            sid, 
+            pubid: pubId 
         });
     }
+    if (type === 'input') {
+        setValues({
+            questionId,
+            answer: target.value,
+            sid, 
+            pubid: pubId 
+        });
+    }
+
 };
 
 
@@ -71,7 +89,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
 
         <form onSubmit={handleUserDemography}>
             {
-                demographyQuestions?.data?.map((item, index) => {
+                demographyQuestions.length > 0 && demographyQuestions?.map((item, index) => {
                     var optionsResponse = JSON.parse(item.option_response);
                     var options = optionsResponse.result.QuestionOptions;
                     return index === currentIndex && (
@@ -82,9 +100,9 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
                                 </span>
                                 <span className="text-[16px] font-semibold">
                                 of{" "}
-                                {demographyQuestions?.data?.length < 10
-                                    ? "0" + demographyQuestions?.data?.length
-                                    : demographyQuestions?.data?.length}
+                                {demographyQuestions?.length < 10
+                                    ? "0" + demographyQuestions?.length
+                                    : demographyQuestions?.length}
                                 </span>
 
                                 <h4 className="mt-4 text-[18px] font-bold ">{item.question_text}</h4>
@@ -105,6 +123,26 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
                                                     })
                                                 }
                                             </select>
+                                        </div>
+                                    )
+                                }
+                                {
+                                    item.question_type === 'Open ended text' && (
+                                        <div className="mt-2">
+                                            {/* <select
+                                                name="option"
+                                                className="h-[45px] w-full border border-gray-300 rounded-md px-3 outline-0 focus:border-[#ff5300]"
+                                                onChange={(e) => handleOptionValue(e, 'select', optionsResponse.result.QuestionId)}
+                                            >
+                                                {
+                                                    options.map((optionItem) => {
+                                                        return (
+                                                            <option value={optionItem.id} key={optionItem.OptionText}>{optionItem.OptionText}</option>
+                                                        )
+                                                    })
+                                                }
+                                            </select> */}
+                                            <input type="text" onChange={(e) => handleOptionValue(e, 'input', optionsResponse.result.QuestionId)} className="h-[45px] w-full border border-gray-300 rounded-md px-3 outline-0 focus:border-[#ff5300]" />
                                         </div>
                                     )
                                 }
@@ -134,7 +172,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
                                 type="submit"
                                 className="py-3 px-6 bg-black text-white rounded-full"
                                 >
-                                {index < demographyQuestions?.data?.length - 1 ? 'Next' : 'Submit'}
+                                {index < demographyQuestions?.length - 1 ? 'Next' : 'Submit'}
                                 </button>
                             </div>
                         </div>

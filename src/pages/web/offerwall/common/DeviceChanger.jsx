@@ -3,16 +3,16 @@ import AndroidSVG from "../../../../components/icons/AndroidSVG";
 import useMediaQuery from "../../../../hooks/use-media-query";
 import { useState, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setDeviceType } from "../../../../features/web/offerwallSlice";
+import { setOS } from "../../../../features/web/offerwallSlice";
 import ChromeSVG from "../../../../components/icons/ChromeSVG";
 import useDeviceType from "../../../../hooks/use-device-type";
 
-const DeviceChanger = () => {
+const DeviceChanger = ({setPage}) => {
   const media900px = useMediaQuery("(max-width: 900px)");
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const dispatch = useDispatch();
-  const {deviceType} = useSelector((store) => store.offerwall);
+  const {os} = useSelector((store) => store.offerwall);
 
   const userDevice = useDeviceType();
 
@@ -23,7 +23,13 @@ const DeviceChanger = () => {
   // Close dropdown on outside click
   useEffect(() => {
     if(userDevice){
-      handleDeviceChange(userDevice);
+      if(userDevice === 'iPad' || userDevice === 'iPhone' || userDevice === 'Mac'){
+        handleDeviceChange('IOS');
+      } else if (userDevice === 'Android'){
+        handleDeviceChange('Android');
+      } else {
+        handleDeviceChange(userDevice);
+      }
     }
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -34,10 +40,13 @@ const DeviceChanger = () => {
     return () => {
       window.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [userDevice]);
 
   const handleDeviceChange = (type) => {
-    dispatch(setDeviceType(type))
+    console.log('type: ', type);
+    setPage(1);
+    setIsOpen(false);
+    dispatch(setOS(type));
   }
 
   return media900px ? (
@@ -66,7 +75,7 @@ const DeviceChanger = () => {
             aria-haspopup="true"
             onClick={toggleDropdown}
           >
-            {deviceType == 'IOS' ? 'Apple' : deviceType}
+            {os == 'IOS' ? 'Apple' : os}
             <svg
               className="-mr-1 h-5 w-5 text-gray-400"
               viewBox="0 0 20 20"
@@ -94,7 +103,7 @@ const DeviceChanger = () => {
           >
             <div className="py-1" role="none">
               <p
-                className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700"
+                className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700 cursor-pointer"
                 role="menuitem"
                 tabIndex="-1"
                 id="menu-item-0"
@@ -104,7 +113,7 @@ const DeviceChanger = () => {
                 <span>All</span>
               </p>
               <p
-                className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700"
+                className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700 cursor-pointer"
                 role="menuitem"
                 tabIndex="-1"
                 id="menu-item-0"
@@ -114,7 +123,7 @@ const DeviceChanger = () => {
                 <span>Apple</span>
               </p>
               <p
-                className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700"
+                className="flex items-center gap-2 hover:bg-gray-100 px-4 py-2 text-sm text-gray-700 cursor-pointer"
                 role="menuitem"
                 tabIndex="-1"
                 id="menu-item-1"

@@ -64,24 +64,29 @@ const Surveys = () => {
   }, [handleScroll]);
 
   return (
-    <>
-      {surveys?.map((item, index) => {
-        return <SurveyCard key={item._id + "_" + index} surveyDetails={item} />;
-      })}
-
-      {
-        surveys.length == 0 && (
-          <OfferwallError error={`We could'nt find a surveys for your profile.`} />
-        )
-      }
-
-      {/* Offerwall Loading */}
-      {isFetching && <OfferwallLoading />}
-
-      {/* Offer Modal */}
-      {isSurveyModal && <SurveyModal />}
-    </>
-  );
+      <>
+        {/* Show loading state only on the first fetch */}
+        {isFetching && surveys.length === 0 ? (
+          <OfferwallLoading />
+        ) : (
+          <>
+            {/* Show Offers if they exist */}
+            {surveys.length > 0 &&
+              surveys.map((item, index) => (
+                <SurveyCard key={item._id + "_" + index} surveyDetails={item} />
+              ))}
+    
+            {/* Show Error only if fetching is completed and no offers exist */}
+            {!isFetching && surveys.length === 0 && ip && (
+              <OfferwallError error={`We couldn't find any surveys for your profile.`} />
+            )}
+          </>
+        )}
+    
+        {/* Offer Modal */}
+        {isSurveyModal && <SurveyModal />}
+      </>
+    );
 };
 
 export default Surveys;

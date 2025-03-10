@@ -5,7 +5,6 @@ import { handleOfferModal, setOfferModalDetails } from "../../../features/web/of
 import { truncateString } from "../../../utils/truncateString";
 import AndroidSVG from "../../../components/icons/AndroidSVG";
 import ChromeSVG from "../../../components/icons/ChromeSVG";
-import { event } from "jquery";
 
 const OfferCard = ({offerDetails}) => {
   const dispatch = useDispatch();
@@ -38,7 +37,7 @@ const OfferCard = ({offerDetails}) => {
               {
                 offerDetails.browsers === 'Android' ? (
                   <AndroidSVG /> 
-                ) : offerDetails.browsers === 'IOS' ? (
+                ) : offerDetails.browsers === 'iPad' || offerDetails.browsers === 'iPhone' || offerDetails.browsers === 'iPad|iPhone' || offerDetails.browsers === 'iPhone|iPad' || offerDetails.browsers === 'iOS' || offerDetails.browsers === 'IOS' ? (
                   <AppleSVG />
                 ) : (
                   <ChromeSVG />
