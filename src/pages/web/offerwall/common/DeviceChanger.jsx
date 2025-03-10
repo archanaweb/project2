@@ -28,7 +28,7 @@ const DeviceChanger = ({setPage}) => {
       } else if (userDevice === 'Android'){
         handleDeviceChange('Android');
       } else {
-        handleDeviceChange(userDevice);
+        handleDeviceChange('All');
       }
     }
     const handleClickOutside = (event) => {
