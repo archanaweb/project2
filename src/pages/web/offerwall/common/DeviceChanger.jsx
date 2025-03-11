@@ -23,7 +23,7 @@ const DeviceChanger = ({setPage}) => {
   // Close dropdown on outside click
   useEffect(() => {
     if(userDevice){
-      if(userDevice === 'iPad' || userDevice === 'iPhone' || userDevice === 'Mac'){
+      if(userDevice === 'iPad' || userDevice === 'iPhone'){
         handleDeviceChange('IOS');
       } else if (userDevice === 'Android'){
         handleDeviceChange('Android');

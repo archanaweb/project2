@@ -15,6 +15,12 @@ const OfferCard = ({offerDetails}) => {
     dispatch(handleOfferModal());
   }
 
+  const splitString = offerDetails.offer_requirements
+    ? offerDetails.offer_requirements
+        ?.split("Confirms")
+        .map((str) => str.replace(/^"|"$/g, "").trim())
+    : null;
+
   return (
     <div className="bg-white w-full p-[14px] max-sm:p-[8px] rounded-[10px] border border-[#f3f3f3] flex flex-col gap-[10px]">
       {/* header */}
@@ -45,7 +51,7 @@ const OfferCard = ({offerDetails}) => {
               }
             </button>
             {
-              offerDetails.offer_events.length > 0 && (
+              offerDetails.offer_events.length > 1 && (
                 <button
                   type="button"
                   className="border border-[#200E32] h-[35px] max-sm:h-[30px] w-[158px] rounded-[5px] bg-[#eddcff] outline-none uppercase text-[15px] font-medium  text-[#453357] shadow-[0px_4px_9px_0px_rgba(0,0,0,0.06)] max-sm:text-[10px] max-sm:w-[101px]"
@@ -62,7 +68,22 @@ const OfferCard = ({offerDetails}) => {
           <p className="text-[15px] font-medium max-sm:text-[11px]">
             {/* First time users. Reach 1 - 200 Meters. Complete within 30 days. You
             must click allow if tracking... */}
-            {offerDetails.description ? truncateString(offerDetails.description, 100) : 'No Description found!'}
+            {/* {offerDetails.description ? truncateString(offerDetails.description, 100) : 'No Description found!'} */}
+
+            {splitString[0] != "NULL" && splitString[1] != "NULL" && (
+            <>
+              {splitString != null && (
+                <p className="text-[15px] font-normal leading-[19.29px] m-0 max-sm:text-[12px]">
+                  {splitString[0] && truncateString(splitString[0].trim(), 100)}
+                  {splitString[1] && (
+                    <strong className="text-[#ff5300]">
+                      {` "Confirms ${splitString[1]}"`}
+                    </strong>
+                  )}
+                </p>
+              )}
+            </>
+          )}
           </p>
         </div>
       </div>

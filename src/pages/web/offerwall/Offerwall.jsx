@@ -19,10 +19,16 @@ const Offerwall = () => {
   const [searchParams] = useSearchParams();
 
   const pubId = searchParams.get('pubId'); 
+  const appId = searchParams.get('appId'); 
 
   if(!pubId){
     return (
       <OfferwallError error={'Invalid Publisher: Publisher ID required.'} />
+    )
+  }
+  if(!appId){
+    return (
+      <OfferwallError error={'APP ID not found.'} />
     )
   }
 

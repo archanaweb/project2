@@ -21,7 +21,7 @@ const OfferModal = () => {
   const [sendOfferLinkOnEmail, { isLoading }] =
     useSendOfferLinkOnEmailMutation();
 
-  console.log("offerModalDetails: ", offerModalDetails);
+  // console.log("offerModalDetails: ", offerModalDetails);
 
   const [searchParams] = useSearchParams();
 
@@ -61,7 +61,7 @@ const OfferModal = () => {
     device: Yup.string().required("Device is required"),
   });
 
-  const offerLink = `${window.location.href}/click-offer?offer_id=${
+  const offerLink = `${window.location.origin}/click-offer?offer_id=${
     offerModalDetails._id
   }&uid=66b22ec15c9428bcfb18ddfb&sid=${sid}&sid2=&sid3=&sid4=&sid5=&app_id=${appId}&credits=${
     offerModalDetails.credits ?? 0.0
@@ -125,7 +125,7 @@ const OfferModal = () => {
           <div className="min-w-[140px] h-[140px] rounded-[8px] overflow-hidden max-w-[140px] max-sm:min-w-[73px] max-sm:h-[73px] max-sm:max-w-[73px]">
             <img
               src={
-                offerModalDetails?.preview == ""
+                offerModalDetails?.preview !== ""
                   ? offerModalDetails?.preview
                   : "https://main-p.agmcdn.com/pkH1Igx62ickU12WRcNiyPtZX8zlz8YQ3WBlx42i.gif"
               }
@@ -273,7 +273,11 @@ const OfferModal = () => {
 
                 <p className="text-[15px] font-normal text-center text-[#54595E] max-sm:text-[13px]">
                   Scan the QR code or visit the <br /> following URL on your
-                  iPhone|iPad device to complete this offer
+                  {offerModalDetails.browsers === "Android" ? (
+                  ' Android '
+                ) :  (
+                    ' iPhone|iPad '
+                )} device to complete this offer
                 </p>
               </div>
 

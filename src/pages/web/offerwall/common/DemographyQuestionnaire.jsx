@@ -80,7 +80,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
 
 
   return (
-    <div className="w-[600px] m-[2rem_auto] bg-white rounded-[14px] overflow-hidden p-8 relative">
+    <div className="w-[600px] max-md:w-full m-[2rem_auto] sm:p-8 max-sm:p-4 bg-white rounded-[14px] overflow-hidden relative">
         {
             isLoading && (
                 <DemographyLoading />

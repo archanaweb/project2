@@ -199,9 +199,9 @@ const OfferwallHeader = () => {
         </div>
         <div className="p-[1rem_2rem] offerwall_siderbar">
           {
-            offerwallLinks.map((item, index) => {
+            offerwallLinks.map((item) => {
               return (
-                <Link to={item.link} key={item.title} className={`p-[20px_0] m-[10px_0] text-[15px] font-semibold flex items-center ${index == offerwallLinks.length -1 ? '' : 'border-b'}`} onClick={handleSidebar}>
+                <Link to={item.link} key={item.title} className={`p-[20px_0] m-[10px_0] text-[15px] font-semibold flex items-center border-b`} onClick={handleSidebar}>
                   <span>
                     {item.icon}
                   </span>
@@ -210,6 +210,15 @@ const OfferwallHeader = () => {
               )
             })
           }
+          <div className={`p-[20px_0] m-[10px_0] text-[15px] font-semibold flex items-center`} onClick={handleSidebar}>
+            <button
+              type="button"
+              className="bg-[#FF641A] h-[45px] rounded-full min-w-[154px] text-white  text-[15px] font-medium border-0 outline-0 offerwall_btn_shadow md:hidden"
+              onClick={() => dispatch(handleDemographyModal())}
+            >
+              Demography
+            </button>
+          </div>
         </div>
       </div>
     </div>
