@@ -63,9 +63,11 @@ const OfferModal = () => {
 
   const offerLink = `${window.location.origin}/click-offer?offer_id=${
     offerModalDetails._id
-  }&uid=66b22ec15c9428bcfb18ddfb&sid=${sid}&sid2=&sid3=&sid4=&sid5=&app_id=${appId}&credits=${
+  }&uid=${pubId}&sid=${sid}&sid2=&sid3=&sid4=&sid5=&app_id=${appId}&credits=${
     offerModalDetails.credits ?? 0.0
-  }`;
+  }&ip=${ip}&offer_device=${deviceType}`;
+
+  console.log('offer Link: ', offerLink);
 
   const handleSubmit = async (values, { setSubmitting, resetForm }) => {
     setSubmitting(true);
@@ -83,24 +85,25 @@ const OfferModal = () => {
   };
 
   const handleStartOffer = async () => {
-    const values = {
-      offer_id: offerModalDetails._id ?? "",
-      uid: pubId,
-      ip: ip,
-      sid,
-      sid2: "",
-      sid3: "",
-      sid4: "",
-      sid5: "",
-      credits: offerModalDetails.credits ?? 0,
-    };
+    // const values = {
+    //   offer_id: offerModalDetails._id ?? "",
+    //   uid: pubId,
+    //   ip: ip,
+    //   sid,
+    //   sid2: "",
+    //   sid3: "",
+    //   sid4: "",
+    //   sid5: "",
+    //   credits: offerModalDetails.credits ?? 0,
+    // };
 
-    if (appId) {
-      values.app_id = appId;
-    }
+    // if (appId) {
+    //   values.app_id = appId;
+    // }
 
-    const queryParams = new URLSearchParams(values);
-    const url = `/click-offer?${queryParams.toString()}`;
+    // const queryParams = new URLSearchParams(values);
+    // const url = `/click-offer?${queryParams.toString()}`;
+    const url = offerLink;
 
     window.open(url, "_blank", "noopener,noreferrer");
     return;

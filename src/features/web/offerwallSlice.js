@@ -13,6 +13,7 @@ const initialState = {
   adsModalDetails: {},
   os: 'All',
   ip: '',
+  notSupportedOffer: {},
 }
 
 export const fetchIP = createAsyncThunk("ip/fetchIP", async () => {
@@ -77,6 +78,9 @@ export const offerwallSlice = createSlice({
     },
     setOS: (state, action) => {
       state.os = action.payload;
+    },
+    setNotSupportedOffer: (state, action) => {
+      state.notSupportedOffer = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -96,7 +100,7 @@ export const offerwallSlice = createSlice({
 })
 
 // Action creators are generated for each case reducer function
-export const { handleOfferModal, handleDemographyModal, setTab, setOfferModalDetails, setSurveyModalDetails, handleSurveyModal, setAdsModalDetails, handleAdsModal, handleLiveSurveyModal, setLiveSurveysModalDetails, setOS } = offerwallSlice.actions
+export const { handleOfferModal, handleDemographyModal, setTab, setOfferModalDetails, setSurveyModalDetails, handleSurveyModal, setAdsModalDetails, handleAdsModal, handleLiveSurveyModal, setLiveSurveysModalDetails, setOS, setNotSupportedOffer } = offerwallSlice.actions
 
 export default offerwallSlice.reducer
 

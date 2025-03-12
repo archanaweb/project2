@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import 'react-toastify/dist/ReactToastify.css';
 import { useClickOfferMutation } from "../../../services/web/offerwall";
 import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { setNotSupportedOffer } from "../../../features/web/offerwallSlice";
 
 const ClickOffer = () => {
   const [clickOffer, {isLoading}] = useClickOfferMutation();
@@ -11,6 +13,7 @@ const ClickOffer = () => {
 
   const location = useLocation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const queryParams = new URLSearchParams(location.search);
   const values = {
@@ -28,7 +31,7 @@ const ClickOffer = () => {
 
   useEffect(() => {
     if (!values.offer_id || !values.ip || !values.credits || !values.uid || !values.sid) {
-      navigate('/offerwall');
+      navigate(`/offerwall?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
     }
     handleStartOffer();
   }, []);
@@ -36,12 +39,17 @@ const ClickOffer = () => {
   const handleStartOffer = async() => {
     try {
       const response = await clickOffer(values).unwrap();
-      console.log('response: ', response);
+      // console.log('response: ', response);
+      if(response.message === 'not-supported'){
+        dispatch(setNotSupportedOffer(response.data));
+        toast.error('You deviced or country is not supported.');
+        navigate(`/not-supported?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
+        return false;
+      }
       window.location = response.data?.clickLink;
       toast.success(response.message);
     } catch (error) {
-      console.log('Error: ', error.message);
-      toast.error(error.message);
+      toast.error(error.data.message);
     }
   }
 

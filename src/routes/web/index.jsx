@@ -12,6 +12,7 @@ import Loading from "../../components/Loading";
 import ClickOffer from "../../pages/web/offerwall/ClickOffer";
 import GSAP from "../../pages/web/gsap/GSAP";
 import Complaint from "../../pages/web/complaint/Complaint";
+import OfferNotSupportPage from "../../pages/web/not-supported/OfferNotSupportPage";
 
 // Lazy load the WebOfferwallLayout correctly
 export const WebOfferwallLayout = lazy(() => import('../../layouts/web/WebOfferwallLayout'));
@@ -72,6 +73,13 @@ export const webRoutes = [
     ),
     children: [
       { index: true, element: <Complaint /> },
+    ]
+  },
+  {
+    id: 'webNotSupportedRoute',
+    path: '/not-supported',
+    children: [
+      { index: true, element: <OfferNotSupportPage /> },
     ]
   }
 ];
