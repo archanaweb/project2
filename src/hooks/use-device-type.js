@@ -17,7 +17,7 @@ function useDeviceType() {
     } else if (/iPod/.test(userAgent) && !window.MSStream) {
       setDeviceType("iPod");
     } else if (/Macintosh|Mac OS X/i.test(userAgent)) {
-      setDeviceType("Mac");
+      setDeviceType("All");
     } else if (/Windows/i.test(userAgent)) {
       setDeviceType("All");
     } else {
