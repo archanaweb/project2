@@ -65,7 +65,7 @@ const OfferModal = () => {
     offerModalDetails._id
   }&uid=${pubId}&sid=${sid}&sid2=&sid3=&sid4=&sid5=&app_id=${appId}&credits=${
     offerModalDetails.credits ?? 0.0
-  }&ip=${ip}&offer_device=${deviceType}`;
+  }&ip=${ip}`;
 
   console.log('offer Link: ', offerLink);
 

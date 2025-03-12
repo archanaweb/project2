@@ -6,6 +6,7 @@ import { useClickOfferMutation } from "../../../services/web/offerwall";
 import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
 import { setNotSupportedOffer } from "../../../features/web/offerwallSlice";
+import useDeviceType from "../../../hooks/use-device-type";
 
 const ClickOffer = () => {
   const [clickOffer, {isLoading}] = useClickOfferMutation();
@@ -14,6 +15,7 @@ const ClickOffer = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const deviceType = useDeviceType();
 
   const queryParams = new URLSearchParams(location.search);
   const values = {
@@ -27,7 +29,7 @@ const ClickOffer = () => {
     sid5: queryParams.get('sid5'),
     app_id: queryParams.get('app_id'),
     credits: queryParams.get('credits'),
-    offer_device: queryParams.get('offer_device'),
+    offer_device: deviceType,
   };
 
   useEffect(() => {
