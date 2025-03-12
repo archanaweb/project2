@@ -27,6 +27,7 @@ const ClickOffer = () => {
     sid5: queryParams.get('sid5'),
     app_id: queryParams.get('app_id'),
     credits: queryParams.get('credits'),
+    offer_device: queryParams.get('offer_device'),
   };
 
   useEffect(() => {
@@ -38,8 +39,9 @@ const ClickOffer = () => {
 
   const handleStartOffer = async() => {
     try {
+      console.log('values: ', values);
       const response = await clickOffer(values).unwrap();
-      // console.log('response: ', response);
+      console.log('response: ', response);
       if(response.message === 'not-supported'){
         dispatch(setNotSupportedOffer(response.data));
         toast.error('You deviced or country is not supported.');

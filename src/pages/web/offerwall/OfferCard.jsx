@@ -25,7 +25,6 @@ const OfferCard = ({offerDetails}) => {
     <div className="bg-white w-full p-[14px] max-sm:p-[8px] rounded-[10px] border border-[#f3f3f3] flex flex-col gap-[10px]">
       {/* header */}
       <div className="flex items-center max-sm:items-start gap-4">
-        <p>Push1</p>
         {/* image */}
         <div className="min-w-[105px] h-[105px] max-w-[105px] max-sm:min-w-[73px] max-sm:max-w-[73px] max-sm:h-[73px] rounded-[10px] overflow-hidden">
           <img
