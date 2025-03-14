@@ -67,7 +67,7 @@ const EventItem = ({ eventDetail }) => {
               </defs>
             </svg>
           </span>
-          <span>{eventDetail.event_payout ?? 0.0}</span>
+          <span>{eventDetail.event_payout.toFixed(2) ?? 0.0}</span>
         </button>
       </div>
     </div>

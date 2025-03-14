@@ -16,7 +16,7 @@ const OfferNotSupportPage = () => {
   const appId = searchParams.get("appId");
   const sid = searchParams.get("SID");
 
-  const [offerLink, setOfferLink] = useState('');
+  const [offerLink, setOfferLink] = useState("");
 
   useEffect(() => {
     if (!ip) {
@@ -31,7 +31,6 @@ const OfferNotSupportPage = () => {
     }
   }, [dispatch, ip]);
 
-  
   //   console.log("offerLink: ", offerLink);
 
   return (
@@ -61,7 +60,11 @@ const OfferNotSupportPage = () => {
         <h3 className="font-semibold">
           {notSupportedOffer?.name ?? ""}
           <span className="bg-[#ff5300] text-white text-[11px] rounded-[4px] px-[5px] py-[3px] ml-2">
-            {notSupportedOffer?.credits ?? "0.00"} Points{" "}
+            {notSupportedOffer.credits
+              ? notSupportedOffer.credits < 1
+                ? notSupportedOffer.credits.toFixed(3)
+                : notSupportedOffer.credits.toFixed(2)
+              : "0.00"}
           </span>
         </h3>
 
@@ -76,12 +79,15 @@ const OfferNotSupportPage = () => {
           {notSupportedOffer?.description ?? ""}
         </p>
 
-        <span className="px-[1.3rem] py-[0.6rem] bg-transparent border border-[#ff5300] rounded-[4px] text-[#ff5300] block font-medium">
+        <span className="px-[1.3rem] py-[0.6rem] bg-transparent border border-[#ff5300] rounded-[4px] text-[#ff5300] block font-medium max-sm:text-[13px]">
           {notSupportedOffer?.browsers ?? ""}
         </span>
 
-        <span className="text-[#ff5300] text-[14px] font-semibold">
+        <span className="text-[#ff5300] text-[14px] font-semibold text-center">
           OOPS! Your device or country is Not Supported.
+        </span>
+        <span className="text-[#ff5300] text-[14px] font-semibold text-center">
+          {deviceType}
         </span>
 
         <div>
