@@ -4,9 +4,15 @@ import { useSearchParams } from "react-router-dom";
 import useDeviceType from "../../../hooks/use-device-type";
 import { useEffect, useState } from "react";
 import { fetchIP } from "../../../features/web/offerwallSlice";
+import { ErrorMessage, Field, Form, Formik } from "formik";
+import * as Yup from "yup";
+import { toast } from "react-toastify";
+import { useSendOfferLinkOnEmailMutation } from "../../../services/web/offerwall";
 
 const OfferNotSupportPage = () => {
   const { notSupportedOffer, ip } = useSelector((store) => store.offerwall);
+  const [sendOfferLinkOnEmail, { isLoading }] =
+    useSendOfferLinkOnEmailMutation();
 
   const [searchParams] = useSearchParams();
   const dispatch = useDispatch();
@@ -33,6 +39,45 @@ const OfferNotSupportPage = () => {
 
   //   console.log("offerLink: ", offerLink);
 
+  const initialValues = {
+    email: "",
+    offer_id: notSupportedOffer._id ?? "",
+    device: deviceType ?? "",
+    uid: pubId,
+    ip: ip,
+    sid,
+    sid2: "",
+    sid3: "",
+    sid4: "",
+    sid5: "",
+    credits: notSupportedOffer.credits ?? 0.0,
+    // "app_id" : "ID_9ef48bc73330ffba9179cc6c8d025655",
+    // "country" : "US",
+    // "ref_credits" : 10,
+    // "referrer_url" : "www.hello.com"
+  };
+
+  const validationSchema = Yup.object().shape({
+    email: Yup.string().email("Invalid email").required("Email is required"),
+    offer_id: Yup.string().required("Offer ID is required"),
+    device: Yup.string().required("Device is required"),
+  });
+
+  const handleSubmit = async (values, { setSubmitting, resetForm }) => {
+    setSubmitting(true);
+    try {
+      const response = await sendOfferLinkOnEmail(values).unwrap();
+      console.log("response: ", response);
+      toast.success(response.message);
+    } catch (error) {
+      console.log("Error: ", error.message);
+      toast.error(error.message);
+    } finally {
+      setSubmitting(false);
+      resetForm();
+    }
+  };
+
   return (
     <div className="min-h-[100vh] flex flex-col items-center gap-4 py-12 px-4">
       <img
@@ -50,7 +95,7 @@ const OfferNotSupportPage = () => {
       >
         <img
           src={
-            notSupportedOffer?.image_url ??
+            notSupportedOffer?.preview ??
             "https://main-p.agmcdn.com/SWQw3qoYvb4WLqS4q75EpwjEj26QLLsbVQGyGQGn.gif"
           }
           alt="opinionuniverse_logo"
@@ -76,7 +121,7 @@ const OfferNotSupportPage = () => {
         </div>
 
         <p className="text-center font-medium text-[15px]">
-          {notSupportedOffer?.description ?? ""}
+          {notSupportedOffer?.offer_requirements ?? ""}
         </p>
 
         <span className="px-[1.3rem] py-[0.6rem] bg-transparent border border-[#ff5300] rounded-[4px] text-[#ff5300] block font-medium max-sm:text-[13px]">
@@ -85,9 +130,6 @@ const OfferNotSupportPage = () => {
 
         <span className="text-[#ff5300] text-[14px] font-semibold text-center">
           OOPS! Your device or country is Not Supported.
-        </span>
-        <span className="text-[#ff5300] text-[14px] font-semibold text-center">
-          {deviceType}
         </span>
 
         <div>
@@ -103,23 +145,40 @@ const OfferNotSupportPage = () => {
           />
         </div>
 
-        <div className="flex border border-[#ff5300] h-[40px] rounded-[4px] overflow-hidden">
-          <input
-            type="email"
-            id="email"
-            name="email"
-            className="border-none outline-none px-[0.8rem] py-0 text-[13px]"
-            required=""
-            placeholder="Enter email"
-          />
-          <input type="hidden" value="sendLink" name="action" />
-          <button
-            type="button"
-            className="bg-[#ff5300] text-white border-none outline-none px-[0.4rem] py-0 cursor-pointer text-[14px] font-medium"
-          >
-            Send Email
-          </button>
-        </div>
+        <Formik
+          initialValues={initialValues}
+          validationSchema={validationSchema}
+          onSubmit={handleSubmit}
+        >
+          {({ isSubmitting }) => {
+            return (
+              <Form>
+                <div className="flex border border-[#ff5300] h-[40px] rounded-[4px] overflow-hidden">
+                  <Field
+                    type="email"
+                    id="email"
+                    name="email"
+                    className="border-none outline-none px-[0.8rem] py-0 text-[13px]"
+                    required=""
+                    placeholder="Enter email"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-[#ff5300] text-white border-none outline-none px-[0.4rem] py-0 cursor-pointer text-[14px] font-medium"
+                    disabled={isSubmitting}
+                  >
+                    Send Email
+                  </button>
+                </div>
+                  <ErrorMessage
+                    name="email"
+                    component="div"
+                    className="text-red-500 text-sm mt-1"
+                  />
+              </Form>
+            );
+          }}
+        </Formik>
       </div>
     </div>
   );

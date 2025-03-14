@@ -6,13 +6,14 @@ import {
   useSearchOffersMutation,
 } from "../../../services/publisher/offers";
 import TableRowItem from "./TableRowItem";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import OfferDetailModal from "./OfferDetailModal";
 import { Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import { toast } from "react-toastify";
 import { useLocation } from "react-router-dom";
 import Pagination from "../../../components/publisher/Pagination";
+import { setPage } from "../../../features/publisher/offers";
 
 // const categories = ["Sweepstakes", "Survey", "CPE", "CPI", "CPV"];
 // const devices = ["iPad", "iPhone", "Android"];
@@ -33,6 +34,8 @@ const Offers = () => {
   const [searchOffers, { isLoading: isSearchOffersLoading }] =
     useSearchOffersMutation();
 
+  const dispatch = useDispatch();
+
   const [selectedCountries, setSelectedCountries] = useState([]);
   const categories = userData.categories ?? [];
   const devices = userData.devices ?? [];
@@ -42,6 +45,7 @@ const Offers = () => {
 
   const [offers, setOffers] = useState([]);
   const [responseData, setResponseData] = useState({});
+  const [filterCleared, setFilterCleared] = useState(false);
 
   const fetchOffers = async () => {
     setOffers([]);
@@ -53,11 +57,12 @@ const Offers = () => {
     
     setResponseData(response.data);
     setOffers(response.data.offers);
+    setFilterCleared(false);
   };
 
   useEffect(() => {
     fetchOffers();
-  }, [page]);
+  }, [page, filterCleared]);
 
   const handleCategorySelect = (category) => {
     setSelectedCategories((prev) =>
@@ -138,18 +143,19 @@ const Offers = () => {
       console.log("Error: ", error);
       toast.error("Error, while searching");
     } finally {
-      setSubmitting(true);
+      setSubmitting(false);
     }
   };
 
   const handleClearFilter = (setFieldValue) => {
     // Reset form values
+    setSearch('');
     setFieldValue("search", ""); 
     setSelectedCountries([]); 
     setSelectedCategories([]); 
     setSelectedDevices([]); 
-    setSearch('');
-    fetchOffers();
+    dispatch(setPage(1));
+    setFilterCleared(true);
   };
 
   return (

@@ -1,7 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import AppleSVG from "../../../components/icons/AppleSVG";
 import CloseSVG from "../../../components/icons/CloseSVG";
-import JamSvg from "../../../components/icons/JamSvg";
 import { handleOfferDetailModal } from "../../../features/publisher/offers";
 import EventItem from "../../web/offerwall/common/EventItem";
 import DeviceIcon from "./DeviceIcon";
@@ -10,24 +8,35 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
 const OfferDetailModal = () => {
-  
   const { offerDetails } = useSelector((store) => store.publisherOffers);
+  const { userData } = useSelector((store) => store.publisherUserData);
   const dispatch = useDispatch();
-  
+
   const splitString = offerDetails?.offer_requirements
-  ?.split("Confirms")
-  .map((str) => str.replace(/^"|"$/g, "").trim());
+    ?.split("Confirms")
+    .map((str) => str.replace(/^"|"$/g, "").trim());
+
 
   const [events, setEvents] = useState([]);
-  
+
+  console.log('userData: ', userData);
+
+  const offerLink = `${window.location.origin}/click-offer?offer_id=${
+    offerDetails._id
+  }&uid=${userData.user?.uid}&sid=[SID]&sid2=[SID2]`;
+
   useEffect(() => {
-    if(offerDetails.offer_events == 'undefined' || offerDetails?.offer_events == "0" || offerDetails.offer_events == 'NULL'){
+    if (
+      offerDetails.offer_events == "undefined" ||
+      offerDetails?.offer_events == "0" ||
+      offerDetails.offer_events == "NULL"
+    ) {
       setEvents([]);
-    } else{
+    } else {
       setEvents(offerDetails?.offer_events ?? []);
     }
   }, []);
-  
+
   const countriesArray = offerDetails?.countries?.split("|");
 
   const textRef = useRef(null);
@@ -46,15 +55,15 @@ const OfferDetailModal = () => {
   };
 
   const handleOfferPreviewURL = () => {
-    if(offerDetails.offer_preview_url !== 'NULL'){
-      window.open(offerDetails.offer_preview_url, '_blank');
+    if (offerDetails.offer_preview_url !== "NULL") {
+      window.open(offerDetails.offer_preview_url, "_blank");
       return true;
     }
 
-    toast.error('Url not found.');
-  }
+    toast.error("Url not found.");
+  };
 
-  console.log('events: ', events);
+  console.log("events: ", events);
 
   return (
     <div className="fixed top-0 left-0 backdrop-sepia-0 bg-white/50 backdrop-blur h-full w-full offerwall_modal_scroll">
@@ -89,10 +98,17 @@ const OfferDetailModal = () => {
 
             <div className="flex items-center gap-4 max-sm:hidden">
               <button className="bg-[#FFF3EC] border border-[#ff5300] rounded-[4px] px-2 h-10 max-sm:h-7 text-sm text-[#ff5300]">
-                ID: <strong>376629</strong>
+                ID: <strong>{offerDetails.offer_id}</strong>
               </button>
               <button className="border-[#4FCF77] bg-[#EBFDEF] border rounded-[4px] px-2 h-10 max-sm:h-7 text-sm text-[#4FCF77]">
-                Payout: <strong>376629</strong>
+                Payout:{" "}
+                <strong>
+                  {offerDetails.credits
+                    ? offerDetails.credits < 1
+                      ? offerDetails.credits.toFixed(3)
+                      : offerDetails.credits.toFixed(2)
+                    : "0.00"}
+                </strong>
               </button>
 
               <div className="flex items-center gap-2">
@@ -168,23 +184,50 @@ const OfferDetailModal = () => {
             </h4>
             <div className="flex items-center flex-wrap gap-4 max-sm:gap-2">
               <button className="border-[#4FCF77] bg-[#EBFDEF] border rounded-[4px] px-2 h-10 max-sm:h-7 text-sm text-[#4FCF77]">
-                EPC: <strong>5.50</strong>
+                EPC:{" "}
+                <strong>
+                  {offerDetails.credits
+                    ? offerDetails.credits < 1
+                      ? offerDetails.credits.toFixed(3)
+                      : offerDetails.credits.toFixed(2)
+                    : "0.00"}
+                </strong>
               </button>
               <button className="border-[#4FCF77] bg-[#EBFDEF] border rounded-[4px] px-2 h-10 max-sm:h-7 text-sm text-[#4FCF77]">
-                Categories: <strong>CPE</strong>
+                Categories: <strong>{offerDetails.categories}</strong>
               </button>
-              <DeviceIcon icon={"ios"} />
-              <DeviceIcon icon={"android"} />
+
+              {offerDetails.browsers === "Android" ? (
+                <DeviceIcon icon={"android"} />
+              ) : offerDetails.browsers === "iPad" ||
+                offerDetails.browsers === "iPhone" ||
+                offerDetails.browsers === "iPad|iPhone" ||
+                offerDetails.browsers === "iPhone|iPad" ||
+                offerDetails.browsers === "iOS" ||
+                offerDetails.browsers === "IOS" ? (
+                <DeviceIcon icon={"ios"} />
+              ) : (
+                <DeviceIcon />
+              )}
             </div>
           </div>
 
           <p className="text-[15px] font-normal leading-[19.29px] m-0 max-sm:text-[12px]">
-            {/* {splitString[0] && splitString[0].trim()} */}
-            {/* {splitString[1] && (
-              <strong className="text-[#ff5300]">
-                {` "Confirms ${splitString[1]}"`}
-              </strong>
-            )} */}
+          {splitString[0] != "NULL" && splitString[1] != "NULL" && (
+            <>
+              {splitString != null && (
+                <p className="text-[15px] font-normal leading-[19.29px] m-0 max-sm:text-[12px]">
+                  {splitString[0] && splitString[0].trim()}
+                  {splitString[1] && (
+                    <strong className="text-[#ff5300]">
+                      {` "Confirms ${splitString[1]}"`}
+                    </strong>
+                  )}
+                </p>
+              )}
+            </>
+          )}
+
           </p>
 
           {events?.map((item) => {
@@ -199,7 +242,7 @@ const OfferDetailModal = () => {
 
           <div className="mb-8 flex items-center justify-between min-h-[45px] gap-3 bg-[#fbfbfb] rounded-[24.5px] px-4 py-0">
             <p className="text-sm" ref={textRef}>
-              https://opinionuniverse.com/click.php?camp=376629&pubid=1012&sid=[USER_ID]
+              {offerLink}
             </p>
 
             <span

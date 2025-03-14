@@ -15,7 +15,7 @@ const TableRowItem = ({ item }) => {
         scope="row"
         className="border-b border-[#ECECEC] p-3 text-[14px] font-medium"
       >
-        <p>{item.campaign_id ?? ""}</p>
+        <p>{item.offer_id ?? ""}</p>
       </td>
       <td className="border-b border-[#ECECEC] p-3 text-[14px] font-medium">
         <div className="flex items-center gap-3">
@@ -40,7 +40,7 @@ const TableRowItem = ({ item }) => {
             );
           })}
           {countriesArray.length > 2 && (
-            <span className="w-[32px] h-[20px] flex items-center justify-center rounded-2xl border-[1px] border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC]">
+            <span className="min-w-[32px] h-[20px] flex items-center justify-center rounded-2xl border-[1px] border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC] px-1">
               + {countriesArray.length}
             </span>
           )}
