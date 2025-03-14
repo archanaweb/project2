@@ -34,7 +34,7 @@ const Offerwall = () => {
 
   return (
     <div className="max-w-[1280px] mx-auto px-4 max-sm:px-2 relative">
-      <p>Push 1</p>
+      <p>Push 2</p>
       {/* Tab navigation */}
       <TabNavigation />
 

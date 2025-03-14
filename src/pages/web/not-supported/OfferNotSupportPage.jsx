@@ -35,7 +35,7 @@ const OfferNotSupportPage = () => {
   //   console.log("offerLink: ", offerLink);
 
   return (
-    <div className="min-h-[100vh] flex flex-col items-center gap-4 py-12">
+    <div className="min-h-[100vh] flex flex-col items-center gap-4 py-12 px-4">
       <img
         src="./opinionuniverse.png"
         alt="opinionuniverse_logo"

@@ -8,7 +8,7 @@ import { useSearchParams } from "react-router-dom";
 import { fetchIP } from "../../../features/web/offerwallSlice";
 import OfferwallError from "./common/OfferwallError";
 
-const Offers = ({page, setPage}) => {
+const Offers = ({ page, setPage }) => {
   const dispatch = useDispatch();
   const { isOfferModal, os, ip } = useSelector((store) => store.offerwall);
   const [getOffers] = useGetOffersMutation();
@@ -30,7 +30,7 @@ const Offers = ({page, setPage}) => {
 
       setIsFetching(true);
       try {
-        const values = { uid: pubId, sid, type: os , ip, page };
+        const values = { uid: pubId, sid, type: os, ip, page };
         if (appId) {
           values.app_id = appId;
         }
@@ -70,9 +70,14 @@ const Offers = ({page, setPage}) => {
   // Scroll to load offers
   const handleScroll = useCallback(() => {
     const scrollHeight = document.documentElement.scrollHeight;
-    const currentScroll = window.innerHeight + document.documentElement.scrollTop;
+    const currentScroll =
+      window.innerHeight + document.documentElement.scrollTop;
 
-    if (currentScroll + 100 >= scrollHeight && !isFetching && page < totalPages) {
+    if (
+      currentScroll + 100 >= scrollHeight &&
+      !isFetching &&
+      page < totalPages
+    ) {
       setPage((prevPage) => prevPage + 1);
     }
   }, [isFetching, page, totalPages]);
@@ -84,7 +89,7 @@ const Offers = ({page, setPage}) => {
 
   return (
     <>
-      {/* Show loading state only on the first fetch */}
+      {/* Show loading state on first fetch */}
       {isFetching && offers.length === 0 ? (
         <OfferwallLoading />
       ) : (
@@ -94,14 +99,23 @@ const Offers = ({page, setPage}) => {
             offers.map((item, index) => (
               <OfferCard key={item._id + "_" + index} offerDetails={item} />
             ))}
-  
+
           {/* Show Error only if fetching is completed and no offers exist */}
           {!isFetching && offers.length === 0 && ip && (
-            <OfferwallError error={`We couldn't find any offers for your profile.`} />
+            <OfferwallError
+              error={`We couldn't find any offers for your profile.`}
+            />
           )}
         </>
       )}
-  
+
+      {/* Show loading component when fetching new offers on scroll */}
+      {isFetching && offers.length > 0 && (
+        <div className="flex justify-center py-4">
+          <OfferwallLoading />
+        </div>
+      )}
+
       {/* Offer Modal */}
       {isOfferModal && <OfferModal />}
     </>
