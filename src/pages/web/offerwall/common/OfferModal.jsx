@@ -140,6 +140,7 @@ const OfferModal = () => {
           <div className="flex flex-col gap-[10px] w-full">
             <h3 className="text-[20px] font-bold font-montserrat leading-[24.38px] max-sm:text-[16px] max-sm:leading-[19.5px] m-0">
               {offerModalDetails.name ?? "Donald&#039;s Empire"}
+              {offerModalDetails._id ?? '111'}
             </h3>
             <p className="text-[15px] font-montserrat font-normal leading-[18.29px] m-0 text-[#54595E] max-sm:text-[12px] max-sm:leading-[12.63px]">
               {offerModalDetails.description ?? "No description found!"}
