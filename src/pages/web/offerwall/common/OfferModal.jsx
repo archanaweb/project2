@@ -249,7 +249,8 @@ const OfferModal = () => {
           <div className="block w-full h-[1px] bg-[#E7E7E7] my-[1.5rem]"></div>
 
           {/* qr code and send email */}
-          {offerModalDetails.browsers === deviceType ||
+          {/* suppose offer_browsers 'All', 'Android', 'iPhone', 'iPad', 'iPhone|iPad', 'iPad|iPhone' */}
+          {offerModalDetails.browsers.includes(deviceType) ||
           offerModalDetails.browsers === "All" ? (
             <button
               type="button"

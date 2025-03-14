@@ -29,10 +29,10 @@ const ClickOffer = () => {
     sid5: queryParams.get('sid5'),
     app_id: queryParams.get('app_id'),
     credits: queryParams.get('credits'),
+    offer_device: deviceType
   };
 
   useEffect(() => {
-    values.offer_device = deviceType;
     if (!values.offer_id || !values.ip || !values.credits || !values.uid || !values.sid) {
       navigate(`/offerwall?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
     }
