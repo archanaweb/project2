@@ -3,8 +3,21 @@ import { useState, useRef, useEffect } from "react";
 const TableThreeDotDropdown = ({ items, onSelect, itemId }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const buttonRef = useRef(null);
+  const [position, setPosition] = useState({ top: 0, right: 0 });
 
-  const toggleDropdown = () => setIsOpen((prev) => !prev);
+  const toggleDropdown = () => {
+    if (buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+
+      setPosition({
+        top: rect.bottom + window.scrollY, 
+        right: window.innerWidth - rect.right - window.scrollX,
+      });
+
+      setIsOpen((prev) => !prev);
+    }
+  };
 
   const handleSelect = (item) => {
     onSelect(item, itemId);
@@ -14,7 +27,12 @@ const TableThreeDotDropdown = ({ items, onSelect, itemId }) => {
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target) &&
+        buttonRef.current &&
+        !buttonRef.current.contains(event.target)
+      ) {
         setIsOpen(false);
       }
     };
@@ -25,9 +43,10 @@ const TableThreeDotDropdown = ({ items, onSelect, itemId }) => {
   }, []);
 
   return (
-    <div className="relative inline-block text-left" ref={dropdownRef}>
+    <div className="relative inline-block text-left">
       <div>
         <button
+          ref={buttonRef}
           type="button"
           onClick={toggleDropdown}
           className="inline-flex justify-center w-full rounded-md px-4 py-2 text-sm font-medium text-gray-700"
@@ -50,9 +69,15 @@ const TableThreeDotDropdown = ({ items, onSelect, itemId }) => {
       </div>
       {isOpen && (
         <div
-          className="absolute right-0 z-10 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none transition ease-out duration-100 transform opacity-100 scale-100"
+          ref={dropdownRef}
+          className="fixed z-10 w-56 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none transition ease-out duration-100 transform opacity-100 scale-100"
           role="menu"
           aria-orientation="vertical"
+          style={{
+            top: position.top,
+            right: position.right,
+            left: "auto", // Prevents unwanted shifting
+          }}
         >
           <div className="py-1">
             {items.map((item, index) => (

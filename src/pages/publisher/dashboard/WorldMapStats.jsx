@@ -33,6 +33,7 @@ const WorldMapStats = () => {
           
           setResponse(response);
           setData(response.data?.records);
+          // console.log('response: ', response);
           // toast.success(response.message);
         } catch (error) {
           console.log("Error: ", error.message);

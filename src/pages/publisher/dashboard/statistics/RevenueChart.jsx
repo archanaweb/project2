@@ -18,11 +18,16 @@ const RevenueChart = ({revenueData, isDashboardLoading}) => {
     },
   };
 
-  const series = [96.56, 2000.99]; // Mock data for Weekly and Monthly Revenue
-
+  
+  const series = [revenueData.weeklyRevenue.toFixed(2), revenueData.monthlyRevenue.toFixed(2)]; // Mock data for Weekly and Monthly Revenue
+  
   return (
     <div>
-      <Chart options={options} series={series} type="pie" height={292} />
+      {
+        revenueData && (
+          <Chart options={options} series={series} type="pie" height={292} />
+        )
+      }
       <div className='flex justify-evenly'>
         <div>
             <h4 className='text-[#121212] text-sm font-bold relative before-circle before:bg-[#6BCDFE] before:-left-5'>Weekly Revenue</h4>

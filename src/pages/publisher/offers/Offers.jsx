@@ -49,10 +49,32 @@ const Offers = () => {
 
   const fetchOffers = async () => {
     setOffers([]);
+    
     const filters = {};
-    filters.page = page ?? 1;
-    filters.search = search ?? '';
-    const response = await getAllOffers(filters).unwrap();
+
+    // Add the 'search' parameter if it exists
+    if (search) {
+      filters.search = search;
+      setSearch(filters.search);
+    }
+
+    // Add 'countries' parameter if selectedCountries has values
+    if (selectedCountries.length > 0) {
+      filters.countries = selectedCountries.map(country => country.code);
+    }
+
+    // Add 'categories' parameter if selectedCategories has values
+    if (selectedCategories.length > 0) {
+      filters.categories = selectedCategories;
+    }
+
+    // Add 'devices' parameter if selectedDevices has values
+    if (selectedDevices.length > 0) {
+      filters.browsers = selectedDevices;
+    }
+
+    filters.page = page;
+    const response = await searchOffers(filters).unwrap();
     console.log('response: ', response);
     
     setResponseData(response.data);

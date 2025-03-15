@@ -1,3 +1,4 @@
+import { escapeSelector } from 'jquery';
 import { useState, useRef, useEffect } from 'react';
 
 const Dropdown = ({
@@ -20,6 +21,7 @@ const Dropdown = ({
   const handleClickOutside = (event) => {
     if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
       setIsDropdownOpen(false); // Close dropdown if clicking outside
+      setSearchTerm('');
     }
   };
 
@@ -89,6 +91,7 @@ const Dropdown = ({
             placeholder={searchPlaceholder}
             className="h-full border-0 outline-0 text-sm"
             ref={searchInputRef}
+            tabIndex={-1}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />

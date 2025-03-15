@@ -165,8 +165,8 @@ const handleSubmit = async (values, {setSubmitting}) => {
 
             <div className="border-2 border-[#FF5300] bg-[#FFF3EC] p-4 rounded-[4px] flex items-center justify-between flex-wrap gap-3 mt-3">
               <div className="flex flex-col items-center text-sm font-medium">
-                <p>Pre-Split Rate</p>
-                <span>
+                <p className="text-[#FF5300] font-semibold">Pre-Split Rate</p>
+                <span className="text-2xl">
                   {values.split_currency
                     ? values.split_currency + " " + values.currency
                     : ""}
@@ -174,13 +174,13 @@ const handleSubmit = async (values, {setSubmitting}) => {
               </div>
               <span className="text-[24px] font-bold">X</span>
               <div className="flex flex-col items-center text-sm font-medium">
-                <p>Split to User</p>
-                <span>{values.ratio ? values.ratio + "%" : ""}</span>
+                <p className="text-[#FF5300] font-semibold">Split to User</p>
+                <span className="text-2xl">{values.ratio ? values.ratio + "%" : ""}</span>
               </div>
               <span className="text-[24px] font-bold">=</span>
               <div className="flex flex-col items-center text-sm font-medium">
-                <p>An offer worth $1.00 USD credits users:</p>
-                <span>
+                <p className="text-[#FF5300] font-semibold">An offer worth $1.00 USD credits users:</p>
+                <span className="text-2xl">
                   {values.split_currency && values.ratio
                     ? (values.split_currency * values.ratio) / 100 +
                       " " +

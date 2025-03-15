@@ -4,7 +4,6 @@ import { useGetTopPerformingOffersDashboardQuery } from "../../../services/publi
 
 const TopPerformingOffers = () => {
     const {data: topPerformingOffers, isLoading: isDashboardLoading} = useGetTopPerformingOffersDashboardQuery();
-
   return (
     <div className="bg-white shadow-[0_4px_60px_0_#eeeeee80] rounded-lg p-4 w-full">
       <div className="flex items-center justify-between">
@@ -54,7 +53,7 @@ const TopPerformingOffers = () => {
                     </td>
                   </tr>
                 ))
-              : topPerformingOffers.data?.map((item, index) => {
+              : topPerformingOffers?.data.map((item, index) => {
                   return (
                     <tr key={item.name + "_" + index}>
                       <td className="border-b border-[#ECECEC] py-3 text-[14px] font-medium pr-2">

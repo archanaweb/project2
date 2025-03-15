@@ -29,16 +29,24 @@ const TableRowItem = ({ item }) => {
       </td>
       <td className="border-b border-[#ECECEC] p-3 text-[14px] font-medium">
         <div className="flex items-center gap-2">
-          {countriesArray.slice(0, 2).map((countryItem) => {
-            return (
+          {
+            countriesArray == 'All' ? (
               <img
-                key={item._id + "_" + countryItem}
-                src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryItem}.svg`}
+                src={`./global.png`}
                 alt=""
-                style={{ height: "15px" }}
+                style={{ height: "30px" }}
               />
-            );
-          })}
+            ) : countriesArray.slice(0, 2).map((countryItem) => {
+              return (
+                <img
+                  key={item._id + "_" + countryItem}
+                  src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryItem}.svg`}
+                  alt=""
+                  style={{ height: "15px" }}
+                />
+              );
+            })
+          }
           {countriesArray.length > 2 && (
             <span className="min-w-[32px] h-[20px] flex items-center justify-center rounded-2xl border-[1px] border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC] px-1">
               + {countriesArray.length}
@@ -48,18 +56,12 @@ const TableRowItem = ({ item }) => {
       </td>
       <td className="border-b border-[#ECECEC] p-3 text-[14px] font-medium">
         <div className="flex items-center gap-2">
-          {item.browsers === "iPhone" ? (
+          {item.browsers === "iPhone" || item.browsers === "iPad" || item.browsers === "iPhone|iPad" || item.browsers === "iPad|iPhone" ? (
             <DeviceIcon icon={"ios"} />
           ) : item.browsers === "Android" ? (
             <DeviceIcon icon={"android"} />
-          ) : item.browsers === "All" ? (
-            <DeviceIcon icon={"windows"} />
           ) : (
-            <>
-              <DeviceIcon icon={"ios"} />
-              <DeviceIcon icon={"android"} />
-              <DeviceIcon icon={"windows"} />
-            </>
+            <DeviceIcon />
           )}
         </div>
       </td>
