@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { useUserDemographyMutation } from "../../../../services/web/offerwall";
 import { useSearchParams } from "react-router-dom";
 
-const DemographyQuestionnaire = ({demographyQuestions}) => {
+const DemographyQuestionnaire = ({demographyQuestions, setIsDemographyDone}) => {
   const [userDemography, {isLoading}] = useUserDemographyMutation();
 
   const [punchSelect, setPunchSelect] = useState(0);
@@ -23,9 +23,12 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
         console.log('response: ', response);
         toast.success(response.message);
         setCurrentIndex(currentIndex+1);
+        if(currentIndex == demographyQuestions.length - 1){
+            setIsDemographyDone(true);
+        }
     } catch (error) {
-        console.log('Error: ', error.message);
-        toast.error(error.message);
+        console.log('Error: ', error.data.message);
+        toast.error(error.data.message);
     }
   }
 
@@ -44,15 +47,10 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
         // Add classes to the first child of the selected option
         firstChild.classList.add('border', 'border-[3px]', 'border-[#fff]', 'bg-red-500');
     }
-
-    // console.log('e: ', target);
-    // console.log('type: ', type);
-    // console.log('questionId: ', questionId);
-
     // Set values based on type
     if (type === 'select') {
         setValues({
-            questionId,
+            question: questionId,
             answer: e.target.value,
             sid, 
             pubid: pubId 
@@ -60,7 +58,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
     }
     if (type === 'radio') {
         setValues({
-            questionId,
+            question: questionId,
             answer: target.dataset.optionValue,
             sid, 
             pubid: pubId 
@@ -68,7 +66,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
     }
     if (type === 'input') {
         setValues({
-            questionId,
+            question: questionId,
             answer: target.value,
             sid, 
             pubid: pubId 
@@ -99,7 +97,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
                                 {index + 1}
                                 </span>
                                 <span className="text-[16px] font-semibold">
-                                of{" "}
+                                {"  "}of{" "}
                                 {demographyQuestions?.length < 10
                                     ? "0" + demographyQuestions?.length
                                     : demographyQuestions?.length}
@@ -113,7 +111,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
                                             <select
                                                 name="option"
                                                 className="h-[45px] w-full border border-gray-300 rounded-md px-3 outline-0 focus:border-[#ff5300]"
-                                                onChange={(e) => handleOptionValue(e, 'select', optionsResponse.result.QuestionId)}
+                                                onChange={(e) => handleOptionValue(e, 'select', optionsResponse.result.QuestionText)}
                                             >
                                                 {
                                                     options.map((optionItem) => {
@@ -132,7 +130,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
                                             {/* <select
                                                 name="option"
                                                 className="h-[45px] w-full border border-gray-300 rounded-md px-3 outline-0 focus:border-[#ff5300]"
-                                                onChange={(e) => handleOptionValue(e, 'select', optionsResponse.result.QuestionId)}
+                                                onChange={(e) => handleOptionValue(e, 'select', optionsResponse.result.QuestionText)}
                                             >
                                                 {
                                                     options.map((optionItem) => {
@@ -142,7 +140,14 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
                                                     })
                                                 }
                                             </select> */}
-                                            <input type="text" onChange={(e) => handleOptionValue(e, 'input', optionsResponse.result.QuestionId)} className="h-[45px] w-full border border-gray-300 rounded-md px-3 outline-0 focus:border-[#ff5300]" />
+                                            <input type="text" onChange={(e) => handleOptionValue(e, 'input', optionsResponse.result.QuestionText)} className="h-[45px] w-full border border-gray-300 rounded-md px-3 outline-0 focus:border-[#ff5300]" />
+                                        </div>
+                                    )
+                                }
+                                {
+                                    item.question_type === 'Open ended date' && (
+                                        <div className="mt-2">
+                                            <input type="date" onChange={(e) => handleOptionValue(e, 'input', optionsResponse.result.QuestionText)} className="h-[45px] w-full border border-gray-300 rounded-md px-3 outline-0 focus:border-[#ff5300]" />
                                         </div>
                                     )
                                 }
@@ -153,7 +158,7 @@ const DemographyQuestionnaire = ({demographyQuestions}) => {
                                             {
                                                 options.map((optionItem) => {
                                                     return (
-                                                        <div key={optionItem.id} className="gap-2 bg-[#FEFEFE] p-1.5 px-2.5 rounded-md shadow-sm shadow-[rgba(0,0,0,0.02)] hover:shadow-[rgba(27,31,35,0.15)] cursor-pointer border flex items-center mb-3" data-option-value={optionItem.id} onClick={(e) => handleOptionValue(e, 'radio', optionsResponse.result.QuestionId)}>
+                                                        <div key={optionItem.id} className="gap-2 bg-[#FEFEFE] p-1.5 px-2.5 rounded-md shadow-sm shadow-[rgba(0,0,0,0.02)] hover:shadow-[rgba(27,31,35,0.15)] cursor-pointer border flex items-center mb-3" data-option-value={optionItem.id} onClick={(e) => handleOptionValue(e, 'radio', optionsResponse.result.QuestionText)}>
                                                             <div className="block min-w-[20px] min-h-[20px] outline outline-2 outline-red-500 rounded-full" data-option-value={optionItem.id} >
                                                             </div>
                                                             <span data-option-value={optionItem.id} >{optionItem.OptionText}</span>

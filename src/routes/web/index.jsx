@@ -3,6 +3,7 @@ import WebLayout from "../../layouts/web/WebLayout";
 import ContactUs from "../../pages/web/contactus/ContactUs";
 import Home from "../../pages/web/home/Home";
 import Login from "../../pages/web/Login";
+import LoginNew from "../../pages/web/login/Login";
 import Offerwall from "../../pages/web/offerwall/Offerwall";
 import Privacy from "../../pages/web/privacy/Privacy";
 import RewardStatus from "../../pages/web/reward-status/RewardStatus";
@@ -42,6 +43,13 @@ export const webRoutes = [
     ),
     children: [
       { index: true, element: <Offerwall /> },
+    ]
+  },
+  {
+    id: 'webLoginRoute',
+    path: '/login-new',
+    children: [
+      { index: true, element: <LoginNew /> },
     ]
   },
   {

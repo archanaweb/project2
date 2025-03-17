@@ -160,19 +160,19 @@ const OfferwallHeader = () => {
                 className="block px-4 py-2 text-sm text-gray-700 "
                 role="menuitem"
               >
-                Completed Leads: {offerwallStats.data?.Completed_leads ?? 0}
+                Completed Leads: {offerwallStats.data[0]?.Completed_leads ?? 0}
               </p>
               <p
                 className="block px-4 py-2 text-sm text-gray-700 "
                 role="menuitem"
               >
-                Reversed Leads: {offerwallStats.data?.Reversed_leads ?? 0}
+                Reversed Leads: {offerwallStats.data[0]?.Reversed_leads ?? 0}
               </p>
               <p
                 className="block px-4 py-2 text-sm text-gray-700 "
                 role="menuitem"
               >
-                Total Score: {offerwallStats.data?.Total_score ?? 0}%
+                Total Score: {offerwallStats.data[0]?.Total_score ?? 0}%
               </p>
             </div>
           </div>
