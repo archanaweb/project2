@@ -1,211 +1,172 @@
-import { ErrorMessage, Field, Form, Formik } from "formik";
-import { Link, useNavigate } from "react-router-dom";
-import { useLoginMutation } from "../../../services/web/login";
-import { useDispatch } from "react-redux";
-import { useState } from "react";
-import * as Yup from "yup";
-import { setToken, setUserData } from "../../../features/publisher/user-detail";
-import { toast } from "react-toastify";
-import Loading from "../../../components/Loading";
+import { useEffect, useRef, useState } from "react";
+import ReCAPTCHA from "react-google-recaptcha";
+import useMediaQuery from "../../../hooks/use-media-query";
 
 const LoginNew = () => {
-  const [login, { isLoading }] = useLoginMutation();
+  const accountDivRef = useRef(null);
+  const [accountDivHeight, setAccountDivHeight] = useState(0);
 
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const media1220px = useMediaQuery('(max-width: 1220px)');
 
-  const [resetModal, setResetModal] = useState(false);
+  useEffect(() => {
+    setAccountDivHeight(accountDivRef.current.getBoundingClientRect().height);
+  }, []);
 
-  const initialValues = {
-    email_address: "",
-    password: "",
-  };
-
-  const validationSchema = Yup.object().shape({
-    email_address: Yup.string()
-      .email("Invalid email format")
-      .required("Please enter an email"),
-    password: Yup.string()
-      .min(6, "Password should be at least 6 characters")
-      .required("Please enter a password"),
-  });
-
-  const handleSubmit = async (values, { setSubmitting }) => {
-    setSubmitting(false);
-    try {
-      const response = await login(values).unwrap();
-
-      console.log("data: ", response);
-
-      dispatch(setToken(response?.data.token));
-      dispatch(setUserData(response?.data));
-
-      toast.success("User is loggedin successfully.");
-
-      navigate("/dashboard");
-    } catch (error) {
-      console.log("Error while login user: ", error);
-      toast.error("Error while user login");
-    } finally {
-      setSubmitting(true);
-    }
-  };
-
-  const handleForgotPasswordModal = () => {
-    setResetModal(!resetModal);
-  };
-
-  if (isLoading) {
-    return <Loading />;
-  }
   return (
-    <div className="relative overflow-hidden shadow-[0_0_64px_rgba(255,83,0,0.5)] bg-grad">
-      <div
-        className="backdrop-blur-[48px] absolute inset-0 z-10"
-        style={{ backgroundColor: "#FFFFFF40" }}
-      ></div>
-      <div className="absolute bg-[#FF5300] h-[110px] w-[110px] border border-transparent rounded-full z-[1px]"></div>
-      <div className="flex w-full h-screen justify-between gap-24 relative z-20">
-        <div className="flex-1 p-4 md:p-12">
-          <div className="flex flex-col h-full gap-12 w-full">
-            <div className="">
-              <a href="/">
-                <img
-                  src="https://opinionuniverse.com/s_assets/img/opinionuniverse_logo.png"
-                  alt="CPATrackMedia"
-                  className="h-[60px] max-w-full"
-                />
+    <div className={`px-8 max-md:px-4 lg:pt-8 max-lg:pt-8 pb-0 bg-white relative z-10 ${media1220px ? 'h-full overflow-x-hidden' : 'h-screen overflow-hidden'}`}>
+      <div className="w-[307px] h-[306px] rounded-full bg-[#FF5300] blur-[100px] fixed -left-[215px] -top-[145px] -z-[1]"></div>
+      
+      <div className="fixed -top-[58%] -right-[28%] -z-[10] w-[1000px] h-[1000px] rounded-full bg-gradient-to-br from-[#FFD8C2] to-[#FF8036] hidden lg:block"></div>
+
+      <div className={`flex ${media1220px ? 'flex-wrap' : ''} gap-12`}>
+        <div className={`md:px-12 flex-[1_1_500px] ${media1220px ? 'max-w-full' : 'max-w-[700px]'}`}>
+          <div className="max-w-80 overflow-hidden">
+            <img
+              src="./opinionuniverse.png"
+              alt="opinion_universe_logo"
+              className="w-fulll"
+            />
+          </div>
+
+          <div className="my-4">
+            <h3 className="text-[#4E4D4D] text-[24px] font-bold max-sm:text-center">
+              Welcome Back!
+            </h3>
+            <p className="text-[#FF5300] text-[13px] font-medium max-sm:text-center">
+              Login To Opinion Universe
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col">
+              <label
+                htmlFor="email"
+                className="text-sm text-black font-medium mb-1"
+              >
+                Email Address
+              </label>
+              <input
+                type="email"
+                className="h-[50px] rounded-lg bg-[#FFD8C2] border-0 outline-none px-2 text-sm"
+              />
+            </div>
+            <div className="flex flex-col">
+              <label
+                htmlFor="email"
+                className="text-sm text-black font-medium mb-1"
+              >
+                Password
+              </label>
+              <input
+                type="password"
+                className="h-[50px] rounded-lg bg-[#FFD8C2] border-0 outline-none px-2 text-sm"
+              />
+
+              <a
+                href="#"
+                className="text-[13px] font-extrabold text-[#5E5C5C] text-end"
+              >
+                Forget password?
               </a>
             </div>
+          </div>
 
-            <div
-              className="overflow-y-auto overflow-x-hidden"
-              style={{ scrollbarWidth: "none" }}
-            >
-              <div className="overflow-hidden">
-                <h2 className="text-xl font-bold">
-                  Welcome to Opinion Universe
-                </h2>
-                <p className="mt-4">Signin to your account</p>
+          <div className="my-6 flex justify-center recaptchaDiv">
+            {/* <ReCAPTCHA
+                sitekey={
+                  import.meta.env.VITE_GOOGLE_RECAPTCHA_SITE_KEY
+                }
+                onChange={(capValue) => {
+                  console.log("capValue: ", capValue);
+                }}
+              /> */}
+          </div>
 
-                <Formik
-                  initialValues={initialValues}
-                  validationSchema={validationSchema}
-                  onSubmit={handleSubmit}
-                >
-                  {({ isSubmitting }) => {
-                    return (
-                      <Form>
-                        <div className="h-full w-full overflow-hidden">
-                          <input type="hidden" name="login" value="1" />
-                          <div className="mt-12 flex flex-col">
-                            <label
-                              htmlFor="email_address"
-                              className="text-[#777777] font-montserrat text-[15px] font-semibold"
-                            >
-                              Username
-                            </label>
-                            <Field
-                              type="email"
-                              id="email_address"
-                              name="email_address"
-                              className="web_input"
-                              placeholder="Type your username"
-                            />
-                            <ErrorMessage
-                              name="email_address"
-                              className="text-red-500 text-sm"
-                              component={"p"}
-                            />
-                          </div>
-                          <div className="mt-6 flex flex-col">
-                            <label
-                              htmlFor="password"
-                              className="text-[#777777] font-montserrat text-[15px] font-semibold"
-                            >
-                              Password
-                            </label>
-                            <Field
-                              type="password"
-                              id="password"
-                              name="password"
-                              className="web_input"
-                              placeholder="Type your password"
-                            />
-                            <ErrorMessage
-                              name="password"
-                              className="text-red-500 text-sm"
-                              component={"p"}
-                            />
-                          </div>
-                          <div className="flex justify-between md:items-center items-start md:flex-row flex-col mt-6">
-                            <div className="flex items-center m-0 p-0 gap-2 w-full">
-                              <input type="checkbox" />
-                              <p className="text-[#A5A5A5] font-montserrat text-[15px] font-medium">
-                                Keep me signed in
-                              </p>
-                            </div>
-                            <div className="text-[#A5A5A5] font-montserrat text-[15px] font-medium text-right w-full">
-                              <p>
-                                Forgot Password?{" "}
-                                <button
-                                  type="button"
-                                  onClick={handleForgotPasswordModal}
-                                  className="font-semibold text-primary text-orange-500 hover:text-orange-400 transition-one"
-                                >
-                                  Reset
-                                </button>
-                              </p>
-                            </div>
-                          </div>
-                          <div className="mt-6 flex justify-center recaptchaDiv">
-                            {/* <ReCAPTCHA
-                                    sitekey={
-                                      import.meta.env.VITE_GOOGLE_RECAPTCHA_SITE_KEY
-                                    }
-                                    onChange={(capValue) => {
-                                      console.log("capValue: ", capValue);
-                                    }}
-                                  /> */}
-                          </div>
-                          <div className="mt-4">
-                            <button
-                              type="submit"
-                              className="w-full h-[45px] border-2 border-transparent rounded-full text-white bg-[#ff5300] border-[#ff5300] flex justify-center items-center"
-                              disabled={isSubmitting}
-                            >
-                              LOGIN
-                            </button>
-                          </div>
-                        </div>
-                      </Form>
-                    );
-                  }}
-                </Formik>
+          <button
+            type="button"
+            className="h-[50px] w-full rounded-full text-white text-[20px] font-semibold bg-gradient-to-r from-[#FF5300] from-0% via-100% to-[#FF8036] to-100% hover:drop-shadow-[0px_4px_15px_0px_#FF8036] border-1 border-[#FFF8F8]"
+          >
+            Log in
+          </button>
+        </div>
 
-                <div className="mt-6 text-center text-light">
-                  <p>
-                    {" "}
-                    Don't have an account?{" "}
-                    <Link
-                      to={"/signup"}
-                      className="font-bold text-primary text-orange-500 hover:text-orange-400 transition-one"
-                    >
-                      Signup
-                    </Link>
-                  </p>
-                </div>
-              </div>
+        <div className="flex-1">
+          <div ref={accountDivRef} className="flex flex-col">
+            <div>
+              <h3 className="text-[25px] max-sm:text-[17px] max-sm:font-semibold text-[#FF5300] font-extrabold text-center">
+                Are you new to opinion universe?
+              </h3>
+              <h4 className="text-[20px] max-sm:text-sm text-[#FF5300] font-semibold text-center">
+                Create your account
+              </h4>
+            </div>
+
+            <div className="flex justify-center max-md:flex-wrap gap-6 my-8">
+              <button
+                type="button"
+                className="text-sm min-w-[272px] h-[50px] border border-[#000000] rounded-full font-semibold text-[#FF5300] shadow-[0px_4px_20px_0px_#FF5300] bg-white"
+              >
+                I’m a Publisher
+              </button>
+              <button
+                type="button"
+                className="text-sm min-w-[272px] h-[50px] border border-[#000000] rounded-full font-semibold bg-[#FF5300] text-[#FFFDFD] shadow-[0px_4px_20px_0px_#FFFFFF]"
+              >
+                I’m an Advertiser
+              </button>
             </div>
           </div>
-        </div>
-        <div className="max-w-fit flex-1 max-lg:hidden">
-          <img
-            src="https://opinionuniverse.com//templates/opinion/opinion_images/loginImg.png"
-            className="h-full"
-          />
+          <div
+            className="relative"
+            style={{ height: `calc(100vh - ${accountDivHeight}px)` }}
+          >
+            <img
+              src="./new-assets/login-girl.png"
+              alt="op_login_img"
+              className="max-w-full max-h-full object-contain absolute top-0 left-[50%] translate-x-[-50%]"
+            />
+          </div>
         </div>
       </div>
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="930"
+        height="323"
+        viewBox="0 0 930 323"
+        fill="none"
+        className="absolute -bottom-[50px] left-1/2 -translate-x-1/2"
+      >
+        <g opacity="0.4" filter="url(#filter0_f_19_6)">
+          <path
+            d="M730 386.5C730 517.668 664.857 624 584.5 624C504.143 624 200 588.668 200 457.5C200 326.332 513.643 200 594 200C674.357 200 730 255.332 730 386.5Z"
+            fill="#FF5300"
+          />
+        </g>
+        <defs>
+          <filter
+            id="filter0_f_19_6"
+            x="0"
+            y="0"
+            width="930"
+            height="824"
+            filterUnits="userSpaceOnUse"
+            colorInterpolationFilters="sRGB"
+          >
+            <feFlood floodOpacity="0" result="BackgroundImageFix" />
+            <feBlend
+              mode="normal"
+              in="SourceGraphic"
+              in2="BackgroundImageFix"
+              result="shape"
+            />
+            <feGaussianBlur
+              stdDeviation="100"
+              result="effect1_foregroundBlur_19_6"
+            />
+          </filter>
+        </defs>
+      </svg>
     </div>
   );
 };

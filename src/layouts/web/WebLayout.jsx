@@ -3,6 +3,7 @@ import Header from "../../components/web/Header";
 import Footer from "../../components/web/Footer";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import FooterNew from "../../components/web/FooterNew";
 
 const WebLayout = () => {
   const location = useLocation();
@@ -33,7 +34,8 @@ const WebLayout = () => {
     <div style={{backgroundImage: 'linear-gradient(to right bottom, rgba(255, 255, 255, 1), rgba(255, 241, 234, 1), rgba(255, 255, 255, 1))'}}>
       <Header isHomePage={isHomePage}/>
       <Outlet />
-      <Footer isHomePage={isHomePage}/>
+      {/* <Footer isHomePage={isHomePage}/> */}
+      <FooterNew />
     </div>
     </>
   );

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import WebLayout from "../../layouts/web/WebLayout";
 import ContactUs from "../../pages/web/contactus/ContactUs";
+import ContactUsNew from "../../pages/web/contactus/ContactUsNew";
 import Home from "../../pages/web/home/Home";
 import Login from "../../pages/web/Login";
 import LoginNew from "../../pages/web/login/Login";
@@ -46,13 +47,6 @@ export const webRoutes = [
     ]
   },
   {
-    id: 'webLoginRoute',
-    path: '/login-new',
-    children: [
-      { index: true, element: <LoginNew /> },
-    ]
-  },
-  {
     id: 'webClickOfferRoute',
     path: '/click-offer',
     children: [
@@ -89,5 +83,19 @@ export const webRoutes = [
     children: [
       { index: true, element: <OfferNotSupportPage /> },
     ]
-  }
+  },
+  {
+    id: 'webLoginRoute',
+    path: '/login-new',
+    children: [
+      { index: true, element: <LoginNew /> },
+    ]
+  },
+  {
+    id: 'webContactUsRoute',
+    path: '/contact-us-new',
+    children: [
+      { index: true, element: <ContactUsNew /> },
+    ]
+  },
 ];

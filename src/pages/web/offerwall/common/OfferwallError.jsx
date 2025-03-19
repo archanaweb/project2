@@ -6,7 +6,7 @@ function OfferwallError({ error }) {
             <img src="./error.png" alt="opinion-offerwall-error"  className="w-full"/>
       </div>
 
-      <p className="text-[16px] font-medium text-[#1E1E1E]"> <strong>Unfortunately,</strong>{' ' + error ?? "Invalid Publisher: Publisher ID required."}</p>
+      <p className="text-[16px] font-medium text-[#1E1E1E]"> <strong>Unfortunately, </strong> {error ?? "Invalid Publisher: Publisher ID required."}</p>
 
       <p className="text-[14px] font-medium text-[#1E1E1E]">Try again in a few hours.</p>
       
