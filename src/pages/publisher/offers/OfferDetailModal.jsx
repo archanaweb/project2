@@ -22,7 +22,7 @@ const OfferDetailModal = () => {
   console.log('userData: ', userData);
 
   const offerLink = `${window.location.origin}/click-offer?offer_id=${
-    offerDetails._id
+    offerDetails.offer_id
   }&uid=${userData.user?.uid}&sid=[SID]&sid2=[SID2]`;
 
   useEffect(() => {
