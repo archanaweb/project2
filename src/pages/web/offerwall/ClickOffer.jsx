@@ -4,12 +4,13 @@ import { useEffect } from "react";
 import 'react-toastify/dist/ReactToastify.css';
 import { useClickOfferMutation } from "../../../services/web/offerwall";
 import { toast } from "react-toastify";
-import { useDispatch } from "react-redux";
-import { setNotSupportedOffer } from "../../../features/web/offerwallSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchIP, setNotSupportedOffer } from "../../../features/web/offerwallSlice";
 import useDeviceType from "../../../hooks/use-device-type";
 
 const ClickOffer = () => {
   const [clickOffer, {isLoading}] = useClickOfferMutation();
+  const { ip } = useSelector((store) => store.offerwall)
 
 
   const location = useLocation();
@@ -21,7 +22,7 @@ const ClickOffer = () => {
   const values = {
     offer_id: queryParams.get('offer_id'),
     uid: queryParams.get('uid'),
-    ip: queryParams.get('ip'),
+    ip: ip ?? queryParams.get('ip'),
     sid: queryParams.get('sid'),
     sid2: queryParams.get('sid2'),
     sid3: queryParams.get('sid3'),
@@ -31,13 +32,19 @@ const ClickOffer = () => {
     credits: queryParams.get('credits'),
     offer_device: deviceType
   };
+  
 
   useEffect(() => {
-    if (!values.offer_id || !values.ip || !values.credits || !values.uid || !values.sid) {
-      navigate(`/offerwall?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
+    if (!ip) {
+      dispatch(fetchIP());
     }
+    if (!values.offer_id || !values.ip || !values.uid || !values.sid) {
+      // navigate(`/offerwall?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
+    }
+
+
     handleStartOffer();
-  }, []);
+  }, [dispatch, ip]);
 
   const handleStartOffer = async() => {
     try {
