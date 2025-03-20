@@ -82,6 +82,13 @@ const Surveys = () => {
             )}
           </>
         )}
+
+        {/* Show loading component when fetching new live surveys on scroll */}
+        {isFetching && surveys.length > 0 && (
+          <div className="flex justify-center py-4">
+            <OfferwallLoading />
+          </div>
+        )}
     
         {/* Offer Modal */}
         {isSurveyModal && <SurveyModal />}

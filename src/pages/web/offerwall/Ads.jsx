@@ -78,6 +78,13 @@ const Ads = () => {
             )}
           </>
         )}
+
+        {/* Show loading component when fetching new live surveys on scroll */}
+        {isFetching && ads.length > 0 && (
+          <div className="flex justify-center py-4">
+            <OfferwallLoading />
+          </div>
+        )}
     
         {/* Offer Modal */}
         {isAdsModal && <AdModal />}
