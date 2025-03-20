@@ -34,7 +34,7 @@ const DemographyModal = () => {
       }).unwrap();
 
       console.log("response: ", response);
-      setDemographyQuestions(response.data.questions);
+      setDemographyQuestions(response.data);
       if(response.data.demographyBit == 1){
         setIsAgree(true);
       }

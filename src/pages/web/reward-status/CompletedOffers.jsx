@@ -28,7 +28,7 @@ const CompletedOffers = () => {
         status: "completed",
       }).unwrap();
 
-      dispatch(setCompletedOffers(response.data?.offers));
+      dispatch(setCompletedOffers(response?.offers));
       console.log("response: ", response);
 
       toast.success(response.message);

@@ -27,7 +27,7 @@ const ConitnueOffers = () => {
         status: "continue",
       }).unwrap();
 
-      dispatch(setContinuesOffers(response.data?.offers));
+      dispatch(setContinuesOffers(response?.offers));
       console.log("response: ", response);
 
       toast.success(response.message);
