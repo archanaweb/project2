@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import { useLocation } from "react-router-dom";
 import Pagination from "../../../components/publisher/Pagination";
 import { setPage } from "../../../features/publisher/offers";
+import AppSelection from "./AppSelection";
 
 // const categories = ["Sweepstakes", "Survey", "CPE", "CPI", "CPV"];
 // const devices = ["iPad", "iPhone", "Android"];
@@ -46,6 +47,7 @@ const Offers = () => {
   const [offers, setOffers] = useState([]);
   const [responseData, setResponseData] = useState({});
   const [filterCleared, setFilterCleared] = useState(false);
+  const [appSelection, setAppSelection] = useState('');
 
   const fetchOffers = async () => {
     setOffers([]);
@@ -56,6 +58,9 @@ const Offers = () => {
     if (search) {
       filters.search = search;
       setSearch(filters.search);
+    }
+    if(appSelection){
+      filters.app_id = appSelection;
     }
 
     // Add 'countries' parameter if selectedCountries has values
@@ -83,8 +88,10 @@ const Offers = () => {
   };
 
   useEffect(() => {
-    fetchOffers();
-  }, [page, filterCleared]);
+    if(appSelection || appSelection != ''){
+      fetchOffers();
+    }
+  }, [page, filterCleared, appSelection]);
 
   const handleCategorySelect = (category) => {
     setSelectedCategories((prev) =>
@@ -101,6 +108,7 @@ const Offers = () => {
         : [country, ...prev]
     );
   };
+
   const handleDeviceSelect = (device) => {
     setSelectedDevices((prev) =>
       prev.includes(device)
@@ -132,6 +140,10 @@ const Offers = () => {
     if (values.search) {
       filters.search = values.search;
       setSearch(filters.search);
+    }
+
+    if(appSelection){
+      filters.app_id = appSelection;
     }
 
     // Add 'countries' parameter if selectedCountries has values
@@ -179,6 +191,12 @@ const Offers = () => {
     dispatch(setPage(1));
     setFilterCleared(true);
   };
+
+  if(!appSelection || appSelection == ''){
+    return (<AppSelection  setAppSelection={setAppSelection}/>);
+  }
+
+
 
   return (
     <div className="bg-white w-full shadow-[0_4px_60px_0_#eeeeee80] rounded-lg p-4 mb-12">

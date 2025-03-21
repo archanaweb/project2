@@ -7,7 +7,7 @@ const FormSelect = ({ field, label, id, name, onChange, options }) => {
         {label}
       </label>
       <select
-        {...field} // Pass Formik's field props like value, onChange, and onBlur
+        {...field}
         id={id}
         name={name}
         onChange={onChange}

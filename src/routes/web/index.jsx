@@ -15,6 +15,7 @@ import ClickOffer from "../../pages/web/offerwall/ClickOffer";
 import GSAP from "../../pages/web/gsap/GSAP";
 import Complaint from "../../pages/web/complaint/Complaint";
 import OfferNotSupportPage from "../../pages/web/not-supported/OfferNotSupportPage";
+import Advertiser from "../../pages/web/advertiser/Advertiser";
 
 // Lazy load the WebOfferwallLayout correctly
 export const WebOfferwallLayout = lazy(() => import('../../layouts/web/WebOfferwallLayout'));
@@ -30,6 +31,7 @@ export const webRoutes = [
       { path: "contact-us", element: <ContactUs /> },
       { path: "privacy", element: <Privacy /> },
       { path: "terms", element: <TermsAndConditions /> },
+      { path: "advertisers", element: <Advertiser /> },
       { path: "login", element: <Login /> },
       { path: "signup", element: <Signup /> },
     ],

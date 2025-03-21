@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logoImage from "../../assets/images/opinionuniverse_logo.png";
 import { useNavigate, Link as RouteLink, useLocation } from "react-router-dom";
 import useMediaQuery from "../../hooks/use-media-query";
@@ -13,10 +13,41 @@ const Header = ({ isHomePage }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const buttonRef = useRef(null);
+  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
+  const dropdownMobileRef = useRef(null);
+  const buttonMobileRef = useRef(null);
 
   const toggleDropdown = () => {
     setIsOpen((prev) => !prev);
   };
+  const toggleDropdownMobile = () => {
+    setIsMobileDropdownOpen((prev) => !prev);
+  };
+
+   useEffect(() => {
+      const handleClickOutside = (event) => {
+        if (
+          dropdownRef.current &&
+          !dropdownRef.current.contains(event.target) &&
+          buttonRef.current &&
+          !buttonRef.current.contains(event.target)
+        ) {
+          setIsOpen(false);
+        }
+        if (
+          dropdownMobileRef.current &&
+          !dropdownMobileRef.current.contains(event.target) &&
+          buttonMobileRef.current &&
+          !buttonMobileRef.current.contains(event.target)
+        ) {
+          setIsOpen(false);
+        }
+      };
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+      };
+    }, []);
 
   return (
     <div className="border-0 sticky top-0 z-[9999] bg-transparent">
@@ -182,45 +213,67 @@ const Header = ({ isHomePage }) => {
               >
                 Home
               </RouteLink>
-              <Link
-                to="advertisers"
-                smooth={true}
-                offset={-100}
-                duration={500}
-                className="text-base font-medium text-[#1E1E1E] font-montserrat"
-              >
-                Advertiser
-              </Link>
-              <Link
-                to="publishers"
-                smooth={true}
-                offset={-100}
-                duration={500}
-                className="text-base font-medium text-[#1E1E1E] font-montserrat"
-              >
-                Publisher
-              </Link>
-              <Link
-                to="aboutus"
-                smooth={true}
-                offset={-100}
-                duration={500}
-                className="text-base font-medium text-[#1E1E1E] font-montserrat"
-              >
-                About Us
-              </Link>
               <RouteLink
-                to="/contact-us"
+                to="/"
                 className="text-base font-medium text-[#1E1E1E] font-montserrat"
               >
-                Contact Us
+                Advertisers
+              </RouteLink>
+              <div className="relative inline-block text-left">
+                <div>
+                  <button
+                    ref={buttonMobileRef}
+                    type="button"
+                    onClick={toggleDropdownMobile}
+                    className="navItem cursor-pointer flex items-center gap-1"
+                  >
+                    <span>Monitize</span>
+                    <ChevronDownSVG classes="size-4 stroke-[#FF641A]" />
+                  </button>
+                </div>
+                {isMobileDropdownOpen && (
+                  <div
+                    ref={dropdownMobileRef}
+                    className="w-fit rounded-md bg-transparent transition ease-out duration-100 transform opacity-100 scale-100"
+                    role="menu"
+                    aria-orientation="vertical"
+                  >
+                    <div className="py-1">
+                      <button
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 w-full text-left"
+                        role="menuitem"
+                      >
+                        <span>Offerwall</span>
+                      </button>
+                      <button
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 w-full text-left"
+                        role="menuitem"
+                      >
+                        <span>SDK</span>
+                      </button>
+                      <button
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 w-full text-left"
+                        role="menuitem"
+                      >
+                        <span>API</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <RouteLink
+                to="/"
+                className="text-base font-medium text-[#1E1E1E] font-montserrat"
+              >
+                FAQ
               </RouteLink>
               <RouteLink
-                to="/developer-docs"
+                to="/"
                 className="text-base font-medium text-[#1E1E1E] font-montserrat"
               >
                 Get Docs
               </RouteLink>
+              
               <button
                 type="button"
                 onClick={() => navigate("/login")}

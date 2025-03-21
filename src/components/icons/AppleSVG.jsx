@@ -1,11 +1,8 @@
-const AppleSVG = () => {
+const AppleSVG = ({classes = 'size-5'}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      // width="15"
-      // height="18"
-      className="size-5"
-      viewBox="0 0 15 18"
+      className={classes}
       fill="none"
     >
       <path
