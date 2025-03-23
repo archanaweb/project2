@@ -40,7 +40,7 @@ const ClickOffer = () => {
     }
   }, [dispatch, ip]);
   useEffect(() => {
-    if (!values.offer_id || !values.ip || !values.uid || !values.sid) {
+    if (!values.offer_id || !values.uid || !values.sid) {
       navigate(`/offerwall?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
     }
     handleStartOffer();
