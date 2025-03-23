@@ -1,6 +1,7 @@
 import { useDispatch } from "react-redux";
 import DeviceIcon from "./DeviceIcon";
 import { handleOfferDetailModal, setOfferDetails } from "../../../features/publisher/offers";
+import CountryList from "../../../components/common/CountryList";
 
 const TableRowItem = ({ item }) => {
   const dispatch = useDispatch();
@@ -28,31 +29,7 @@ const TableRowItem = ({ item }) => {
         </div>
       </td>
       <td className="border-b border-[#ECECEC] p-3 text-[14px] font-medium">
-        <div className="flex items-center gap-2">
-          {
-            countriesArray == 'All' ? (
-              <img
-                src={`./global.png`}
-                alt=""
-                style={{ height: "30px" }}
-              />
-            ) : countriesArray.slice(0, 2).map((countryItem) => {
-              return (
-                <img
-                  key={item._id + "_" + countryItem}
-                  src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryItem}.svg`}
-                  alt=""
-                  style={{ height: "15px" }}
-                />
-              );
-            })
-          }
-          {countriesArray.length > 2 && (
-            <span className="min-w-[32px] h-[20px] flex items-center justify-center rounded-2xl border-[1px] border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC] px-1">
-              + {countriesArray.length}
-            </span>
-          )}
-        </div>
+        {countriesArray && (<CountryList countriesArray={countriesArray} />)}
       </td>
       <td className="border-b border-[#ECECEC] p-3 text-[14px] font-medium">
         <div className="flex items-center gap-2">

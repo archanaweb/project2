@@ -37,6 +37,7 @@
     "react-scroll": "^1.9.0",
     "react-signature-pad-wrapper": "^4.0.2",
     "react-toastify": "^10.0.5",
+    "react-tooltip": "^5.28.0",
     "yup": "^1.4.0"
   },
   "devDependencies": {

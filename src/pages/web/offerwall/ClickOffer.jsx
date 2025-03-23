@@ -38,13 +38,13 @@ const ClickOffer = () => {
     if (!ip) {
       dispatch(fetchIP());
     }
-    if (!values.offer_id || !values.ip || !values.uid || !values.sid) {
-      // navigate(`/offerwall?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
-    }
-
-
-    handleStartOffer();
   }, [dispatch, ip]);
+  useEffect(() => {
+    if (!values.offer_id || !values.ip || !values.uid || !values.sid) {
+      navigate(`/offerwall?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
+    }
+    handleStartOffer();
+  }, []);
 
   const handleStartOffer = async() => {
     try {

@@ -6,6 +6,7 @@ import DeviceIcon from "./DeviceIcon";
 import CopySVG from "../../../components/icons/CopySVG";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import CountryList from "../../../components/common/CountryList";
 
 const OfferDetailModal = ({appId}) => {
   const { offerDetails } = useSelector((store) => store.publisherOffers);
@@ -53,18 +54,23 @@ const OfferDetailModal = ({appId}) => {
   };
 
   const handleOfferPreviewURL = () => {
+
+    if(offerDetails.offer_preview_url == ""){
+      toast.error('Preview url not found!');
+      return false;
+    }
+    
     if (offerDetails.offer_preview_url !== "NULL") {
       window.open(offerDetails.offer_preview_url, "_blank");
       return true;
     }
 
     toast.error("Url not found.");
-  };
-
-
+  };  
+  
   return (
     <div className="fixed top-0 left-0 backdrop-sepia-0 bg-white/50 backdrop-blur h-full w-full offerwall_modal_scroll">
-      <div className="m-[1.5rem_auto] max-w-[70%] bg-white border border-[#D2D2D266] shadow-[0_4px_9px_0_#0000000F] rounded-[10px] p-6 relative max-sm:m-[1.5rem_10px] max-sm:max-w-full max-sm:px-3">
+      <div className="m-[1.5rem_auto] max-w-[70%] bg-white border border-[#D2D2D266] shadow-[0_4px_9px_0_#0000000F] rounded-[10px] p-6 relative max-md:m-[1.5rem_10px] max-md:max-w-full max-md:px-3">
         <button
           type="button"
           className="absolute right-4 top-4 bg-[#E5E5E5] border-none outline-none min-w-[30px] min-h-[30px] rounded-full flex items-center justify-center"
@@ -108,23 +114,7 @@ const OfferDetailModal = ({appId}) => {
                 </strong>
               </button>
 
-              <div className="flex items-center gap-2">
-                {countriesArray.slice(0, 2).map((countryItem) => {
-                  return (
-                    <img
-                      key={offerDetails?._id + "_" + countryItem}
-                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryItem}.svg`}
-                      alt=""
-                      style={{ height: "20px" }}
-                    />
-                  );
-                })}
-                {countriesArray.length > 2 && (
-                  <span className="w-[32px] h-[20px] flex items-center justify-center rounded-2xl border-[1px] border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC]">
-                    + {countriesArray.length}
-                  </span>
-                )}
-              </div>
+              {countriesArray && (<CountryList countriesArray={countriesArray} />)}
             </div>
           </div>
         </div>
@@ -137,29 +127,13 @@ const OfferDetailModal = ({appId}) => {
             Payout: <strong>376629</strong>
           </button>
 
-          <div className="flex items-center gap-2">
-            {countriesArray.slice(0, 2).map((countryItem, index) => {
-              return (
-                <img
-                  key={offerDetails?._id + "_" + index}
-                  src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryItem}.svg`}
-                  alt=""
-                  style={{ height: "20px" }}
-                />
-              );
-            })}
-            {countriesArray.length > 2 && (
-              <span className="w-[32px] h-[20px] flex items-center justify-center rounded-2xl border-[1px] border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC]">
-                + {countriesArray.length}
-              </span>
-            )}
-          </div>
+          {countriesArray && (<CountryList countriesArray={countriesArray}/>)}
         </div>
 
         <div className="block w-full h-[1px] bg-[#E7E7E7] my-[1.5rem]"></div>
 
         <div className="flex flex-col relative">
-          <div className="bg-[#FFA5A5] flex items-center p-[0.8rem] px-[2rem] gap-[1rem] absolute top-0 left-[-25px] right-[-25px] text-[#FF2F2F] max-sm:text-[12px] max-sm:p-[0.8rem_1rem] max-sm:gap-1 max-sm:left-[-13px] max-sm:right-[-13px]">
+          <div className="bg-[#FFA5A5] flex items-center p-[0.8rem] px-[2rem] gap-[1rem] absolute top-0 left-[-25px] right-[-25px] text-[#FF2F2F] max-md:text-[12px] max-md:p-[0.8rem_1rem] max-md:gap-1 max-md:left-[-13px] max-md:right-[-13px]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="23"
@@ -183,10 +157,10 @@ const OfferDetailModal = ({appId}) => {
               <button className="border-[#4FCF77] bg-[#EBFDEF] border rounded-[4px] px-2 h-10 max-sm:h-7 text-sm text-[#4FCF77]">
                 EPC:{" "}
                 <strong>
-                  {offerDetails.credits
-                    ? offerDetails.credits < 1
-                      ? offerDetails.credits.toFixed(3)
-                      : offerDetails.credits.toFixed(2)
+                  {offerDetails.epc
+                    ? offerDetails.epc < 1
+                      ? offerDetails.epc.toFixed(3)
+                      : offerDetails.epc.toFixed(2)
                     : "0.00"}
                 </strong>
               </button>
@@ -237,8 +211,8 @@ const OfferDetailModal = ({appId}) => {
             Offer URL
           </h4>
 
-          <div className="mb-8 flex items-center justify-between min-h-[45px] gap-3 bg-[#fbfbfb] rounded-[24.5px] px-4 py-0">
-            <p className="text-sm" ref={textRef}>
+          <div className="mb-8 flex items-center max-md:items-start justify-between min-h-[45px] gap-3 bg-[#fbfbfb] rounded-[24.5px] max-md:rounded-md px-4 py-0 max-md:py-2">
+            <p className="text-sm break-all" ref={textRef}>
               {offerLink}
             </p>
 

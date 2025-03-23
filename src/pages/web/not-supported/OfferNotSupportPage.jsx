@@ -8,6 +8,7 @@ import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import { toast } from "react-toastify";
 import { useSendOfferLinkOnEmailMutation } from "../../../services/web/offerwall";
+import CountryList from "../../../components/common/CountryList";
 
 const OfferNotSupportPage = () => {
   const { notSupportedOffer, ip } = useSelector((store) => store.offerwall);
@@ -27,17 +28,19 @@ const OfferNotSupportPage = () => {
   useEffect(() => {
     if (!ip) {
       dispatch(fetchIP());
-
-      const link = `${window.location.origin}/click-offer?offer_id=${
-        notSupportedOffer?._id
-      }&uid=${pubId}&sid=${sid}&sid2=&sid3=&sid4=&sid5=&app_id=${appId}&credits=${
-        notSupportedOffer?.credits ?? 0.0
-      }&ip=${ip}&offer_device=${deviceType}`;
-      setOfferLink(link);
     }
-  }, [dispatch, ip]);
+  
+    const link = `${window.location.origin}/click-offer?offer_id=${
+      notSupportedOffer?._id ?? ""
+    }&uid=${pubId ?? ""}&sid=${sid ?? ""}&sid2=&sid3=&sid4=&sid5=&app_id=${appId ?? ""}&credits=${
+      notSupportedOffer?.credits ?? 0.0
+    }&ip=${ip ?? ""}&offer_device=${deviceType ?? ""}`;
+  
+    setOfferLink(link); 
+  
+  }, [dispatch, ip, notSupportedOffer, pubId, appId, sid, deviceType]);
 
-  //   console.log("offerLink: ", offerLink);
+  const countriesArray = notSupportedOffer?.countries?.split("|");
 
   const initialValues = {
     email: "",
@@ -115,9 +118,10 @@ const OfferNotSupportPage = () => {
 
         <div className="flex items-center gap-4 text-[16px] font-medium">
           <span>Allowed Countries:</span>
-          <span className="bg-[#ff5300] px-[0.4rem] py-[0.2rem] rounded-[3px] text-[13px] text-white">
+          {/* <span className="bg-[#ff5300] px-[0.4rem] py-[0.2rem] rounded-[3px] text-[13px] text-white">
             {notSupportedOffer?.countries ?? ""}
-          </span>
+          </span> */}
+          {countriesArray && (<CountryList countriesArray={countriesArray} />)}
         </div>
 
         <p className="text-center font-medium text-[15px]">

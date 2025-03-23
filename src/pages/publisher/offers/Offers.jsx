@@ -199,6 +199,7 @@ const Offers = () => {
 
 
   return (
+    <>
     <div className="bg-white w-full shadow-[0_4px_60px_0_#eeeeee80] rounded-lg p-4 mb-12">
       {/* filters */}
       <Formik
@@ -349,8 +350,9 @@ const Offers = () => {
       {/* pagination */}
       <Pagination record={offers} responseData={responseData} />
 
-      {offerDetailModal && <OfferDetailModal appId={appSelection}/>}
     </div>
+    {offerDetailModal && <OfferDetailModal appId={appSelection}/>}
+    </>
   );
 };
 

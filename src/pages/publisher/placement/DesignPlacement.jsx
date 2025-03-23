@@ -28,7 +28,12 @@ const DesignPlacement = () => {
   const { placementDetail } = useSelector((store) => store.publisherPlacements);
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [categories, setCategories] = useState(placementDetail?.categories.split(",") ?? []);
+  const [categories, setCategories] = useState(
+    placementDetail?.categories && placementDetail.categories !== null && placementDetail.categories !== "null"
+      ? placementDetail.categories.split(",")
+      : []
+  );
+  
   const imgRef = useRef(null);
   const fileInputRef = useRef(null);
 
@@ -37,7 +42,9 @@ const DesignPlacement = () => {
       navigate("/placements");
     }
 
-    setCategories(placementDetail?.categories.split(",") ?? []);
+    setCategories(placementDetail?.categories && placementDetail.categories !== null && placementDetail.categories !== "null"
+      ? placementDetail.categories.split(",")
+      : []);
     
   }, [isLoading]);
 
