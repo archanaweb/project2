@@ -349,7 +349,7 @@ const Offers = () => {
       {/* pagination */}
       <Pagination record={offers} responseData={responseData} />
 
-      {offerDetailModal && <OfferDetailModal />}
+      {offerDetailModal && <OfferDetailModal appId={appSelection}/>}
     </div>
   );
 };

@@ -7,7 +7,7 @@ import CopySVG from "../../../components/icons/CopySVG";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
-const OfferDetailModal = () => {
+const OfferDetailModal = ({appId}) => {
   const { offerDetails } = useSelector((store) => store.publisherOffers);
   const { userData } = useSelector((store) => store.publisherUserData);
   const dispatch = useDispatch();
@@ -19,11 +19,9 @@ const OfferDetailModal = () => {
 
   const [events, setEvents] = useState([]);
 
-  console.log('userData: ', userData);
-
   const offerLink = `${window.location.origin}/click-offer?offer_id=${
     offerDetails.offer_id
-  }&uid=${userData.user?.uid}&sid=[SID]&sid2=[SID2]`;
+  }&uid=${userData.user?.uid}&sid=[SID]&sid2=[SID2]&app_id=${appId}`;
 
   useEffect(() => {
     if (
@@ -63,7 +61,6 @@ const OfferDetailModal = () => {
     toast.error("Url not found.");
   };
 
-  console.log("events: ", events);
 
   return (
     <div className="fixed top-0 left-0 backdrop-sepia-0 bg-white/50 backdrop-blur h-full w-full offerwall_modal_scroll">
