@@ -22,6 +22,7 @@ const validationSchema = Yup.object().shape({
 const GeneralPlacement = () => {
   const [placementGeneralSetting, {isLoading}] = usePlacementGeneralSettingMutation();
   const {placementDetail} = useSelector((store) => store.publisherPlacements);
+  const {userData} = useSelector((store) => store.publisherUserData);
 
   const navigate = useNavigate();
 
@@ -62,11 +63,15 @@ const GeneralPlacement = () => {
     Prism.highlightAll();
   }, []);
 
+  const offerwallLink = `${location.origin}/offerwall?pubId=${userData?.user.uid}&SID=[SID]&appId=${placementDetail.unique_id}&apikey=[apikey]`;
+
   // Copy code to clipboard function
   const copyToClipboard = () => {
+    
+
     const iframeCode = `
-<iframe title="OpinionUniverse Offer Wall" allow="clipboard-write" src="https://opinionuniverse.com/offerwall.php?pubid=64&sid=[USER_ID]&app_id=ID_6644caf9829dc4.83807460&apikey=[apikey]" width="900px" height="1000px" style="border:0; padding:0; scrolling="auto" margin:0;" frameborder="0"></iframe>
-<a href="https://opinionuniverse.com/offerwall.php?pubid=64&sid=[USER_ID]&app_id=ID_6644caf9829dc4.83807460&apikey=[apikey]" target="_blank">iFrames are required to see this page. Please click here!</a>`;
+<iframe title="OpinionUniverse Offer Wall" allow="clipboard-write" src="${offerwallLink}" width="900px" height="1000px" style="border:0; padding:0; scrolling="auto" margin:0;" frameborder="0"></iframe>
+<a href="${offerwallLink}" target="_blank">iFrames are required to see this page. Please click here!</a>`;
     navigator.clipboard.writeText(iframeCode).then(() => {
       toast.success("Code copied to clipboard!");
     });
@@ -155,8 +160,8 @@ const GeneralPlacement = () => {
                   <pre className="language-html">
                     <code>
                       {`
-<iframe title="OpinionUniverse Offer Wall" allow="clipboard-write" src="https://opinionuniverse.com/offerwall.php?pubid=64&sid=[USER_ID]&app_id=ID_6644caf9829dc4.83807460&apikey=[apikey]" width="900px" height="1000px" style="border:0; padding:0; scrolling="auto" margin:0;" frameborder="0"></iframe>
-<a href="https://opinionuniverse.com/offerwall.php?pubid=64&sid=[USER_ID]&app_id=ID_6644caf9829dc4.83807460&apikey=[apikey]" target="_blank">iFrames are required to see this page. Please click here!</a>
+<iframe title="OpinionUniverse Offer Wall" allow="clipboard-write" src="${offerwallLink}" width="900px" height="1000px" style="border:0; padding:0; scrolling="auto" margin:0;" frameborder="0"></iframe>
+<a href="${offerwallLink}" target="_blank">iFrames are required to see this page. Please click here!</a>
                       `}
                     </code>
                   </pre>
