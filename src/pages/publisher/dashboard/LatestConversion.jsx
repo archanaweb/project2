@@ -17,6 +17,7 @@ const LatestConversion = () => {
   const fetchLatestCoversions = async() => {
     try {
       const response = await latestConversionDashboard({app_id: selectedApp?._id});
+      console.log('response: ', response);
       setLatestConversion(response?.data ?? []);
     } catch (error) {
       console.log('Error: ', error.message);

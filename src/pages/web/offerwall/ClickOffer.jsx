@@ -17,6 +17,7 @@ const ClickOffer = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const deviceType = useDeviceType();
+  
 
   const queryParams = new URLSearchParams(location.search);
   const values = {
@@ -54,8 +55,14 @@ const ClickOffer = () => {
       const response = await clickOffer(values).unwrap();
       console.log('response: ', response);
       if(response.message === 'not-supported'){
-        dispatch(setNotSupportedOffer(response.data));
-        toast.error('You deviced or country is not supported.');
+        dispatch(setNotSupportedOffer(response));
+        toast.error('Your deviced is not supported.');
+        navigate(`/not-supported?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
+        return false;
+      }
+      if(response.message === 'country-not-supported'){
+        dispatch(setNotSupportedOffer(response));
+        toast.error('Your country is not supported.');
         navigate(`/not-supported?pubId=${values.uid}&SID=${values.sid}&appId=${values.app_id}`);
         return false;
       }

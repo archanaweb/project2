@@ -77,7 +77,7 @@ const AdLatestConversion = () => {
             ))
           : latestAdsConversion.data?.map((item) => (
               <div
-                key={item.id}
+                key={item.offerid}
                 className="flex items-center justify-between"
               >
                 <div className="flex gap-2">
@@ -89,7 +89,7 @@ const AdLatestConversion = () => {
                     />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold">{item.offer}</h4>
+                    <h4 className="text-sm font-semibold">{item.name}</h4>
                     <p className="text-[13px] font-normal">
                       {moment(item.date).format("MM/DD/YYYY hh:mm A")}
                     </p>
@@ -97,7 +97,11 @@ const AdLatestConversion = () => {
                 </div>
                 <div className="flex flex-col items-end">
                   <p className="text-[#00F890] font-semibold text-sm">
-                    ${item.credits.$numberDecimal}
+                    $ {item.credits
+                    ? item.credits < 1
+                      ? item.credits.toFixed(3)
+                      : item.credits.toFixed(2)
+                    : "0.00"}
                   </p>
                   <p className="text-[#FF5300] text-sm">Event Detail</p>
                 </div>

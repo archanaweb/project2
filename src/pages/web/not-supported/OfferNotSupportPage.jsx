@@ -31,20 +31,20 @@ const OfferNotSupportPage = () => {
     }
   
     const link = `${window.location.origin}/click-offer?offer_id=${
-      notSupportedOffer?._id ?? ""
+      notSupportedOffer?.data._id ?? ""
     }&uid=${pubId ?? ""}&sid=${sid ?? ""}&sid2=&sid3=&sid4=&sid5=&app_id=${appId ?? ""}&credits=${
-      notSupportedOffer?.credits ?? 0.0
+      notSupportedOffer?.data.credits ?? 0.0
     }&ip=${ip ?? ""}&offer_device=${deviceType ?? ""}`;
   
     setOfferLink(link); 
   
   }, [dispatch, ip, notSupportedOffer, pubId, appId, sid, deviceType]);
 
-  const countriesArray = notSupportedOffer?.countries?.split("|");
+  const countriesArray = notSupportedOffer?.data.countries?.split("|");
 
   const initialValues = {
     email: "",
-    offer_id: notSupportedOffer._id ?? "",
+    offer_id: notSupportedOffer.data._id ?? "",
     device: deviceType ?? "",
     uid: pubId,
     ip: ip,
@@ -53,7 +53,7 @@ const OfferNotSupportPage = () => {
     sid3: "",
     sid4: "",
     sid5: "",
-    credits: notSupportedOffer.credits ?? 0.0,
+    credits: notSupportedOffer.data.credits ?? 0.0,
     // "app_id" : "ID_9ef48bc73330ffba9179cc6c8d025655",
     // "country" : "US",
     // "ref_credits" : 10,
@@ -108,10 +108,10 @@ const OfferNotSupportPage = () => {
         <h3 className="font-semibold">
           {notSupportedOffer?.name ?? ""}
           <span className="bg-[#ff5300] text-white text-[11px] rounded-[4px] px-[5px] py-[3px] ml-2">
-            {notSupportedOffer.credits
-              ? notSupportedOffer.credits < 1
-                ? notSupportedOffer.credits.toFixed(3)
-                : notSupportedOffer.credits.toFixed(2)
+            {notSupportedOffer.data.credits
+              ? notSupportedOffer.data.credits < 1
+                ? notSupportedOffer.data.credits.toFixed(3)
+                : notSupportedOffer.data.credits.toFixed(2)
               : "0.00"}
           </span>
         </h3>
@@ -122,15 +122,16 @@ const OfferNotSupportPage = () => {
         </div>
 
         <p className="text-center font-medium text-[15px]">
-          {notSupportedOffer?.offer_requirements ?? ""}
+          {notSupportedOffer?.data.offer_requirements ?? ""}
         </p>
 
         <span className="px-[1.3rem] py-[0.6rem] bg-transparent border border-[#ff5300] rounded-[4px] text-[#ff5300] block font-medium max-sm:text-[13px]">
-          {notSupportedOffer?.browsers ?? ""}
+          {notSupportedOffer?.data.browsers ?? ""}
         </span>
 
         <span className="text-[#ff5300] text-[14px] font-semibold text-center">
-          OOPS! Your device or country is Not Supported.
+          OOPS! {notSupportedOffer.message === 'not-supported' && 'Your device is Not Supported.'}
+          {notSupportedOffer.message === 'country-not-supported' && 'Your country is Not Supported.'} 
         </span>
 
         <div>
