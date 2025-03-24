@@ -30,7 +30,7 @@ const ClickOffer = () => {
     sid5: queryParams.get('sid5'),
     app_id: queryParams.get('app_id'),
     credits: queryParams.get('credits'),
-    offer_device: deviceType 
+    offer_device: '' 
   };
   
 
@@ -48,6 +48,10 @@ const ClickOffer = () => {
 
   const handleStartOffer = async() => {
     try {
+
+      if(values.offer_device == ''){
+        values.offer_device = deviceType;
+      }
       toast.success(`Offer_device: ${values.offer_device}`);
       const response = await clickOffer(values).unwrap();
       console.log('response: ', response);
