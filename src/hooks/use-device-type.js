@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 
 function useDeviceType() {
   const [deviceType, setDeviceType] = useState("All");
 
   useEffect(() => {
     const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+    toast.success(`userAgent: ${userAgent}`);
 
     if (/windows phone/i.test(userAgent)) {
       setDeviceType("Android");

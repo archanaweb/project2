@@ -34,9 +34,6 @@ const ClickOffer = () => {
   };
   
 
-  console.log('values: ', values);
-  
-
   useEffect(() => {
     if (!ip) {
       dispatch(fetchIP());

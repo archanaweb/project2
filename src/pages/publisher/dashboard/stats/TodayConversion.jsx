@@ -23,7 +23,7 @@ const TodayConversion = () => {
       const response = await todayConversions({
         app_id: selectedApp?._id ?? "",
       }).unwrap();
-      setConversions(response.data ?? {});
+      setConversions(response ?? {});
       // toast.success(response.message);
     } catch (error) {
       console.log("Error: ", error.message);
