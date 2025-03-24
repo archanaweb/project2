@@ -21,7 +21,7 @@ const AdsConversion = () => {
       const response = await todayAdsConversion({
         app_id: selectedApp?._id ?? "",
       }).unwrap();
-      setConversions(response.data ?? {});
+      setConversions(response ?? {});
       // toast.success(response.message);
     } catch (error) {
       console.log("Error: ", error.message);
@@ -36,8 +36,8 @@ const AdsConversion = () => {
       <StatBox
         svg={<PointerSVG classes="size-6 fill-current text-[#6BCDFE]" />}
         svgCardBg={"bg-[#E5F5FF]"}
-        value={conversions?.todayAdsConversions ?? 0.0}
-        percentage={"0"}
+        value={conversions?.todayConversions ?? 0.0}
+        percentage={conversions?.conversationPercentage ?? "0"}
         label={"Ads Conversions Today"}
         borderRight={media1200px ? false : true}
         isLoading={isLoading}

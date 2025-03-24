@@ -17,7 +17,6 @@ const LatestConversion = () => {
   const fetchLatestCoversions = async() => {
     try {
       const response = await latestConversionDashboard({app_id: selectedApp?._id});
-      console.log('response: ', response);
       setLatestConversion(response?.data ?? []);
     } catch (error) {
       console.log('Error: ', error.message);
@@ -101,6 +100,16 @@ const LatestConversion = () => {
                 </div>
               </div>
             ))}
+
+          {
+            !isLoading && latestConversion.data?.length === 0 && (
+              <div
+                className="flex items-center justify-center"
+              >
+                <p className="text-sm font-semibold">Conversions not found</p>
+              </div>
+            )
+          }
       </div>
     </div>
   );

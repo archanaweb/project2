@@ -43,7 +43,7 @@ const MonthRevenue = () => {
           ? currencySymbol + "" + conversions?.thisMonthRevenue.toFixed(1)
           : currencySymbol + "" + 0.0
       }
-      percentage={conversions.monthRevenuePercentage ?? "0"}
+      percentage={conversions.revenuePercentage ?? "0"}
       label={"This Month's Revenue"}
       borderRight={media1200px ? false : true}
       isLoading={isLoading}

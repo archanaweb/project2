@@ -3,23 +3,23 @@ import Chart from 'react-apexcharts';
 const RevenueChart = ({revenueData, isDashboardLoading}) => {
   const options = {
     labels: ['Weekly Revenue', 'Monthly Revenue'],
-    colors: ['#6BCDFE', '#A071FF'], // Match colors to the image
+    colors: ['#6BCDFE', '#A071FF'], 
     legend: {
       position: 'top',
     },
     dataLabels: {
       enabled: true,
-      formatter: (val) => `$${val.toFixed(2)}`, // Format the data label as currency
+      formatter: (val) => `$${val.toFixed(2)}`, 
     },
     tooltip: {
       y: {
-        formatter: (value) => `$${value.toFixed(2)}`, // Format tooltip as currency
+        formatter: (value) => `$${value.toFixed(2)}`, 
       },
     },
   };
 
   
-  const series = [revenueData.weeklyRevenue.toFixed(2), revenueData.monthlyRevenue.toFixed(2)]; // Mock data for Weekly and Monthly Revenue
+  const series = [revenueData.weeklyRevenue.toFixed(2), revenueData.monthlyRevenue.toFixed(2)]; 
   
   return (
     <div>
