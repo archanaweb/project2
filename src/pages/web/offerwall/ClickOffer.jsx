@@ -18,8 +18,6 @@ const ClickOffer = () => {
   const dispatch = useDispatch();
   const deviceType = useDeviceType();
 
-  console.log('deviceType: ', deviceType);
-
   const queryParams = new URLSearchParams(location.search);
   const values = {
     offer_id: queryParams.get('offer_id'),

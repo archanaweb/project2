@@ -118,9 +118,6 @@ const OfferNotSupportPage = () => {
 
         <div className="flex items-center gap-4 text-[16px] font-medium">
           <span>Allowed Countries:</span>
-          {/* <span className="bg-[#ff5300] px-[0.4rem] py-[0.2rem] rounded-[3px] text-[13px] text-white">
-            {notSupportedOffer?.countries ?? ""}
-          </span> */}
           {countriesArray && (<CountryList countriesArray={countriesArray} />)}
         </div>
 

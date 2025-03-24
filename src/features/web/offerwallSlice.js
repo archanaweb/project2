@@ -19,7 +19,7 @@ const initialState = {
 export const fetchIP = createAsyncThunk("ip/fetchIP", async () => {
   const response = await fetch("https://api64.ipify.org?format=json");
   const data = await response.json();
-  return data.ip; // Return IP address
+  return data.ip; 
 });
 
 export const offerwallSlice = createSlice({
