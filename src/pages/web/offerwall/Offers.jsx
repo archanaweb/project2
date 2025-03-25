@@ -38,7 +38,7 @@ const Offers = ({ page, setPage }) => {
           setOffers([]);
         }
         const response = await getOffers(values).unwrap();
-        setOffers((prevOffers) => [...prevOffers, ...response.data?.offers]);
+        setOffers((prevOffers) => [...prevOffers,  ...(response.data?.offers || [])]);
         setTotalPages(response?.data.totalPages);
       } catch (error) {
         console.error("Error fetching offers:", error);

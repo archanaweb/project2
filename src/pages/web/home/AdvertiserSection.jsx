@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 import useMediaQuery from "../../../hooks/use-media-query"
 
 const AdvertiserSection = () => {
-  let mediaQuery1280 = useMediaQuery("(max-width: 1280px)");
+  const mediaQuery1280 = useMediaQuery("(max-width: 1280px)");
   return (
     <div id='advertisers' className="flex flex-col gap-[3rem] relative pt-[160px] px-[2rem] max-sm:gap-2 max-sm:px-0" style={{height: 'max-content'}}>
         <div className="absolute bg-[#FF530060] h-[110px] w-[110px] border border-transparent rounded-full z-[1] top-[85%] left-[-140px]"></div>
