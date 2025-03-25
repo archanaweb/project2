@@ -18,7 +18,7 @@ const Statistics = () => {
         try {
           const response = await sevenDaysStatsDashboard({app_id: selectedApp?._id ?? ""}).unwrap();
           setStats(response.data ?? {});
-          // console.log('response: ', response);
+          console.log('response: ', response);
         } catch (error) {
           console.log("Error: ", error.message);
           toast.error(error.message);

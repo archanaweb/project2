@@ -1,4 +1,3 @@
-import { escapeSelector } from 'jquery';
 import { useState, useRef, useEffect } from 'react';
 
 const Dropdown = ({

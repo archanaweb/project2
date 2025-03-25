@@ -37,6 +37,8 @@ const DesignPlacement = () => {
   const imgRef = useRef(null);
   const fileInputRef = useRef(null);
 
+  const [file, setFile] = useState({});
+
   useEffect(() => {
     if (!placementDetail?._id) {
       navigate("/placements");
@@ -50,12 +52,10 @@ const DesignPlacement = () => {
 
   // Form submit handler
   const handleSubmit = async (values) => {
-
-    console.log('values: ', values);
     try {
       var formData = {};
 
-      formData.logo = values.logo;
+      formData.logo = file;
       formData.primary_clr = values.primary_clr;
       formData.secondary_clr = values.secondary_clr;
       formData.text_clr = values.text_clr;
@@ -68,7 +68,7 @@ const DesignPlacement = () => {
       dispatch(setPlacementDetail(response.data.data));
     } catch (error) {
       console.log("Error: ", error);
-      toast.error(error.message);
+      toast.error(error.data.message);
     }
   };
 
@@ -128,7 +128,7 @@ const DesignPlacement = () => {
                         onChange={(event) => {
                           const file = event.currentTarget.files[0];
                           if (file) {
-                            setFieldValue("logo", file); // Update Formik field value
+                            setFile(file ?? {}); 
                             const objectUrl = URL.createObjectURL(file); // Create Blob URL
                             if (imgRef.current) {
                               imgRef.current.src = objectUrl; // Set the image preview

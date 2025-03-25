@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import TopPerformingSVG from '../../../components/icons/TopPerformingSVG';
 import { useGetTopPerformingOffersDashboardQuery } from "../../../services/publisher/dashboard";
+import CountryList from "../../../components/common/CountryList";
 
 const TopPerformingOffers = () => {
     const {data: topPerformingOffers, isLoading: isDashboardLoading} = useGetTopPerformingOffersDashboardQuery();
@@ -54,6 +55,7 @@ const TopPerformingOffers = () => {
                   </tr>
                 ))
               : topPerformingOffers?.data.map((item, index) => {
+                  const countriesArray = item.countries?.split("|");
                   return (
                     <tr key={item.name + "_" + index}>
                       <td className="border-b border-[#ECECEC] py-3 text-[14px] font-medium pr-2">
@@ -71,13 +73,7 @@ const TopPerformingOffers = () => {
                         </div>
                       </td>
                       <td className="border-b border-[#ECECEC] py-3 text-[14px] font-medium px-2">
-                        <div className="flex items-center gap-2">
-                          <img src="./publisher/countries/IN.png" alt="" />
-                          <img src="./publisher/countries/AUS.png" alt="" />
-                          <span className="w-[32px] h-[20px] flex items-center justify-center rounded-2xl border-[1px] border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC]">
-                            +8
-                          </span>
-                        </div>
+                        {countriesArray && (<CountryList countriesArray={countriesArray} />)}
                       </td>
                       <td className="border-b border-[#ECECEC] py-3 text-[14px] font-medium px-2">
                         <p className="text-[#00F890] font-semibold">

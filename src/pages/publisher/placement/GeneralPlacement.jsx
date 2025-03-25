@@ -63,7 +63,7 @@ const GeneralPlacement = () => {
     Prism.highlightAll();
   }, []);
 
-  const offerwallLink = `${location.origin}/offerwall?pubId=${userData?.user.uid}&SID=[SID]&appId=${placementDetail.unique_id}&apikey=[apikey]`;
+  const offerwallLink = `${location.origin}/offerwall?pubId=${userData?.user.uid}&SID=[SID]&appId=${placementDetail.unique_id}`;
 
   // Copy code to clipboard function
   const copyToClipboard = () => {

@@ -66,6 +66,7 @@ const Offers = () => {
     // Add 'countries' parameter if selectedCountries has values
     if (selectedCountries.length > 0) {
       filters.countries = selectedCountries.map(country => country.code);
+      filters.countries = filters.countries.concat('All');
     }
 
     // Add 'categories' parameter if selectedCategories has values
@@ -151,6 +152,7 @@ const Offers = () => {
     // Add 'countries' parameter if selectedCountries has values
     if (selectedCountries.length > 0) {
       filters.countries = selectedCountries.map(country => country.code);
+      filters.countries = filters.countries.concat('All');
     }
 
     // Add 'categories' parameter if selectedCategories has values
