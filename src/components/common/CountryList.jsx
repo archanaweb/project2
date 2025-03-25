@@ -8,7 +8,7 @@ const CountryList = ({ countriesArray}) => {
 
   return (
     <div className="flex items-center max-sm:flex-wrap gap-2 relative">
-      {countriesArray === "All" ? (
+      {countriesArray[0] === "All" ? (
         <img src="./global.png" alt="Global" style={{ height: "30px" }} />
       ) : (
         countriesArray.slice(0, 2).map((countryItem, index) => (
@@ -23,7 +23,7 @@ const CountryList = ({ countriesArray}) => {
 
       {countriesArray.length > 2 && (
           <div
-            className="min-w-[32px] h-[20px] flex items-center justify-center rounded-2xl border border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC] px-1 cursor-pointer relative"
+            className="min-w-fit h-[20px] flex items-center justify-center rounded-2xl border border-[#BE7CEC] bg-[#BE7CEC0D] text-[14px] font-semibold text-[#BE7CEC] px-1 cursor-pointer relative"
             onMouseEnter={() => setShowCountryBox(true)}
             onMouseLeave={() => setShowCountryBox(false)}
           >

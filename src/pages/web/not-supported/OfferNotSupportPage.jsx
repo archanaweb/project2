@@ -25,6 +25,8 @@ const OfferNotSupportPage = () => {
 
   const [offerLink, setOfferLink] = useState("");
 
+  console.log('notSupportedOffer: ', notSupportedOffer);
+
   useEffect(() => {
     if (!ip) {
       dispatch(fetchIP());
@@ -98,7 +100,7 @@ const OfferNotSupportPage = () => {
       >
         <img
           src={
-            notSupportedOffer?.preview ??
+            notSupportedOffer.data?.preview ??
             "https://main-p.agmcdn.com/SWQw3qoYvb4WLqS4q75EpwjEj26QLLsbVQGyGQGn.gif"
           }
           alt="opinionuniverse_logo"
@@ -106,7 +108,7 @@ const OfferNotSupportPage = () => {
         />
 
         <h3 className="font-semibold">
-          {notSupportedOffer?.name ?? ""}
+          {notSupportedOffer.data?.name ?? ""}
           <span className="bg-[#ff5300] text-white text-[11px] rounded-[4px] px-[5px] py-[3px] ml-2">
             {notSupportedOffer.data.credits
               ? notSupportedOffer.data.credits < 1

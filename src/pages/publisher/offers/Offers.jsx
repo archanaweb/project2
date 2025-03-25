@@ -136,6 +136,8 @@ const Offers = () => {
     setSubmitting(true);
     const filters = {};
 
+    dispatch(setPage(1));
+
     // Add the 'search' parameter if it exists
     if (values.search) {
       filters.search = values.search;
@@ -170,9 +172,8 @@ const Offers = () => {
 
       console.log("response: ", response);
 
-      setOffers(response.data.offers);
-
       setResponseData(response.data);
+      setOffers(response.data.offers);
     } catch (error) {
       console.log("Error: ", error);
       toast.error("Error, while searching");
