@@ -103,7 +103,6 @@ const AdLatestConversion = () => {
                       : item.credits.toFixed(2)
                     : "0.00"}
                   </p>
-                  <p className="text-[#FF5300] text-sm">Event Detail</p>
                 </div>
               </div>
             ))}

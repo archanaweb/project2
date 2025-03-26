@@ -9,17 +9,21 @@ const RevenueChart = ({revenueData, isDashboardLoading}) => {
     },
     dataLabels: {
       enabled: true,
-      formatter: (val) => `$${val.toFixed(2)}`, 
+      formatter: (val) => {
+        console.log('val: ', val);
+        return `$${revenueData.weeklyRevenue.toFixed(2)}`
+      }, 
     },
     tooltip: {
       y: {
-        formatter: (value) => `$${value.toFixed(2)}`, 
+        formatter: (value) => `$${revenueData.monthlyRevenue.toFixed(2)}`, 
       },
     },
   };
 
   
-  const series = [revenueData.weeklyRevenue.toFixed(2), revenueData.monthlyRevenue.toFixed(2)]; 
+  // const series = [revenueData.weeklyRevenue.toFixed(2), revenueData.monthlyRevenue.toFixed(2)]; 
+  const series = [20, 80]; 
   
   return (
     <div>

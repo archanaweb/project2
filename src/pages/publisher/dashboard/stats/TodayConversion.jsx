@@ -5,18 +5,14 @@ import { useTodayConversionsMutation } from "../../../../services/publisher/dash
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
 import useMediaQuery from "../../../../hooks/use-media-query";
-import { useGetCurrencySymbol } from "../../../../hooks/get-symbol-icon";
 
 const TodayConversion = () => {
   const [todayConversions, { isLoading }] = useTodayConversionsMutation();
 
   const { selectedApp } = useSelector((store) => store.publisherAppChanger);
-  const { userData } = useSelector((store) => store.publisherUserData);
 
   const [conversions, setConversions] = useState({});
   const media400px = useMediaQuery("(max-width: 400px)");
-
-  const currencySymbol = useGetCurrencySymbol(userData.user?.currency ?? "USD");
 
   const fetchTodayConversions = async () => {
     try {
@@ -40,8 +36,8 @@ const TodayConversion = () => {
       svgCardBg={"bg-[#FFEEE5]"}
       value={
         conversions?.todayConversions
-          ? currencySymbol + "" + conversions?.todayConversions
-          : currencySymbol + "" + 0.0
+          ? conversions?.todayConversions
+          : 0
       }
       percentage={conversions?.conversationPercentage ?? "0"}
       label={"Conversions Today"}

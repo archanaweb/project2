@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import ReportNotFound from "./ReportNotFound";
 import RenderStatus from "./RenderStatus";
+import PostbackViewButton from "./PostBackViewButton";
 
 const ReportTable = ({ columns, isLoading }) => {
   const { reports: rows, responseData: response} = useSelector((store) => store.publisherReportCommon);
@@ -40,6 +41,10 @@ const ReportTable = ({ columns, isLoading }) => {
                   ) {
                     value = `$${value}`;
                   }
+
+                  if(column.field === 'postback_action'){
+                    value = <PostbackViewButton data={row} />
+                  }
                   if (column.field === "status") {
                     value = <RenderStatus status={value ? value.toLowerCase() : 'Cancelled'} />;
                   }
@@ -58,7 +63,7 @@ const ReportTable = ({ columns, isLoading }) => {
           })}
 
           {
-            localStorage.getItem('report-tab') === 'daily-reports' && response.data &&(
+            !isLoading && (localStorage.getItem('report-tab') === 'daily-reports' && response.data) &&(
               <tr>
                     <td scope="row" className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-bold`}>
                       Total

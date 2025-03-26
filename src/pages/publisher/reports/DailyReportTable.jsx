@@ -31,7 +31,7 @@ const DailyReportTable = () => {
       console.log('response: ', response);
       dispatch(setResponseData(response));
       dispatch(setReports(response.data.reports));
-      toast.success(response.message);
+      // toast.success(response.message);
     } catch (error) {
       console.log('Error: ', error.message);
       toast.error(error.message);

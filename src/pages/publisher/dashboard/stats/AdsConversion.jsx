@@ -36,7 +36,7 @@ const AdsConversion = () => {
       <StatBox
         svg={<PointerSVG classes="size-6 fill-current text-[#6BCDFE]" />}
         svgCardBg={"bg-[#E5F5FF]"}
-        value={conversions?.todayConversions ?? 0.0}
+        value={conversions?.todayConversions ?? 0}
         percentage={conversions?.conversationPercentage ?? "0"}
         label={"Ads Conversions Today"}
         borderRight={media1200px ? false : true}

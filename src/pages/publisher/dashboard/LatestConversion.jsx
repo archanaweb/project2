@@ -4,10 +4,13 @@ import { useNavigate } from "react-router-dom";
 import { useLatestConversionDashboardMutation } from "../../../services/publisher/dashboard";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
+import EventDetailModal from "../../../components/publisher/EventDetailModal";
 
 const LatestConversion = () => {
   const navigate = useNavigate();
 
+  const [isOpen, setIsOpen] = useState(false);
+  const [eventDetails, setEventDetails] = useState({});
   const [latestConversionDashboard, {isLoading}] = useLatestConversionDashboardMutation();
 
   const [latestConversion, setLatestConversion] = useState([]);
@@ -26,6 +29,16 @@ const LatestConversion = () => {
   useEffect(() => {
     fetchLatestCoversions();
   }, [selectedApp]);
+
+
+  const toggleModal = () => {
+    setIsOpen(!isOpen);
+  }
+
+  const handleEventDetailModal = (item) => {
+    setEventDetails(item ?? {});
+    toggleModal();
+  }
 
   return (
     <div className="bg-white shadow-[0_4px_60px_0_#eeeeee80] rounded-lg p-4 w-full">
@@ -94,9 +107,17 @@ const LatestConversion = () => {
                 </div>
                 <div className="flex flex-col items-end">
                   <p className="text-[#00F890] font-semibold text-sm">
-                    ${item.credits}
+                    ${item.credits
+                    ? item.credits < 1
+                      ? item.credits.toFixed(3)
+                      : item.credits.toFixed(2)
+                    : "0.00"}
                   </p>
-                  <p className="text-[#FF5300] text-sm">Event Detail</p>
+                  {
+                    item.events.length > 0 && (
+                      <p className="text-[#FF5300] text-sm cursor-pointer" onClick={() => handleEventDetailModal(item)}>Event Detail</p>
+                    )
+                  }
                 </div>
               </div>
             ))}
@@ -111,7 +132,9 @@ const LatestConversion = () => {
             )
           }
       </div>
+      <EventDetailModal isOpen={isOpen} toggleModal={toggleModal} data={eventDetails} />
     </div>
+
   );
 };
 

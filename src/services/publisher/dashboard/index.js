@@ -33,7 +33,7 @@ export const dashboardApi = createApi({
     }),
     todayAdsConversion: builder.mutation({
       query: (formData) => ({
-        url: "/publisher/todayConversionStats",
+        url: "/publisher/todayAdsConversionStats",
         method: "POST",
         body: formData,
       }),

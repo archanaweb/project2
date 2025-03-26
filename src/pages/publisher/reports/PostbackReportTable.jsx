@@ -8,12 +8,12 @@ import { useGetPostbackReportsMutation } from "../../../services/publisher/postb
 import { setReports, setResponseData } from "../../../features/publisher/report-common";
 
 const columns = [
-    { field: 'postback_id', headerName: 'Postback ID', classes: 'min-w-[130px]' },
+    { field: 'id', headerName: 'Postback ID', classes: 'min-w-[130px]' },
     { field: 'offer_id', headerName: 'Offer ID', classes: 'min-w-[100px]' },
-    { field: 'postback_url', headerName: 'Postback URL', classes: '' },
+    { field: 'url', headerName: 'Postback URL', classes: '' },
     { field: 'status', headerName: 'Status', classes: 'min-w-[150px]' },
-    { field: 'date', headerName: 'Date', classes: 'min-w-[120px]' },
-    { field: 'action', headerName: 'Action', classes: 'min-w-[100px]' }
+    { field: 'date', headerName: 'Date', classes: 'min-w-[120px] text-nowrap' },
+    { field: 'postback_action', headerName: 'Action', classes: 'min-w-[100px]' }
   ];
   
   const rows = [
@@ -40,7 +40,7 @@ const PostbackReportTable = () => {
       console.log('response: ', response);
       dispatch(setResponseData(response));
       dispatch(setReports(response.data.reports));
-      toast.success(response.message);
+      // toast.success(response.message);
     } catch (error) {
       console.log('Error: ', error.message);
       toast.error(error.message);

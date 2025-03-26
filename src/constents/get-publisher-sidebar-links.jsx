@@ -45,20 +45,20 @@ const sidebarLinks = [
         icon: <OfferwallIcon />,
         isMenu: false
     },
-    {
-        id: 4,
-        title: 'Universal Postback',
-        route: '/postback',
-        icon: <UniversalPostbackIcon />,
-        isMenu: false
-    },
-    {
-        id: 5,
-        title: 'Api Key',
-        route: '/api-key',
-        icon: <ApiKeyIcon />,
-        isMenu: false
-    },
+    // {
+    //     id: 4,
+    //     title: 'Universal Postback',
+    //     route: '/postback',
+    //     icon: <UniversalPostbackIcon />,
+    //     isMenu: false
+    // },
+    // {
+    //     id: 5,
+    //     title: 'Api Key',
+    //     route: '/api-key',
+    //     icon: <ApiKeyIcon />,
+    //     isMenu: false
+    // },
     {
         id: 'reports',
         title: 'Reports',
