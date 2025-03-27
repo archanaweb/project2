@@ -65,6 +65,14 @@ export const dashboardApi = createApi({
         body: formData,
       }),
     }),
+    
+    revenueStatsDashboard: builder.mutation({
+      query: (formData) => ({
+        url: "/publisher/revenueStatsDashboard",
+        method: "POST",
+        body: formData,
+      }),
+    }),
 
     worldMapQueryDashboard: builder.mutation({
       query: (formData) => ({
@@ -112,4 +120,5 @@ export const {
   useGetTopPerformingOffersDashboardQuery,
   useLatestConversionDashboardMutation,
   useLatestAdsConversionDashboardMutation,
+  useRevenueStatsDashboardMutation
 } = dashboardApi;

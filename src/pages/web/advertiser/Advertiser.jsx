@@ -1,10 +1,12 @@
 import AndroidSVG from "../../../components/icons/AndroidSVG";
 import AppleSVG from "../../../components/icons/AppleSVG";
+import Advantages from "./Advantages";
+import RewardSection from "./RewardSection";
+import TraficTypeSection from "./TraficTypeSection";
 
 const Advertiser = () => {
   return (
-    <main className="flex flex-col gap-[6rem] mx-auto p-[1rem_5rem_5rem_5rem] overflow-hidden relative shadow-[0_0_240px_#FF530010] bg-transparent w-full max-mlg:py-8 max-mlg:px-4 max-mlg:gap-4">
-      <div className="w-[313px] h-[293px] rounded-full bg-gredient-to-r from-[#FF5300] via-[#FF5300] to-[#FFB84D] fixed"></div>
+    <main className="flex flex-col gap-[6rem] mx-auto p-[1rem_5rem_5rem_5rem] overflow-hidden relative  bg-transparent w-full max-mlg:py-8 max-mlg:px-4 max-mlg:gap-4">
 
       <div className="grid lg:grid-cols-2 gap-12 w-full min-h-screen pt-24">
         <div className="relative">
@@ -15,7 +17,7 @@ const Advertiser = () => {
               <span className="text-[#FF5300] font-bold">With Us?</span>
             </h3>
           </div>
-          <p className="text-[#000000] opacity-50 text-md font-semibold mt-4">
+          <p className="text-[#000000] opacity-50 text-md font-semibold mt-4 max-w-[548px]">
             Elevate your brand, attract fresh audiences, and unlock your
             product’s global impact! Reach millions of active users across
             countless apps and websites, enabling effortless user acquisition
@@ -35,10 +37,12 @@ const Advertiser = () => {
               Contact Sales
             </button>
           </div>
+
+          <div className="w-[213px] h-[200px] rounded-full bg-gradient-to-r from-[#FF5300] to-[#FFB84D] blur-[250px] absolute right-[3%] bottom-[3%]"></div>
         </div>
 
         <div className="relative z-20">
-          <div className="h-[535px] w-[508px] rounded-full bg-[#FF5300] blur-[100px] absolute top-0 left-1/2 -translate-x-1/2 -z-[1]"></div>
+          <div className="h-[535px] w-[508px] rounded-full bg-[#FF5300] blur-[100px] absolute top-[60px] left-1/2 -translate-x-1/2 -z-[1]"></div>
           <div className="flex flex-col items-center relative">
             <div>
               <img
@@ -88,6 +92,16 @@ const Advertiser = () => {
           </div>
         </div>
       </div>
+
+      {/* Advantages */}
+      <Advantages />
+
+      {/* Rewarded Ads */}
+      <RewardSection />
+
+      {/* Trafic Type */}
+      <TraficTypeSection />
+
     </main>
   );
 };

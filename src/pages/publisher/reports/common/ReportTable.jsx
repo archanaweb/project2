@@ -2,6 +2,7 @@ import { useSelector } from "react-redux";
 import ReportNotFound from "./ReportNotFound";
 import RenderStatus from "./RenderStatus";
 import PostbackViewButton from "./PostBackViewButton";
+import EventDetailsViewButton from "./EventDetailsViewButton";
 
 const ReportTable = ({ columns, isLoading }) => {
   const { reports: rows, responseData: response} = useSelector((store) => store.publisherReportCommon);
@@ -45,6 +46,11 @@ const ReportTable = ({ columns, isLoading }) => {
                   if(column.field === 'postback_action'){
                     value = <PostbackViewButton data={row} />
                   }
+
+                  if(column.field === 'event_detail'){
+                    value = row.events.length > 0 ? (<EventDetailsViewButton data={row} />) : '';
+                  }
+                  
                   if (column.field === "status") {
                     value = <RenderStatus status={value ? value.toLowerCase() : 'Cancelled'} />;
                   }

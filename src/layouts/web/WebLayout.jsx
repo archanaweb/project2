@@ -31,7 +31,9 @@ const WebLayout = () => {
   
   return (
     <>
-    <div style={{backgroundImage: 'linear-gradient(to right bottom, rgba(255, 255, 255, 1), rgba(255, 241, 234, 1), rgba(255, 255, 255, 1))'}}>
+    <div
+    //  style={{backgroundImage: 'linear-gradient(to right bottom, rgba(255, 255, 255, 1), rgba(255, 241, 234, 1), rgba(255, 255, 255, 1))'}}
+    >
       <Header isHomePage={isHomePage}/>
       <Outlet />
       {/* <Footer isHomePage={isHomePage}/> */}

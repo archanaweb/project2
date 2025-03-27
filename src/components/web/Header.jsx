@@ -50,16 +50,18 @@ const Header = ({ isHomePage }) => {
     }, []);
 
   return (
-    <div className="border-0 sticky top-0 z-[9999] bg-transparent">
+    <div className="border-0 sticky top-0 z-[9999] bg-white">
+      <div className="w-[250px] h-[240px] rounded-full bg-gradient-to-r from-[#FF5300] to-[#FFB84D] blur-[90px] fixed -left-[115px] -top-[90px]"></div>
       {/* Main Div */}
-      <div
+      {/* <div
         className="backdrop-blur-[48px] absolute inset-0 z-10"
         style={{ backgroundColor: "#FFFFFF40" }}
       ></div>
       <div
         className="absolute h-[70px] w-[70px] border border-transparent rounded-full -left-[20px] -top-[40px]"
         style={{ backgroundColor: "#ff530060" }}
-      ></div>
+      ></div> */}
+
       <div className="flex items-center justify-between max-w-[100%] mx-auto py-[2rem] px-[5rem] max-md:px-4">
         <div className="z-10">
           <img src={logoImage} className="h-14 min-w-[200px]" alt="Logo" />

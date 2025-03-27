@@ -69,7 +69,7 @@ const ConversionReportTable = () => {
   return (
     <>
       <ReportTable columns={columns} isLoading={isLoading} />
-      {/* Pagination */}
+
       {
         responseData.data?.totalReports > 0 && (
           <Pagination response={responseData} />

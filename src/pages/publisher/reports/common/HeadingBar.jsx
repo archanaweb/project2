@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { useSearchReportMutation } from "../../../../services/publisher/report-common";
 import { useDispatch, useSelector } from "react-redux";
 import { setReports, setResponseData } from "../../../../features/publisher/report-common";
-import { adConversionReportValidationSchema, clickReportValidationSchema, conversionReportValidationSchema, dailyReportValidationSchema, reversalReportValidationSchema } from "./validationSchema";
+import { adConversionReportValidationSchema, clickReportValidationSchema, conversionReportValidationSchema, dailyReportValidationSchema, reversalReportValidationSchema, postbackReportValidationSchema } from "./validationSchema";
 import { useExportDailyReportsMutation } from "../../../../services/publisher/daily-reports";
 import { useExportConversionReportsMutation } from "../../../../services/publisher/conversion-reports";
 import { useExportReversalReportsMutation } from "../../../../services/publisher/reversal-reports";
@@ -171,10 +171,15 @@ const HeadingBar = ({ tab, exportBtn, calenderSearch }) => {
         }));
         setValidationSchema(clickReportValidationSchema);
         break;
-      // case "postback-reports":
-      //   setExportBtn(true);
-      //   setCalenderSearch(true);
-      //   break;
+      case "postback-reports":
+        setInitialValues((prevValues) => ({
+          ...prevValues, 
+          tab: 'postback',
+          start_date: range && moment(range.startDate).format('YYYY-MM-D'),
+          end_date : range && moment(range.endDate).format('YYYY-MM-D'),
+        }));
+        setValidationSchema(postbackReportValidationSchema);
+        break;
       // case "user-questionnaire-reports":
       //   setExportBtn(false);
       //   setCalenderSearch(false);
@@ -198,10 +203,10 @@ const HeadingBar = ({ tab, exportBtn, calenderSearch }) => {
       console.log('response: ', response);
       dispatch(setResponseData(response));
       dispatch(setReports(response.data.reports));
-      toast.success(response.message);
+      // toast.success(response.message);
     } catch (error) {
-      console.log('error: ', error.message);
-      toast.error(error.message);
+      console.log('error: ', error.data.message);
+      toast.error(error.data.message);
     } finally {
       setSubmitting(false);
     }
@@ -244,7 +249,7 @@ const HeadingBar = ({ tab, exportBtn, calenderSearch }) => {
       console.log('response: ', response);
 
       if (response.code === 200 && response.data) {
-        toast.success(response.message);
+        // toast.success(response.message);
 
         const link = document.createElement('a');
         link.href = response.data; 
@@ -272,7 +277,7 @@ const HeadingBar = ({ tab, exportBtn, calenderSearch }) => {
       console.log('response: ', response);
 
       if (response.code === 200 && response.data) {
-        toast.success(response.message);
+        // toast.success(response.message);
 
         const link = document.createElement('a');
         link.href = response.data; 
@@ -300,7 +305,7 @@ const HeadingBar = ({ tab, exportBtn, calenderSearch }) => {
       console.log('response: ', response);
 
       if (response.code === 200 && response.data) {
-        toast.success(response.message);
+        // toast.success(response.message);
 
         const link = document.createElement('a');
         link.href = response.data; 
@@ -328,7 +333,7 @@ const HeadingBar = ({ tab, exportBtn, calenderSearch }) => {
       console.log('response: ', response);
 
       if (response.code === 200 && response.data) {
-        toast.success(response.message);
+        // toast.success(response.message);
 
         const link = document.createElement('a');
         link.href = response.data; 

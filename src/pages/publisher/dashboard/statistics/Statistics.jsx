@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSevenDaysStatsDashboardMutation } from "../../../../services/publisher/dashboard";
+import { useRevenueStatsDashboardMutation, useSevenDaysStatsDashboardMutation } from "../../../../services/publisher/dashboard";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import StatsSVG from '../../../../components/icons/StatsSVG';
@@ -9,24 +9,40 @@ import RevenueChart from "./RevenueChart";
 
 const Statistics = () => {
     const [sevenDaysStatsDashboard, {isLoading: isDashboardLoading}] = useSevenDaysStatsDashboardMutation();
+    const [revenueStatsDashboard, {isLoading: isRevenueLoading}] = useRevenueStatsDashboardMutation();
 
     const { selectedApp } = useSelector((store) => store.publisherAppChanger);
 
     const [stats, setStats] = useState({});
 
+    const [revenue, setRevenue] = useState({});
+
     const fetchSevenDaysStatsDashboard = async () => {
         try {
           const response = await sevenDaysStatsDashboard({app_id: selectedApp?._id ?? ""}).unwrap();
           setStats(response.data ?? {});
-          console.log('response: ', response);
+          // console.log('response: ', response);
         } catch (error) {
-          console.log("Error: ", error.message);
-          toast.error(error.message);
+          console.log("Error: ", error.data.message);
+          toast.error(error.data.message);
         }
       };
+      
+      const fetchRevenueStatsDashboard = async() => {
+        try {
+          const response = await revenueStatsDashboard({app_id: selectedApp?._id ?? ""}).unwrap();
+          setRevenue(response.data ?? {});
+          console.log('response: ', response);
+        } catch (error) {
+          console.log("Error: ", error.data.message);
+          toast.error(error.data.message);
+        }
+
+    }
 
     useEffect(() => {
         fetchSevenDaysStatsDashboard();
+        fetchRevenueStatsDashboard();
     }, [selectedApp]);
 
   return (
@@ -60,10 +76,10 @@ const Statistics = () => {
           </div>
           <RevenueChart
             revenueData={{
-              weeklyRevenue: stats.weeklyRevenue ?? 0,
-              monthlyRevenue: stats.thisMonthRevenue ?? 0,
+              weeklyRevenue: revenue.thisWeekRevenue ?? 0,
+              monthlyRevenue: revenue.thisMonthRevenue ?? 0,
             }}
-            isDashboardLoading={isDashboardLoading}
+            isDashboardLoading={isRevenueLoading}
           />
         </div>
       </div>
