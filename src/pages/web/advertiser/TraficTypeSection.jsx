@@ -74,7 +74,9 @@ const traficTypes = [
 
 const TraficTypeSection = () => {
   return (
-    <div>
+    <div className="relative">
+        <div className="w-[254px] h-[246px] rounded-full bg-gradient-to-r from-[#FF5300] to-[#FFB84D] blur-[130px] absolute top-[175px] -left-[175px] -z-[1]"></div>
+        <div className="w-[218px] h-[218px] rounded-full bg-gradient-to-r from-[#FF5300] to-[#FFB84D] absolute -top-[80px] -left-[250px] -z-[1]"></div>
         <h3 className="text-[36px] text-[#000000] font-medium">Traffic types</h3>
 
         <div className="flex max-lg:flex-wrap gap-6 mt-8">
@@ -84,6 +86,8 @@ const TraficTypeSection = () => {
                 )
             })}
         </div>
+
+        <div className="w-[254px] h-[246px] rounded-full bg-gradient-to-r from-[#FF5300] to-[#FFB84D] blur-[130px] absolute bottom-[0px] -right-[175px] -z-[1]"></div>
     </div>
   )
 }

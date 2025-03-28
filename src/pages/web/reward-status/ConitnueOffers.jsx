@@ -18,6 +18,7 @@ const ConitnueOffers = () => {
   const [searchParams] = useSearchParams();
   const pubId = searchParams.get('pubId');
   const sid = searchParams.get('SID');
+  const appId = searchParams.get('appId');
 
   const fetchConituesOffers = async () => {
     try {
@@ -25,12 +26,13 @@ const ConitnueOffers = () => {
         pubid: pubId ?? '',
         sid: sid ?? '',
         status: "continue",
+        app_id: appId
       }).unwrap();
 
-      dispatch(setContinuesOffers(response?.offers));
+      dispatch(setContinuesOffers(response.data?.offers));
       console.log("response: ", response);
 
-      toast.success(response.message);
+      // toast.success(response.message);
     } catch (error) {
       console.log("Error: ", error.message);
       toast.error(error.message);

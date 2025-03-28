@@ -3,16 +3,21 @@ import JamSvg from "../../../../components/icons/JamSvg";
 import ChevronDownSVG from "../../../../components/icons/ChevronDownSVG";
 import ChevronUpSVG from "../../../../components/icons/ChevronUpSVG";
 import { truncateString } from "../../../../utils/truncateString";
+import EventList from "./EventList";
 
 const ContinuesOfferCard = ({ continuesOfferDetails }) => {
-  console.log("continuesOfferDetails: ", continuesOfferDetails);
-
   const [showEvent, setShowEvent] = useState(false);
 
   const defaultImage =
     "https://main-p.agmcdn.com/jq4yquKk4Y2n8uLZO4C6WyxFGBe0buNo8S82Pgh3.webp";
 
-  const events = continuesOfferDetails.offer_adgatemedia_events;
+  const events = continuesOfferDetails.offer_events;
+
+  const completedEventIds = new Set(
+    continuesOfferDetails.completedEvent?.map((e) => e._id) || [
+      "67e682d0917c88655f153bf7",
+    ]
+  );
 
   return (
     <div className="bg-white w-full p-[14px] max-sm:p-[8px] rounded-[10px] border border-[#f3f3f3] flex flex-col gap-[10px]">
@@ -40,73 +45,80 @@ const ContinuesOfferCard = ({ continuesOfferDetails }) => {
           </div>
         </div>
 
-        {continuesOfferDetails?.offer_adgatemedia_events && (
+        {events?.length > 0 && (
           <button
             type="button"
-            className="p-2"
+            className="p-2 text-[#4A4A4A] transition-transform duration-300 ease-in-out"
             onClick={() => setShowEvent(!showEvent)}
           >
-            {showEvent ? <ChevronUpSVG /> : <ChevronDownSVG />}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="10"
+              viewBox="0 0 20 10"
+              fill="none"
+              className={`transition-transform duration-300 ease-in-out ${
+                showEvent ? "rotate-180" : "rotate-0"
+              }`}
+            >
+              <path
+                d="M18 2L10 8L2 2"
+                stroke="#4A4A4A"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         )}
       </div>
 
-      {/* event progress bar */}
-      {continuesOfferDetails?.adgatemedia_events && (
-        <div className="shadow-sm bg-[#E6E6E6] h-2 w-full rounded-full mt-6 max-sm:mt-3 relative ">
-          <div className="absolute top-0 left-0 h-full w-[25%] bg-[#FF641A] z-0"></div>
+      {/* Event Progress Bar */}
+      {events?.length > 0 && (
+        <div className="shadow-sm bg-[#E6E6E6] h-2 w-full rounded-full mt-6 max-sm:mt-3 relative">
+          {/* Completed progress bar */}
+          <div
+            className="absolute top-0 left-0 h-full bg-[#FF641A] z-0 transition-all duration-300"
+            style={{
+              width: `${(completedEventIds.size / events.length - 1) * 100}%`,
+            }}
+          ></div>
 
-          <span className="h-4 w-4 rounded-full bg-[#FF641A] block absolute top-1/2 left-0 -translate-y-1/2"></span>
-          <span className="h-4 w-4 rounded-full bg-[#E6E6E6] block absolute top-1/2 left-[25%] -translate-y-1/2"></span>
-          <span className="h-4 w-4 rounded-full bg-[#E6E6E6] block absolute top-1/2 left-[50%] -translate-y-1/2"></span>
-          <span className="h-4 w-4 rounded-full bg-[#E6E6E6] block absolute top-1/2 left-[75%] -translate-y-1/2"></span>
-          <span className="h-4 w-4 rounded-full bg-[#E6E6E6] block absolute top-1/2 right-0 -translate-y-1/2"></span>
+          {events.map((item, index) => {
+            const isActive = completedEventIds.has(item._id);
+            const leftPercentage =
+              index === 0
+                ? "-1px"
+                : index === events.length - 1
+                ? "99%"
+                : `${(index / (events.length - 1)) * 100}%`;
+
+            return (
+              <span
+                key={index + "progress_bar"}
+                className={`h-4 w-4 rounded-full bg-[${
+                  isActive ? "#FF641A" : "#E6E6E6"
+                }] block absolute top-1/2 -translate-y-1/2`}
+                style={{ left: leftPercentage }}
+              ></span>
+            );
+          })}
         </div>
       )}
 
       {/* event detail */}
-      {showEvent &&
-        events?.map((item) => {
-            console.log('item: ', item);
-            
-          return (
-            <div
-              key={item.id}
-              className="mt-6 max-sm:mt-3 flex justify-between flex-wrap gap-4"
-            >
-              <div className="min-w-[350px] max-w-[40%] max-sm:min-w-full max-sm:max-w-full">
-                <div className="flex items-center justify-between flex-wrap gap-3">
-                  <div className="flex items-center gap-4 max-sm:gap-2">
-                    <span className="bg-[#FF641A] block h-[25px] w-[25px]  max-sm:w-[20px] max-sm:h-[20px] rounded-full border-[3px] max-sm:border-2px border-[#E6E6E6]"></span>
-                    <p className="text-[15px] font-normal max-sm:text-[11px]">
-                        {item.name ?? ''}
-                    </p>
-                  </div>
-
-                  <div className="border-2 border-[#FF641A] w-[144px] rounded-full flex items-center gap-3 bg-[#FFF3EC] px-4 h-[35px]">
-                    <JamSvg />
-                    <span>0.00</span>
-                  </div>
-                </div>
-              </div>
-              <div className="min-w-[350px] max-w-[40%] max-sm:min-w-full max-sm:max-w-full">
-                <div className="flex items-center justify-between flex-wrap gap-3">
-                  <div className="flex items-center gap-4 max-sm:gap-2">
-                    <span className="bg-[#E6E6E6] block h-[25px] w-[25px] max-sm:w-[20px] max-sm:h-[20px] rounded-full border-[3px] max-sm:border-2px border-[#E6E6E6]"></span>
-                    <p className="text-[15px] font-normal max-sm:text-[11px]">
-                      Play The Parachute !
-                    </p>
-                  </div>
-
-                  <div className="border-2 border-[#FF641A] w-[144px] rounded-full flex items-center gap-3 bg-[#FFF3EC] px-4 h-[35px]">
-                    <JamSvg />
-                    <span>0.00</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+      <div
+        className={`transition-[max-height,opacity,visibility] duration-700 ease-in-out overflow-hidden ${
+          showEvent
+            ? "max-h-[1000px] opacity-100 visible"
+            : "max-h-0 opacity-0 invisible"
+        }`}
+      >
+        <EventList
+          completedEventIds={completedEventIds ?? []}
+          events={events ?? []}
+        />
+      </div>
     </div>
   );
 };

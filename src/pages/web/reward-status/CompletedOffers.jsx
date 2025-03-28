@@ -19,6 +19,7 @@ const CompletedOffers = () => {
   const [searchParams] = useSearchParams();
   const pubId = searchParams.get('pubId');
   const sid = searchParams.get('SID');
+  const appId = searchParams.get('appId');
 
   const fetchCompletedOffers = async () => {
     try {
@@ -26,12 +27,13 @@ const CompletedOffers = () => {
         pubid: pubId ?? '',
         sid: sid ?? '',
         status: "completed",
+        app_id: appId
       }).unwrap();
 
-      dispatch(setCompletedOffers(response?.offers));
+      dispatch(setCompletedOffers(response.data?.offers));
       console.log("response: ", response);
 
-      toast.success(response.message);
+      // toast.success(response.message);
     } catch (error) {
       console.log("Error: ", error.message);
       toast.error(error.message);

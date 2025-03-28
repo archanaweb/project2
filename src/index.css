@@ -459,3 +459,7 @@ input[type="checkbox"]:checked + svg {
   scrollbar-color: #3b82f6 transparent;
 }
 
+.stoke_text_white {
+  color: rgba(0,0,0,0.7);
+  text-shadow: -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white, 1px 1px 0 white;
+}
