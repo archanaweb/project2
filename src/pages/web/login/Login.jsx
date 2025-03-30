@@ -9,6 +9,7 @@ import { useLoginMutation } from "../../../services/web/login";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { ErrorMessage, Field, Form, Formik } from "formik";
+import ResetModal from "../reset/ResetModal";
 
 const Login = () => {
   const accountDivRef = useRef(null);
@@ -259,6 +260,11 @@ const Login = () => {
           </filter>
         </defs>
       </svg>
+
+
+      {
+        resetModal && ( <ResetModal resetModal={resetModal} handleForgotPasswordModal={handleForgotPasswordModal} /> )
+      }
     </div>
   );
 };
