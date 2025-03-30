@@ -32,7 +32,7 @@ const Placement = () => {
   const [isOpenEditPlacement, setIsOpenEditPlacement] = useState(false);
   const [isOpenDeletePlacement, setIsOpenDeletePlacement] = useState(false);
 
-  // console.log('placements: ', placements);
+  console.log('placements: ', placements);
   
   const handleSelect = (item, itemId) => {
     var placement = placements?.data.apps.find((item) => item._id === itemId);

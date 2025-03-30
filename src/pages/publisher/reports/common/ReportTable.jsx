@@ -12,11 +12,11 @@ const ReportTable = ({ columns, isLoading }) => {
       <table className="min-w-[800px] w-full">
         <thead>
           <tr>
-            {columns.map((column) => (
+            {columns.map((column, index) => (
               <th
                 key={`column-${column.field}`}
                 scope="col"
-                className={`border-b border-[#ECECEC] text-left py-3 font-semibold text-[14px] ${column.classes}`}
+                className={`border-b border-[#ECECEC] text-left ${index === 0 ? 'pl-0 py-3 pr-3' : 'p-3'} 'selection:'} font-semibold text-[14px] ${column.classes}`}
               >
                 {column.headerName}
               </th>
@@ -33,7 +33,7 @@ const ReportTable = ({ columns, isLoading }) => {
           {rows?.map((row, rowIndex) => {
             return (
               <tr key={`row-${row.date}`}>
-                {columns.map((column, columnIndex) => {
+                {columns?.map((column, columnIndex) => {
                   let value = row[column.field];
                   if (
                     column.field === "revenue" ||
@@ -58,7 +58,7 @@ const ReportTable = ({ columns, isLoading }) => {
                     <td
                       key={`${column.offer_id}-${columnIndex}`}
                       scope="row"
-                      className={`border-b border-[#ECECEC] py-3 pr-3 text-[14px] font-medium ${column.classes}`}
+                      className={`border-b border-[#ECECEC] ${columnIndex === 0 ? 'pl-0 py-3 pr-3' : 'p-3'} text-[14px] font-medium ${column.classes} ${column.field == 'code' ? value === 200 ?  'bg-green-200 text-center' : 'bg-red-200 text-center' : ''}`}
                     >
                       {value}
                     </td>

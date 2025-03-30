@@ -61,7 +61,7 @@ const OfferDetailModal = ({appId}) => {
     }
     
     if (offerDetails.offer_preview_url !== "NULL") {
-      window.open(offerDetails.offer_preview_url, "_blank");
+      window.open(offerDetails.offer_preview_url.replace(/^"|"$/g, ""), "_blank");
       return true;
     }
 

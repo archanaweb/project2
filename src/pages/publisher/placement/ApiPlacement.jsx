@@ -10,6 +10,7 @@ const ApiPlacement = () => {
 
   const [placementApikeySetting, {isLoading}] = usePlacementApikeySettingMutation();
   const {placementDetail} = useSelector((store) => store.publisherPlacements);
+  const {userData} = useSelector((store) => store.publisherUserData);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -27,6 +28,7 @@ const ApiPlacement = () => {
     handleApikeyWithStatus();
   };
 
+
   const generateApiKey = async() => {
     try {
       var formData = {};
@@ -36,11 +38,11 @@ const ApiPlacement = () => {
       const response = await placementApikeySetting(formData).unwrap();
       console.log('response: ', response);
   
-      toast.success(response.message);
-      dispatch(setPlacementDetail(response.data.data));
+      // toast.success(response.message);
+      dispatch(setPlacementDetail(response.data));
     } catch (error) {
       console.log('Error: ', error);
-      toast.error(error.message);
+      toast.error(error.data.message);
     }
   }
 
@@ -54,11 +56,11 @@ const ApiPlacement = () => {
       const response = await placementApikeySetting(formData).unwrap();
       console.log('response: ', response);
 
-      toast.success(response.message);
-      dispatch(setPlacementDetail(response.data.data));
+      // toast.success(response.message);
+      dispatch(setPlacementDetail(response.data));
     } catch (error) {
       console.log('Error: ', error);
-      toast.error(error.message);
+      toast.error(error.data.message);
     }
   } 
 
@@ -72,7 +74,7 @@ const ApiPlacement = () => {
 
       <div className="mt-6">
         <div className="text-[15px] font-medium mb-3 flex items-center gap-2">
-          Publisher ID: <span className="font-semibold">1012</span>
+          Publisher ID: <span className="font-semibold">{userData?.user.uid}</span>
           <label className="inline-flex items-center cursor-pointer">
             <input
               type="checkbox"

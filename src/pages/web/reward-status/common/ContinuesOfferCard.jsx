@@ -13,6 +13,8 @@ const ContinuesOfferCard = ({ continuesOfferDetails }) => {
 
   const events = continuesOfferDetails.offer_events;
 
+  console.log('continuesOfferDetails: ', continuesOfferDetails);
+
   const completedEventIds = new Set(
     continuesOfferDetails.completedEvent?.map((e) => e._id) || [
       "67e682d0917c88655f153bf7",
@@ -27,7 +29,7 @@ const ContinuesOfferCard = ({ continuesOfferDetails }) => {
           {/* image */}
           <div className="min-w-[60px] h-[60px] max-w-[60px] rounded-[10px] overflow-hidden">
             <img
-              src={continuesOfferDetails?.preview ?? defaultImage}
+              src={continuesOfferDetails?.offer_preview ?? defaultImage}
               alt=""
               className="w-full object-cover"
             />

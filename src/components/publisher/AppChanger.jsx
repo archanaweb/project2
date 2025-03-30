@@ -43,7 +43,7 @@ const AppChanger = () => {
             onClick={() => dispatch(setIsAppDropdownOpen(true))}
           >
             <p className="text-[#1F384C] text-sm font-normal mb-0">
-              {selectedApp === null ? 'Select App' : selectedApp?.app_name}
+              {selectedApp === null ? 'Global App' : selectedApp?.app_name}
             </p>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +77,7 @@ const AppChanger = () => {
               role="menuitem"
               onClick={() => handleAppChange(null)}
             >
-              Select App
+              Global App
             </p>
             {
               placements?.data.apps.map((item) => {

@@ -1,7 +1,6 @@
 import JamSvg from "../../../../components/icons/JamSvg";
 
 const EventList = ({ events, completedEventIds = [] }) => {
-
   const eventList = Array.isArray(events) ? events : [];
 
   const firstHalf = eventList.slice(0, Math.ceil(eventList.length / 2));
@@ -25,7 +24,9 @@ const EventList = ({ events, completedEventIds = [] }) => {
                 <div className="flex items-center gap-4 max-sm:gap-2">
                   <span
                     className={`block h-[25px] w-[25px] max-sm:w-[20px] max-sm:h-[20px] rounded-full border-[3px] max-sm:border-2px ${
-                      isCompleted ? "bg-[#FF641A]" : "bg-[#E6E6E6] border-[#E6E6E6]"
+                      isCompleted
+                        ? "bg-[#FF641A]"
+                        : "bg-[#E6E6E6] border-[#E6E6E6]"
                     }`}
                   ></span>
                   <p className="text-[15px] font-normal max-sm:text-[11px]">
@@ -34,7 +35,13 @@ const EventList = ({ events, completedEventIds = [] }) => {
                 </div>
                 <div className="border-2 border-[#FF641A] w-[144px] rounded-full flex items-center gap-3 bg-[#FFF3EC] px-4 h-[35px]">
                   <JamSvg />
-                  <span>{item.event_payout ?? "0.00"}</span>
+                  <span>
+                    {item.event_payout
+                      ? item.event_payout < 1
+                        ? item.event_payout.toFixed(3)
+                        : item.event_payout.toFixed(2)
+                      : "0.00"}
+                  </span>
                 </div>
               </div>
             );
@@ -58,7 +65,9 @@ const EventList = ({ events, completedEventIds = [] }) => {
                 <div className="flex items-center gap-4 max-sm:gap-2">
                   <span
                     className={`block h-[25px] w-[25px] max-sm:w-[20px] max-sm:h-[20px] rounded-full border-[3px] max-sm:border-2px ${
-                      isCompleted ? "bg-[#FF641A]" : "bg-[#E6E6E6] border-[#E6E6E6]"
+                      isCompleted
+                        ? "bg-[#FF641A]"
+                        : "bg-[#E6E6E6] border-[#E6E6E6]"
                     }`}
                   ></span>
                   <p className="text-[15px] font-normal max-sm:text-[11px]">

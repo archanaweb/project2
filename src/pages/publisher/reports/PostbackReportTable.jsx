@@ -8,11 +8,12 @@ import { useGetPostbackReportsMutation } from "../../../services/publisher/postb
 import { setReports, setResponseData } from "../../../features/publisher/report-common";
 
 const columns = [
-    { field: 'id', headerName: 'Postback ID', classes: 'min-w-[130px]' },
+    { field: 'postback_default_id', headerName: 'Postback ID', classes: 'min-w-[130px]' },
     { field: 'offer_id', headerName: 'Offer ID', classes: 'min-w-[100px]' },
     { field: 'url', headerName: 'Postback URL', classes: '' },
     { field: 'status', headerName: 'Status', classes: 'min-w-[150px]' },
     { field: 'date', headerName: 'Date', classes: 'min-w-[120px] text-nowrap' },
+    { field: 'code', headerName: 'Code', classes: 'min-w-[80px] text-nowrap' },
     { field: 'postback_action', headerName: 'Action', classes: 'min-w-[100px]' }
   ];
   

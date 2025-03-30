@@ -63,7 +63,7 @@ const ConversionReportTable = () => {
   }
   useEffect(() => {
     dispatch(setReports([]));
-    fetchReports()
+    fetchReports();
   }, [page, selectedApp])
 
   return (
