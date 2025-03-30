@@ -5,6 +5,7 @@ import { handleLiveSurveyModal } from "../../../../features/web/offerwallSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import GetIP from "../../../../hooks/get-ip";
+import ChromeSVG from "../../../../components/icons/ChromeSVG";
 
 const LiveSurveyModal = () => {
 
@@ -75,7 +76,7 @@ const LiveSurveyModal = () => {
 
             <div className="flex justify-end items-center gap-8 max-sm:hidden">
               <span className="p-3 shadow-md rounded-lg bg-white">
-                All
+                <ChromeSVG />
               </span>
               <button
                 type="button"

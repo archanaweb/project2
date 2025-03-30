@@ -72,7 +72,7 @@ const EventDetailModal = ({ isOpen, toggleModal, data }) => {
                                                 {item.event_name}
                                             </td>
                                             <td className="py-[15px] px-2 border-t text-sm text-[#1E1E1E]">
-                                                {item.pub_payout}
+                                                ${item.pub_payout}
                                             </td>
                                         </tr>
 

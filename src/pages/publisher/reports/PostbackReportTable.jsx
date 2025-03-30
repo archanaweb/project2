@@ -13,7 +13,7 @@ const columns = [
     { field: 'url', headerName: 'Postback URL', classes: '' },
     { field: 'status', headerName: 'Status', classes: 'min-w-[150px]' },
     { field: 'date', headerName: 'Date', classes: 'min-w-[120px] text-nowrap' },
-    { field: 'code', headerName: 'Code', classes: 'min-w-[80px] text-nowrap' },
+    { field: 'pb_response_status', headerName: 'Code', classes: 'min-w-[80px] text-nowrap' },
     { field: 'postback_action', headerName: 'Action', classes: 'min-w-[100px]' }
   ];
   

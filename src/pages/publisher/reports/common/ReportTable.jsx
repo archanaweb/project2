@@ -48,7 +48,7 @@ const ReportTable = ({ columns, isLoading }) => {
                   }
 
                   if(column.field === 'event_detail'){
-                    value = row.events.length > 0 ? (<EventDetailsViewButton data={row} />) : '';
+                    value = row?.events.length > 0 ? (<EventDetailsViewButton data={row} />) : '';
                   }
                   
                   if (column.field === "status") {
@@ -58,7 +58,7 @@ const ReportTable = ({ columns, isLoading }) => {
                     <td
                       key={`${column.offer_id}-${columnIndex}`}
                       scope="row"
-                      className={`border-b border-[#ECECEC] ${columnIndex === 0 ? 'pl-0 py-3 pr-3' : 'p-3'} text-[14px] font-medium ${column.classes} ${column.field == 'code' ? value === 200 ?  'bg-green-200 text-center' : 'bg-red-200 text-center' : ''}`}
+                      className={`border-b border-[#ECECEC] ${columnIndex === 0 ? 'pl-0 py-3 pr-3' : 'p-3'} text-[14px] font-medium ${column.classes} ${column.field == 'pb_response_status' ? value === 200 ?  'bg-green-200 text-center' : 'bg-red-200 text-center' : ''}`}
                     >
                       {value}
                     </td>

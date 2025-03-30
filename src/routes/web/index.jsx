@@ -3,8 +3,8 @@ import WebLayout from "../../layouts/web/WebLayout";
 import ContactUs from "../../pages/web/contactus/ContactUs";
 import ContactUsNew from "../../pages/web/contactus/ContactUsNew";
 import Home from "../../pages/web/home/Home";
-import Login from "../../pages/web/Login";
-import LoginNew from "../../pages/web/login/Login";
+// import Login from "../../pages/web/Login";
+import Login from "../../pages/web/login/Login";
 import Offerwall from "../../pages/web/offerwall/Offerwall";
 import Privacy from "../../pages/web/privacy/Privacy";
 import RewardStatus from "../../pages/web/reward-status/RewardStatus";
@@ -32,7 +32,7 @@ export const webRoutes = [
       { path: "privacy", element: <Privacy /> },
       { path: "terms", element: <TermsAndConditions /> },
       { path: "advertisers", element: <Advertiser /> },
-      { path: "login", element: <Login /> },
+      // { path: "login", element: <Login /> },
       { path: "signup", element: <Signup /> },
     ],
   },
@@ -88,9 +88,9 @@ export const webRoutes = [
   },
   {
     id: 'webLoginRoute',
-    path: '/login-new',
+    path: '/login',
     children: [
-      { index: true, element: <LoginNew /> },
+      { index: true, element: <Login /> },
     ]
   },
   {
